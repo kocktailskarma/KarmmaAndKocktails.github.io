@@ -36,6 +36,8 @@ const photos = {
   roti: '3 - Main Course/tandori roti.png',
   steamMomo: '1 - Appetisers/Steam Momo.jpg', kidsDelight: '3 - Main Course/Kids Feast.jpg',
   fishCurry: '3 - Main Course/2 - Entrees/Himalayan Fish Curry or Shrimp.jpg',
+  saag: '3 - Main Course/2 - Entrees/Saag.jpg', delight: "3 - Main Course/Karma's Delight.png",
+  margarita: '5 - Drinks/Tamarind Margarita.jpg', oldFashioned: "5 - Drinks/Gurkha's Old Fashioned.jpg", fusion: '5 - Drinks/Karma Fusion Shots.jpg',
 };
 // A price is either a number, or explicit [option, price] pairs. Null means unresolved.
 function item(name, price, description = '', photo = '', vegetarian = false) {
@@ -98,7 +100,7 @@ export const menus = {
         m('Rogan Gosh (Bone-in)', 23.99, 'Goat curry with Kashmiri spices.', 'rogan'),
         m('Egg Masala', 18.99, 'Hard-boiled eggs cooked with masala.'),
         m('Koorma', [['Chicken', 21.99], ['Lamb', 23.99], ['Shrimp', 23.99]], 'Curry with coconut and spices.', 'korma'),
-        m('Saag', [['Chicken', 21.99], ['Lamb', 23.99]], 'Creamy spinach-based curry.'),
+        m('Saag', [['Chicken', 21.99], ['Lamb', 23.99]], 'Creamy spinach-based curry.', 'saag'),
         m('Kadhai', [['Chicken', 21.99], ['Lamb', 23.99], ['Goat', 23.99], ['Shrimp', 23.99]], 'Semi-dry curry with freshly ground spices.', 'kadhai'),
         m("Karma’s Special Curry", [['Chicken', 21.99], ['Lamb', 23.99], ['Goat', 23.99], ['Shrimp', 23.99]], 'Signature curry with a special spice blend.'),
         m('Vindaloo', [['Chicken', 21.99], ['Lamb', 23.99], ['Shrimp', 23.99]], 'Bold, hot and aromatic curry.', 'vindaloo'),
@@ -115,7 +117,7 @@ export const menus = {
       ]),
       c('specials', 'Karma’s Specials', 4, [
         m('Jhatka Chicken', 14.99, 'Fried chicken tenders in special jhatka sauce.'),
-        m("Karma’s Delight", 24.99, 'Tandoor platter with chicken tikka, lamb, shrimp and fish.'),
+        m("Karma’s Delight", 24.99, 'Tandoor platter with chicken tikka, lamb, shrimp and fish.', 'delight'),
         m("Chef’s Special Fried Rice", 16.99, 'Chicken, mutton, shrimp and vegetables.'),
       ]),
       c('wings', 'Wings', 4, [m('Spicy Garlic Wings', 15.99), m('Honey Garlic Wings', 15.99), m('Masala Wings', 15.99), m('Tandoori Wings', 15.99)], '5 pieces per order.'),
@@ -204,7 +206,7 @@ export const menus = {
         m('Rogan Josh', 18.99, 'Bone-in goat slow-cooked with Kashmiri spices.', 'rogan'),
         m("Karma’s Himalayan Curry", [['Chicken', 16.99], ['Goat', 18.99], ['Lamb', 18.99], ['Shrimp', 18.99]], 'Signature curry with a house spice blend.', 'curry'),
         m('Korma', [['Chicken', 16.99], ['Lamb', 18.99], ['Shrimp', 18.99]], 'Delicate coconut-infused curry.', 'korma'),
-        m('Saag', [['Chicken', 16.99], ['Lamb', 18.99]], 'Chicken or lamb in spinach curry.'),
+        m('Saag', [['Chicken', 16.99], ['Lamb', 18.99]], 'Chicken or lamb in spinach curry.', 'saag'),
         m('Kadhai', [['Chicken', 16.99], ['Goat', 18.99], ['Lamb', 18.99], ['Shrimp', 18.99]], 'Semi-dry curry with bell peppers and ground spices.', 'kadhai'),
         m('Vindaloo', [['Chicken', 16.99], ['Lamb', 18.99], ['Shrimp', 18.99]], 'Bold, aromatic, fiery curry.', 'vindaloo'),
         m('Malabari Curry', [['Fish', 18.99], ['Shrimp', 19.99]], 'Fish or shrimp in rich coconut curry.', 'fishCurry'),
@@ -230,7 +232,7 @@ export const menus = {
         m('Choila Set', [['Chicken', 20.99], ['Lamb', 22.99]], 'Smoked meat with mustard oil, garlic and chili, served with beaten rice.', 'choila'),
       ]),
       c('specials', 'Chef’s Specials', 3, [
-        m("Karma’s Delight", 22.99, 'Tandoor platter with chicken tikka, lamb, shrimp and fish.'),
+        m("Karma’s Delight", 22.99, 'Tandoor platter with chicken tikka, lamb, shrimp and fish.', 'delight'),
         m('Blaze Chicken', 13.99, 'Deep-fried chicken tenders with special blaze sauce.'),
         m("Chef’s Special Fried Rice", 16.99, 'Chicken, mutton, shrimp and fresh vegetables.'),
       ]),
@@ -265,14 +267,14 @@ export const menus = {
         m('Local Beer', 5, 'Miller Lite, Shiner Bock, Coors Light, Michelob Ultra.'),
         m('Imported Beer', 6, 'Barasinghe Pilsner, Barasinghe IPA, Taj Mahal, Corona.'),
         m('Draft Beer', 7, 'Miller Lite, Shiner Bock, Blue Moon, Dos Equis, Half-Life IPA.'),
-        m('Karmaholic', 11), m('Green Tea Shot', 8), m('Karma Fuego', 9), m('Cupcake Shot', 8), m('Karma Sour', 8), m('Karma Fusion', 35, 'All 5 shots.'),
+        m('Karmaholic', 11), m('Green Tea Shot', 8), m('Karma Fuego', 9), m('Cupcake Shot', 8), m('Karma Sour', 8), m('Karma Fusion', 35, 'All 5 shots.', 'fusion'),
       ], '', 'drinks', true),
       c('martinis', 'Martinis', 5, [
         m('Classic Tini', 11), m('Cosmopolitan', 11), m('Electric Tini', 12), m('Karma’s Tini', 12),
         m('Lemon Drop Tini', 12), m('Strawberry Lemon Drop Tini', 12), m('Choco-Mocha Tini', 12), m('Espresso Martini', 12),
       ], '', 'drinks', true),
       c('cocktails', 'Cocktails & Mocktails', 5, [
-        ...['Karma Sutra', 'Himalayan Mule', 'Mumbai Buzz', 'Margarita / Tamarind-Rita', 'Karma’s Punch', 'Sunny Mimosa', 'Gurkha’s Old Fashioned', 'Mango Bliss', 'Karma Colada', 'Himalayan Hot Rum Punch', 'Karma Velvet', 'Karmahattan', 'Negroni'].map(name => m(name, 12)),
+        ...['Karma Sutra', 'Himalayan Mule', 'Mumbai Buzz', 'Margarita / Tamarind-Rita', 'Karma’s Punch', 'Sunny Mimosa', 'Gurkha’s Old Fashioned', 'Mango Bliss', 'Karma Colada', 'Himalayan Hot Rum Punch', 'Karma Velvet', 'Karmahattan', 'Negroni'].map(name => m(name, 12, '', { 'Margarita / Tamarind-Rita': 'margarita', 'Gurkha’s Old Fashioned': 'oldFashioned' }[name] || '')),
         m('Mocktails', 8, 'Ask us for available flavors.'),
       ], '', 'drinks', true),
       c('happy-food', 'Happy Hour Bites', 6, [

@@ -58,7 +58,35 @@ CROPS = {
     "3 - Main Course/Kids Feast.jpg": (0.10, 0.115, 0.97, 0.885),
     "3 - Main Course/2 - Entrees/Himalayan Fish Curry or Shrimp.jpg": (0.03, 0.17, 0.97, 0.83),
     "1 - Appetisers/Steam Momo.jpg": (0.0, 0.0, 1.0, 0.79),
+    "5 - Drinks/Gurkha's Old Fashioned.jpg": (0.0, 0.2, 1.0, 1.0),
+    "5 - Drinks/Karma Fusion Shots.jpg": (0.0, 0.3, 1.0, 1.0),
 }
+# Wide photos with a plain studio background: the square card thumbnail would cut their edges, so the background is extended
+# up and down (edge rows repeated) instead of cropping.
+SQUARE_PAD = {
+    "3 - Main Course/2 - Entrees/Saag.jpg",
+    "3 - Main Course/Karma's Delight.png",
+}
+
+
+def pad_square(pic):
+    pic = pic.crop((0, 1, pic.width, pic.height - 1))  # drop the 1 px screenshot edge
+    w, h = pic.size
+    extra = max(0, w - h)
+    top, bottom = extra // 2, extra - extra // 2
+    out = Image.new("RGB", (w, h + extra))
+
+    def strip(y, rows):
+        # one edge row, averaged sideways so the texture does not smear into vertical streaks
+        row = pic.crop((0, y, w, y + 1)).resize((max(2, w // 20), 1), Image.BILINEAR)
+        return row.resize((w, rows), Image.BILINEAR)
+
+    if top:
+        out.paste(strip(2, top), (0, 0))
+    if bottom:
+        out.paste(strip(h - 3, bottom), (0, top + h))
+    out.paste(pic, (0, top))
+    return out
 
 
 def menu_images():
@@ -77,6 +105,8 @@ def menu_images():
         if rel in CROPS:
             l, tp, r, b = CROPS[rel]
             pic = pic.crop((round(l * pic.width), round(tp * pic.height), round(r * pic.width), round(b * pic.height)))
+        if rel in SQUARE_PAD:
+            pic = pad_square(pic)
         save_webp(pic, dest, 76, max_side=320)
         total += dest.stat().st_size
     print(f"  {len(set(paths))} menu photos, {total // 1024} KB in total")
