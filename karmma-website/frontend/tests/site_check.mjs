@@ -139,7 +139,7 @@ ok((await (await fetch(BASE + "/nope/")).text()).includes("Page not found"), "40
   await page.goto(BASE + "/");
   await page.locator(".nav-order").click();
   ok(await page.locator("dialog.location-dialog[open]").count() === 1, "Order Online opens the location dialog");
-  ok((await page.locator(".location-option").count()) === 2 && (await page.locator('.location-option[href*="toasttab"]').count()) === 1 && (await page.locator('.location-option[href*="cloveronline"]').count()) === 1, "dialog offers Toast (Grapevine) and Clover (Dallas)");
+  ok((await page.locator(".location-option").count()) === 2 && (await page.locator('.location-option[href*="toasttab"]').count()) === 2 && (await page.locator('.location-option[href*="karma-kocktails-dallas"]').count()) === 1, "dialog offers Toast for Grapevine and Toast for Dallas");
   ok(await page.evaluate(() => document.activeElement?.classList.contains("location-close")), "dialog focus lands on Close");
   await page.keyboard.press("Escape");
   ok((await page.locator("dialog[open]").count()) === 0, "Esc closes the dialog");

@@ -115,10 +115,10 @@ export const locations = [
     mapUrl: "https://www.google.com/maps/place/Karma+%26+kocktails+Restaurant+%26+Bar/@32.7794147,-96.828361,17z/data=!4m15!1m8!3m7!1s0x864e996769dd2fed:0xcff5a6012f42ddd7!2s3011+Gulden+Ln+%23102,+Dallas,+TX+75212!3b1!8m2!3d32.7794147!4d-96.828361!16s%2Fg%2F11n024w29_!3m5!1s0x864e990044d9384d:0x735efd258d52721c!8m2!3d32.7791219!4d-96.8279935!16s%2Fg%2F11z3zk_flg?entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
     directionsUrl: "https://maps.app.goo.gl/ALyZLgiMujUwfLEb9",
     reserveUrl: "https://www.google.com/maps/reserve/v/dine/c/3GkXYd-I7G0?hl=en-US",
-    // Owner confirmed 2026-11-09: Clover Online is the official Dallas ordering link.
-    orderUrl: "https://karmmaandkocktails.cloveronline.com",
-    orderProvider: "Clover",
-    orderPlatform: "clover",
+    // Changed 2026-11-30: Dallas moved from Clover to Toast POS (live since 2026-11-24); this is the Toast Tab Page link from Toast Web > Online Ordering.
+    orderUrl: "https://order.toasttab.com/online/karma-kocktails-dallas-3011-gulden-ln-unit-102",
+    orderProvider: "Toast",
+    orderPlatform: "toast",
     instagram: "", // OWNER: Dallas Instagram URL
     facebook: "",
     reviewUrl: "",
