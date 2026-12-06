@@ -1,0 +1,489 @@
+{
+ "_about": "Shared open-now status cases (W1a, SCOPE 26b/26c/26d). Used by test_hours.py (kk/hours.py live_status) and test_status_browser.py (status.js in a headless browser with timezone_id = zone and the clock at `local`), so Python and JS agree. `local` and `central` are the same instant. The fixture hours are test data only (the special days are invented for the test and never reach the site); phones equal src/data/locations.json (test_hours checks this). `confirmed` is the row location's hours.<loc>.confirmed; the other location is unconfirmed in the browser run. mode / accept_unconfirmed_hours / hours_launch_gate are the release flags of the row: they must never change the status text.",
+ "time_zone": "America/Chicago",
+ "fixture": {
+  "locations": {
+   "grapevine": {
+    "short": "Grapevine",
+    "phone": "(682) 223-1123",
+    "tel": "tel:+16822231123"
+   },
+   "dallas": {
+    "short": "Dallas",
+    "phone": "(469) 722-1100",
+    "tel": "tel:+14697221100"
+   }
+  },
+  "hours": {
+   "grapevine": {
+    "week": [
+     {
+      "day": "sun",
+      "closed": false,
+      "open": "12:00",
+      "close": "00:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "mon",
+      "closed": false,
+      "open": "11:00",
+      "close": "00:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "tue",
+      "closed": false,
+      "open": "11:00",
+      "close": "00:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "wed",
+      "closed": false,
+      "open": "11:00",
+      "close": "00:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "thu",
+      "closed": false,
+      "open": "11:00",
+      "close": "00:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "fri",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "sat",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "closes_next_day": true
+     }
+    ],
+    "special_days": [
+     {
+      "date": "2026-12-24",
+      "label": "Test short day",
+      "closed": false,
+      "open": "11:00",
+      "close": "18:00",
+      "closes_next_day": false
+     }
+    ]
+   },
+   "dallas": {
+    "week": [
+     {
+      "day": "sun",
+      "closed": false,
+      "open": "12:00",
+      "close": "00:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "mon",
+      "closed": false,
+      "open": "11:00",
+      "close": "00:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "tue",
+      "closed": false,
+      "open": "11:00",
+      "close": "00:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "wed",
+      "closed": false,
+      "open": "11:00",
+      "close": "00:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "thu",
+      "closed": false,
+      "open": "11:00",
+      "close": "00:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "fri",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "closes_next_day": true
+     },
+     {
+      "day": "sat",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "closes_next_day": true
+     }
+    ],
+    "special_days": [
+     {
+      "date": "2026-12-25",
+      "label": "Test closed day",
+      "closed": true
+     }
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "sat-0130-kolkata-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-05T13:00+05:30",
+   "central": "2026-12-05T01:30-06:00",
+   "loc": "grapevine",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closing soon · closes at 2:00 AM"
+  },
+  {
+   "id": "sat-0130-kolkata-dl",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-05T13:00+05:30",
+   "central": "2026-12-05T01:30-06:00",
+   "loc": "dallas",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closing soon · closes at 2:00 AM"
+  },
+  {
+   "id": "sat-0230-kolkata-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-05T14:00+05:30",
+   "central": "2026-12-05T02:30-06:00",
+   "loc": "grapevine",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closed now · opens today at 11:00 AM"
+  },
+  {
+   "id": "sat-0230-chicago-dl",
+   "zone": "America/Chicago",
+   "local": "2026-12-05T02:30-06:00",
+   "central": "2026-12-05T02:30-06:00",
+   "loc": "dallas",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closed now · opens today at 11:00 AM"
+  },
+  {
+   "id": "sun-1130-chicago-dl",
+   "zone": "America/Chicago",
+   "local": "2026-12-06T11:30-06:00",
+   "central": "2026-12-06T11:30-06:00",
+   "loc": "dallas",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closed now · opens today at 12:00 PM"
+  },
+  {
+   "id": "sun-1130-kolkata-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-06T23:00+05:30",
+   "central": "2026-12-06T11:30-06:00",
+   "loc": "grapevine",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closed now · opens today at 12:00 PM"
+  },
+  {
+   "id": "sat-0030-la-gv",
+   "zone": "America/Los_Angeles",
+   "local": "2026-12-04T22:30-08:00",
+   "central": "2026-12-05T00:30-06:00",
+   "loc": "grapevine",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Open now · until 2:00 AM"
+  },
+  {
+   "id": "tue-0900-kolkata-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-08T20:30+05:30",
+   "central": "2026-12-08T09:00-06:00",
+   "loc": "grapevine",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closed now · opens today at 11:00 AM"
+  },
+  {
+   "id": "tue-2230-london-dl",
+   "zone": "Europe/London",
+   "local": "2026-12-09T04:30+00:00",
+   "central": "2026-12-08T22:30-06:00",
+   "loc": "dallas",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Open now · until 12:00 AM"
+  },
+  {
+   "id": "tue-2315-chicago-dl",
+   "zone": "America/Chicago",
+   "local": "2026-12-08T23:15-06:00",
+   "central": "2026-12-08T23:15-06:00",
+   "loc": "dallas",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closing soon · closes at 12:00 AM"
+  },
+  {
+   "id": "wed-0000-chicago-dl",
+   "zone": "America/Chicago",
+   "local": "2026-12-09T00:00-06:00",
+   "central": "2026-12-09T00:00-06:00",
+   "loc": "dallas",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closed now · opens today at 11:00 AM"
+  },
+  {
+   "id": "fri-2300-kolkata-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-05T10:30+05:30",
+   "central": "2026-12-04T23:00-06:00",
+   "loc": "grapevine",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Open now · until 2:00 AM"
+  },
+  {
+   "id": "special-thu-1730-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-25T05:00+05:30",
+   "central": "2026-12-24T17:30-06:00",
+   "loc": "grapevine",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closing soon · closes at 6:00 PM"
+  },
+  {
+   "id": "special-thu-1900-gv",
+   "zone": "America/Chicago",
+   "local": "2026-12-24T19:00-06:00",
+   "central": "2026-12-24T19:00-06:00",
+   "loc": "grapevine",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closed now · opens tomorrow at 11:00 AM"
+  },
+  {
+   "id": "thu-2330-chicago-dl",
+   "zone": "America/Chicago",
+   "local": "2026-12-24T23:30-06:00",
+   "central": "2026-12-24T23:30-06:00",
+   "loc": "dallas",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closing soon · closes at 12:00 AM"
+  },
+  {
+   "id": "special-fri-1200-dl",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-25T23:30+05:30",
+   "central": "2026-12-25T12:00-06:00",
+   "loc": "dallas",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closed now · opens tomorrow at 11:00 AM"
+  },
+  {
+   "id": "special-sat-0030-dl",
+   "zone": "America/Chicago",
+   "local": "2026-12-26T00:30-06:00",
+   "central": "2026-12-26T00:30-06:00",
+   "loc": "dallas",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closed now · opens today at 11:00 AM"
+  },
+  {
+   "id": "dst-sat-0130-kolkata-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-07-11T12:00+05:30",
+   "central": "2026-07-11T01:30-05:00",
+   "loc": "grapevine",
+   "confirmed": true,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Closing soon · closes at 2:00 AM"
+  },
+  {
+   "id": "unconf-sat-0130-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-05T13:00+05:30",
+   "central": "2026-12-05T01:30-06:00",
+   "loc": "grapevine",
+   "confirmed": false,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Hours being confirmed. Call (682) 223-1123.",
+   "tel": "tel:+16822231123"
+  },
+  {
+   "id": "unconf-tue-0900-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-08T20:30+05:30",
+   "central": "2026-12-08T09:00-06:00",
+   "loc": "grapevine",
+   "confirmed": false,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Hours being confirmed. Call (682) 223-1123.",
+   "tel": "tel:+16822231123"
+  },
+  {
+   "id": "unconf-sat-0130-dl",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-05T13:00+05:30",
+   "central": "2026-12-05T01:30-06:00",
+   "loc": "dallas",
+   "confirmed": false,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Hours being confirmed. Call (469) 722-1100.",
+   "tel": "tel:+14697221100"
+  },
+  {
+   "id": "unconf-tue-0900-dl",
+   "zone": "America/Chicago",
+   "local": "2026-12-08T09:00-06:00",
+   "central": "2026-12-08T09:00-06:00",
+   "loc": "dallas",
+   "confirmed": false,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Hours being confirmed. Call (469) 722-1100.",
+   "tel": "tel:+14697221100"
+  },
+  {
+   "id": "unconf-sun-1130-gv",
+   "zone": "America/Chicago",
+   "local": "2026-12-06T11:30-06:00",
+   "central": "2026-12-06T11:30-06:00",
+   "loc": "grapevine",
+   "confirmed": false,
+   "mode": "preview",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": true,
+   "expected": "Hours being confirmed. Call (682) 223-1123.",
+   "tel": "tel:+16822231123"
+  },
+  {
+   "id": "prod-accept-unconf-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-05T13:00+05:30",
+   "central": "2026-12-05T01:30-06:00",
+   "loc": "grapevine",
+   "confirmed": false,
+   "mode": "production",
+   "accept_unconfirmed_hours": true,
+   "hours_launch_gate": true,
+   "expected": "Hours being confirmed. Call (682) 223-1123.",
+   "tel": "tel:+16822231123"
+  },
+  {
+   "id": "prod-gateoff-unconf-dl",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-08T20:30+05:30",
+   "central": "2026-12-08T09:00-06:00",
+   "loc": "dallas",
+   "confirmed": false,
+   "mode": "production",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": false,
+   "expected": "Hours being confirmed. Call (469) 722-1100.",
+   "tel": "tel:+14697221100"
+  },
+  {
+   "id": "prod-accept-unconf-dl",
+   "zone": "America/Chicago",
+   "local": "2026-12-08T13:00-06:00",
+   "central": "2026-12-08T13:00-06:00",
+   "loc": "dallas",
+   "confirmed": false,
+   "mode": "production",
+   "accept_unconfirmed_hours": true,
+   "hours_launch_gate": false,
+   "expected": "Hours being confirmed. Call (469) 722-1100.",
+   "tel": "tel:+14697221100"
+  },
+  {
+   "id": "prod-accept-conf-dl",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-05T13:00+05:30",
+   "central": "2026-12-05T01:30-06:00",
+   "loc": "dallas",
+   "confirmed": true,
+   "mode": "production",
+   "accept_unconfirmed_hours": true,
+   "hours_launch_gate": true,
+   "expected": "Closing soon · closes at 2:00 AM"
+  },
+  {
+   "id": "prod-gateoff-conf-gv",
+   "zone": "Asia/Kolkata",
+   "local": "2026-12-08T20:30+05:30",
+   "central": "2026-12-08T09:00-06:00",
+   "loc": "grapevine",
+   "confirmed": true,
+   "mode": "production",
+   "accept_unconfirmed_hours": false,
+   "hours_launch_gate": false,
+   "expected": "Closed now · opens today at 11:00 AM"
+  }
+ ]
+}

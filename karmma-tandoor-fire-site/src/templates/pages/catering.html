@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block main %}
+  <section class="cp-hero" aria-labelledby="cat-title">
+    <p class="cp-hero__word" aria-hidden="true">Catering</p>
+    <div class="container cp-hero__inner">
+      <p class="eyebrow">Catering and private events</p>
+      <h1 id="cat-title">Feed the <em>whole party</em></h1>
+      <p class="lede"><span class="kk-no-loc">Catering and private events at both restaurants. Call or email the restaurant you would like to cater or host your event.</span><span class="kk-if-loc">Catering and private events. Call or email us about your event.</span></p>
+      <div class="btn-row"><a class="btn btn--primary" href="#inquiry">Contact us about your event</a></div>
+    </div>
+    <div class="dhaka-band" aria-hidden="true"></div>
+  </section>
+
+  <section class="cp-ways" aria-labelledby="ways-title">
+    <div class="container">
+      <h2 id="ways-title" class="cp-ways__title">What we can <em>arrange</em></h2>
+      <ol class="cp-ways__list" role="list">
+        <li class="cp-way"><span class="cp-way__num" aria-hidden="true">01</span><div class="cp-way__body"><h3>Dine in</h3><p>For a big table, reserve online or call the restaurant.</p></div>
+          <div class="btn-row cp-way__act">{% for key, L in locations.items() %}{% if L.links.reserve %}<a class="btn btn--secondary btn--sm" href="{{ link(L.links.reserve) }}" data-loc="{{ key }}" data-for="{{ key }}">Reserve {{ L.short }}</a>{% endif %}{% endfor %}</div></li>
+        <li class="cp-way"><span class="cp-way__num" aria-hidden="true">02</span><div class="cp-way__body"><h3>Catering</h3><p>Nepali and Indian dishes from our catering menu, in small, medium and large trays<span class="kk-no-loc">, at the same tray prices at both restaurants</span>. Naan and a few extras come by the piece.</p><p><a class="cp-way__link" href="#trays">See the catering trays</a></p></div>
+          <div class="btn-row cp-way__act">{% for key, L in locations.items() %}<a class="btn btn--primary btn--sm" href="{{ tel_link(L) }}" data-loc="{{ key }}" data-for="{{ key }}">Call {{ L.short }}</a>{% endfor %}</div></li>
+        <li class="cp-way"><span class="cp-way__num" aria-hidden="true">03</span><div class="cp-way__body"><h3>Private events</h3><p>Celebrations and group dinners, arranged by phone or email with the restaurant.</p></div>
+          <div class="btn-row cp-way__act">{% for key, L in locations.items() %}<a class="btn btn--primary btn--sm" href="{{ tel_link(L) }}" data-loc="{{ key }}" data-for="{{ key }}">Call {{ L.short }}</a>{% endfor %}</div></li>
+      </ol>
+    </div>
+  </section>
+
+  {% include "partials/catering-trays.html" %}
+
+  <section class="cp-enquiry" id="inquiry" aria-labelledby="enq-title">
+    <div class="container">
+      {% include "partials/enquiry-form.html" %}
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ js_href('enquiry.js') }}" defer></script>
+{% endblock %}

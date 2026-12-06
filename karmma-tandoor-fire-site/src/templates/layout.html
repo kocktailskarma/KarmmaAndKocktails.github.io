@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include "partials/head.html" %}
+</head>
+<body{% if page_loc %} data-page-loc="{{ page_loc }}"{% endif %}{% block body_attrs %}{% endblock %}>
+<a class="skip-link" href="#main">Skip to content</a>
+{% include "partials/preview-banner.html" %}
+{% include "partials/header.html" %}
+<main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+{% include "partials/mobile-bar.html" %}
+{% include "partials/footer.html" %}
+{% include "partials/analytics.html" %}
+{% from "partials/gateway.html" import gateway %}{{ gateway(locations, site.brand.name) }}
+<script src="{{ js_href('gate.js') }}" defer></script>
+<script src="{{ js_href('status.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

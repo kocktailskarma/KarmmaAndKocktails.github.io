@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% from "partials/order-buttons.html" import buttons, pay_note, gift_buttons %}
+{% from "partials/status.html" import status %}
+{#- /order/ (W4, BUILD-PLAN 8, SCOPE F1): ONE screen, one card per location, each card one direct order
+    link (from the order partial). No steps, no one-choice screens, no aria-label that differs from the
+    visible text. Works without scripts; order.js only moves the last chosen location to the top. -#}
+{% block body_attrs %} data-page="order"{% endblock %}
+{% block main %}
+  <section class="op-hero" aria-labelledby="order-title">
+    <div class="container op-hero__inner">
+      <p class="eyebrow">Order online</p>
+      <h1 id="order-title">Order online <em>in two taps</em></h1>
+      <p class="lede"><span class="kk-no-loc">Choose your restaurant. You pick your dishes and pay on that restaurant&rsquo;s own ordering page.</span><span class="kk-if-loc">You pick your dishes and pay on the restaurant&rsquo;s own ordering page.</span></p>
+    </div>
+    <div class="dhaka-band" aria-hidden="true"></div>
+  </section>
+  <section class="op" aria-labelledby="op-choose" data-src="order_page">
+    <div class="container op__wrap">
+      <h2 class="op-nojs__title" id="op-choose"><span class="kk-no-loc">Choose your restaurant</span><span class="kk-if-loc">Your restaurant</span></h2>
+      {#- W7b: order.js without defer, before the list: it marks the remembered location on <html> before the
+          cards are parsed, so they are first painted in that order (no layout shift). See order.js. -#}
+      <script src="{{ js_href('order.js') }}"></script>
+      <ul class="op-choice op-cards" role="list" data-order-list>
+        {% for key, L in locations.items() %}
+        <li class="op-loc op-card" data-loc="{{ key }}" data-for="{{ key }}">
+          <div class="op-loc__main">
+            <p class="op-loc__area">{{ L.area }}</p>
+            <h3 class="op-loc__name">{{ L.short }}</h3>
+            <address class="op-loc__addr">{{ L.street }}<br>{{ L.city }}, {{ L.region }} {{ L.zip }}</address>
+            {{ status(key) }}
+            {#- W7b: while the times are not shown (production, hours unconfirmed) the status line above already
+                says "Hours being confirmed. Call ..."; the hours block would say it a second time -#}
+            {% if hours_times_shown[key] %}<div class="op-card__hours">{{ hours_block(key, "list") }}</div>{% endif %}
+            <p class="small muted">{{ pay_note(L, "place") }}</p>
+          </div>
+          <div class="op-loc__go">{{ buttons(key, L, "card", true) }}</div>
+        </li>
+        {% endfor %}
+      </ul>
+      {{ gift_buttons(locations) }}
+      <p class="order__help">Need help? Call {% for key, L in locations.items() %}<span data-for="{{ key }}">{% if not loop.first %}<span class="kk-no-loc"> / </span>{% endif %}<a href="{{ tel_link(L) }}" data-loc="{{ key }}">{{ L.phone }}</a> ({{ L.short }})</span>{% endfor %}.</p>
+    </div>
+  </section>
+{% endblock %}

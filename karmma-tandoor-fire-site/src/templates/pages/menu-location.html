@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% from "partials/order-buttons.html" import buttons %}
+{% import "partials/menu-section.html" as ms with context %}
+{% block body_attrs %} data-page="menu"{% endblock %}
+{% block main %}
+  <section class="page-hero page-hero--pattern menu-hero" aria-labelledby="menu-title">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Menu</p>
+      <h1 id="menu-title"><span class="vh">{{ site.brand.name }} </span>{{ loc.short }} <em>menu</em></h1>
+      <div class="menu-tools">
+        <nav class="seg kk-no-loc" aria-label="Choose a location">{% for key, url in menu_pages %}<a href="{{ url }}"{% if key == loc_key %} aria-current="page"{% endif %}>{{ locations[key].short }}</a>{% endfor %}</nav>
+        <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="vh" for="menu-search">Search the {{ loc.short }} menu</label><input id="menu-search" type="search" placeholder="Search dishes, e.g. momo" autocomplete="off" enterkeyhint="search" aria-describedby="menu-count"></div>
+        <button class="chip" type="button" data-veg aria-pressed="false"><span class="veg-dot" aria-hidden="true"></span>Vegetarian</button>
+      </div>
+      <div class="menu-now">
+        <p class="menu-now__where">Prices for <strong>{{ loc.short }}</strong></p>
+        <div class="btn-row">{{ buttons(loc_key, loc, "sm") }}</div>
+      </div>
+      <div class="menu-top">
+        <p class="small muted menu-count" id="menu-count" role="status" aria-live="polite" data-menu-count data-loc-name="{{ loc.short }}">{{ menu.count }} dishes and drinks in {{ loc.short }}.</p>
+        {{ marks.price_menu(loc_key, menu.unconfirmed) }}
+      </div>
+    </div>
+  </section>
+  <div class="container menu-layout" data-loc="{{ loc_key }}">
+    <nav class="catbar" aria-label="Menu sections"><p class="catbar__h" aria-hidden="true">Sections</p><ul class="catbar__list" data-catbar>{% for cat in menu.categories %}<li><a class="catbar__link" href="#{{ cat.anchor }}">{{ cat.name }}</a></li>{% endfor %}</ul></nav>
+    <div class="menu-body" data-menu>
+      {% if menu.gluten_free %}
+      <p class="menu-key">Gluten-free: the dishes marked gluten-free on our Dallas menu.</p>
+      {% endif %}
+      {% for cat in menu.categories %}
+      {{ ms.category(cat, loc_key, happy[loc_key]) }}
+      {% endfor %}
+      <div class="menu-empty" data-menu-empty hidden>
+        <p class="menu-empty__h">No dishes found</p>
+        <p class="muted" data-menu-empty-text>Try another word or clear the Vegetarian filter.</p>
+        <button class="btn btn--secondary btn--sm" type="button" data-menu-reset>Reset search</button>
+      </div>
+      <div class="menu-legal">
+        <p>The <span class="veg">Vegetarian</span> badge marks dishes the restaurant lists as vegetarian. {{ site.legal.allergen }}</p>
+        <p><span class="kk-no-loc">Prices differ between restaurants; the prices</span><span class="kk-if-loc">The prices</span> on this page are for {{ loc.short }} only.</p>
+        <p>Alcohol is served only to guests of legal drinking age. Please drink responsibly.</p>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ js_href('menu.js') }}" defer></script>
+{% endblock %}

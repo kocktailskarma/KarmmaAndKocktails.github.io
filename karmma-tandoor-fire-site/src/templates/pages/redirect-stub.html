@@ -1,0 +1,28 @@
+{#- Redirect stub (W6, SCOPE F8): written by kk/redirects.py for each redirects.json row with "stub": true.
+    Not listed in pages.json, so it is never in the sitemap. Works on any static host: canonical to the
+    new page, instant meta refresh, a visible link, noindex. No scripts. -#}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page moved to {{ target }} | {{ site.brand.name }}</title>
+<meta name="description" content="This page has moved. Go to {{ site.domain }}{{ target }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="{{ css_href(['style.css']) }}">
+</head>
+<body>
+{% if preview %}
+<p class="kk-preview-banner" role="region" aria-label="Preview notice">PREVIEW ONLY: not the live website. Marked items are waiting for the client.</p>
+{% endif %}
+<main id="main" class="container">
+<h1>This page has moved</h1>
+<p><a href="{{ target }}">Go to the new page: {{ site.domain }}{{ target }}</a></p>
+</main>
+</body>
+</html>

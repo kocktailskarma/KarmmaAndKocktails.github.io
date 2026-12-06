@@ -1,0 +1,194 @@
+{
+  "_about": "Page list (BUILD-PLAN 5.1, manager-only). A page is built only when its template exists in src/templates/pages/. Titles and descriptions come from the design or the live site (W3a rewrote them: titles 60 characters or less, unique; location titles lead with the city and dish words, seo-6). location_copy and happy_hour_grid hold the page copy that carries facts, so templates hold no facts.",
+  "pages": [
+    {"url": "/", "template": "home.html", "css": ["home.css"], "indexable": true,
+     "title": "Karmma & Kocktails | Nepali & Indian Restaurant & Bar",
+     "description": "Karmma & Kocktails (also searched as Karma & Kocktails): Nepali and Indian restaurant and bar in Grapevine and Dallas. Order online, menus, hours, happy hour."},
+    {"url": "/grapevine/", "template": "location.html", "loc": "grapevine", "css": ["content.css"], "indexable": true,
+     "title": "Nepali & Indian Restaurant Grapevine | Karmma & Kocktails",
+     "description": "Karmma & Kocktails Grapevine (Karma & Kocktails), 120 S Main St, Suite 50, Grapevine, TX. Hours, bar and happy hour, order pickup online, reserve, FAQ."},
+    {"url": "/dallas/", "template": "location.html", "loc": "dallas", "css": ["content.css"], "indexable": true,
+     "title": "Nepali & Indian Restaurant Dallas | Karmma & Kocktails",
+     "description": "Karmma & Kocktails Dallas (Karma & Kocktails) at Trinity Groves, 3011 Gulden Ln, Unit 102. Hours, happy hour 4 to 7 PM, order online, reserve, FAQ."},
+    {"url": "/menu/", "template": "menu-chooser.html", "css": ["menu.css"], "indexable": true,
+     "title": "Menus for Grapevine and Dallas | Karmma & Kocktails",
+     "description": "Karmma & Kocktails menus for Grapevine and Dallas, each with its own prices: momo, Himalayan Thakali Set, sekuwa, curries, biryani, tandoor and bar."},
+    {"url": "/menu/grapevine/", "template": "menu-location.html", "loc": "grapevine", "css": ["menu.css"], "indexable": true,
+     "title": "Grapevine Menu: Momos & Curries | Karmma & Kocktails",
+     "description": "The Karmma & Kocktails Grapevine menu with prices: momo, Himalayan Thakali Set, sekuwa, curries, biryani, tandoor, vegetarian dishes, bar and happy hour."},
+    {"url": "/menu/dallas/", "template": "menu-location.html", "loc": "dallas", "css": ["menu.css"], "indexable": true,
+     "title": "Dallas Menu: Momos & Cocktails | Karmma & Kocktails",
+     "description": "The Karmma & Kocktails Dallas menu with prices: momo, Himalayan Thakali Set, sekuwa, curries, tandoor, cocktails, wine, beer and happy hour."},
+    {"url": "/menu/print/", "template": "menu-print.html", "css": ["menu.css"], "indexable": false,
+     "title": "Print Menu | Karmma & Kocktails",
+     "description": "Choose the Grapevine or Dallas menu of Karmma & Kocktails."},
+    {"url": "/order/", "template": "order.html", "css": ["order.css"], "indexable": true,
+     "title": "Order Online: Grapevine or Dallas | Karmma & Kocktails",
+     "description": "Order online from Karmma & Kocktails (Karma & Kocktails) in Grapevine or Dallas. Choose your restaurant, then order and pay on its own ordering page."},
+    {"url": "/happy-hour/", "template": "happy-hour.html", "indexable": true,
+     "title": "Happy Hour in Grapevine & Dallas | Karmma & Kocktails",
+     "description": "Happy hour at Karmma & Kocktails in Grapevine and Dallas, 4 to 7 PM: bites, cocktails, martinis, house wine, shots and beer."},
+    {"url": "/catering/", "template": "catering.html", "css": ["forms.css", "catering.css"], "indexable": true,
+     "title": "Indian & Nepali Catering in DFW | Karmma & Kocktails",
+     "description": "Nepali and Indian catering trays from Karmma & Kocktails (Karma & Kocktails) in Grapevine and Dallas, arranged by phone."},
+    {"url": "/private-events/", "template": "private-events.html", "css": ["forms.css"], "indexable": true,
+     "title": "Private Events in Grapevine & Dallas | Karmma & Kocktails",
+     "description": "Plan a private event at Karmma & Kocktails in Grapevine or Dallas. Call the restaurant or send us your event details."},
+    {"url": "/about/", "template": "about.html", "indexable": true,
+     "title": "Our Story: Nepali Flavors in Texas | Karmma & Kocktails",
+     "description": "How Karmma & Kocktails set out to bring the flavors and traditions of Nepal to Texas."},
+    {"url": "/contact/", "template": "contact.html", "indexable": true,
+     "title": "Contact, Hours & Directions | Karmma & Kocktails",
+     "description": "Phone, email, hours and directions for Karmma & Kocktails in Grapevine and Dallas."},
+    {"url": "/reserve/", "template": "reserve.html", "indexable": true,
+     "title": "Reserve a Table: Grapevine & Dallas | Karmma & Kocktails",
+     "description": "Reserve a table at Karmma & Kocktails in Grapevine or Dallas, online or by phone."},
+    {"url": "/privacy/", "template": "privacy.html", "indexable": true,
+     "title": "Privacy Policy | Karmma & Kocktails",
+     "description": "How the Karmma & Kocktails website handles the information you send us."},
+    {"url": "/accessibility/", "template": "accessibility.html", "indexable": true,
+     "title": "Accessibility Statement | Karmma & Kocktails",
+     "description": "Accessibility statement of the Karmma & Kocktails website and how to report a problem."},
+    {"url": "/404.html", "template": "404.html", "indexable": false,
+     "title": "Page Not Found | Karmma & Kocktails",
+     "description": "This page does not exist."}
+  ],
+  "location_copy": {
+    "grapevine": {
+      "number": "01",
+      "lede": "On Main Street in Grapevine. Nepali & Indian restaurant and bar.",
+      "hero_photo": "group-grapevine",
+      "hero_photo2": "storefront",
+      "parking": {
+        "text": "Free public lots and street parking around Historic Main Street. The Grapevine Main garage, 255 E. Dallas Rd., is free for the first 90 minutes, then $1 for each extra hour ($15 during special events).",
+        "link_text": "Current parking rates",
+        "link": "https://www.grapevinetexasusa.com/plan-your-visit/parking",
+        "placeholder": ""
+      }
+    },
+    "dallas": {
+      "number": "02",
+      "lede": "At Trinity Groves in West Dallas. Nepali & Indian restaurant and bar.",
+      "hero_photo": "group-dallas",
+      "hero_photo2": "dallas-storefront",
+      "parking": {
+        "text": "Trinity Groves has parking lots next to its restaurants.",
+        "link_text": "",
+        "link": "",
+        "placeholder": "Parking details: client to confirm"
+      }
+    }
+  },
+  "happy_hour_grid": {
+    "dallas": [
+      {
+        "label": "Bites",
+        "items": [
+          "tandoori-chicken-tacos",
+          "butter-chicken-loaded-fries",
+          "nitro-chicken",
+          "chilli-honey-garlic-wings-4-pcs",
+          "gunpowder-chicken-2",
+          "crispy-brussels-sprouts-2",
+          "mustang-spiced-potatoes",
+          "chilli-garlic-paneer",
+          "naan-chips"
+        ]
+      },
+      {
+        "label": "Cocktails",
+        "items": [
+          "tamarind-rita",
+          "lychee-martini",
+          "himalayan-mule",
+          "guava-paloma",
+          "classic-martini",
+          "dirty-martini",
+          "strawberry-lemon-drop"
+        ]
+      },
+      {
+        "label": "House wine",
+        "items": [
+          "house-wine"
+        ]
+      },
+      {
+        "label": "Shots",
+        "items": [
+          "happy-hour-shots"
+        ]
+      },
+      {
+        "label": "Domestic beer",
+        "items": [
+          "beer"
+        ],
+        "variant": "Domestic"
+      },
+      {
+        "label": "Imported beer",
+        "items": [
+          "beer"
+        ],
+        "variant": "Imported"
+      }
+    ],
+    "grapevine": [
+      {
+        "label": "Martinis",
+        "items": [
+          "classic-tini",
+          "dirty-martini",
+          "cosmopolitan",
+          "electritini",
+          "lemon-drop-martini",
+          "strawberry-lemon-drop"
+        ]
+      },
+      {
+        "label": "Cocktails",
+        "items": [
+          "himalayan-mule",
+          "mumbai-buzz",
+          "karma-colada",
+          "margarita-tamarind-rita"
+        ]
+      },
+      {
+        "label": "Bites",
+        "items": [
+          "chilli-garlic-wings-4-pcs",
+          "loaded-butter-chicken-fries",
+          "chilli-chicken-nitro-chicken",
+          "mustangey-potatoes",
+          "crisp-brussels"
+        ]
+      },
+      {
+        "label": "Shots",
+        "items": [
+          "karmma-shots"
+        ]
+      },
+      {
+        "label": "House wine",
+        "items": [
+          "house-wine"
+        ]
+      },
+      {
+        "label": "Local beer",
+        "items": [
+          "local-beer"
+        ]
+      },
+      {
+        "label": "Imported beer",
+        "items": [
+          "imported-beer"
+        ]
+      }
+    ]
+  }
+}

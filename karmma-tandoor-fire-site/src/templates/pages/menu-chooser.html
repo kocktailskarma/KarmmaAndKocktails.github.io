@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block body_attrs %} data-page="menu-chooser"{% endblock %}
+{% block main %}
+  <section class="page-hero page-hero--pattern menu-hero" aria-labelledby="menu-title">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Menu</p>
+      <h1 id="menu-title">The <em>menu</em></h1>
+      <p class="lede kk-no-loc">Each restaurant has its own menu and its own prices. Choose yours.</p>
+    </div>
+  </section>
+  <section class="menu-choose" aria-label="Choose a restaurant menu" data-menu-choose>
+    <div class="container">
+      <ul class="menu-choose__list" role="list">
+        {% for key, url in menu_pages %}
+        {% set L = locations[key] %}
+        <li data-loc="{{ key }}" data-for="{{ key }}"><a class="menu-choose__btn" href="{{ url }}" data-menu-choose-loc="{{ key }}"><span class="menu-choose__no" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span><span class="menu-choose__name">{{ L.short }} menu</span><span class="menu-choose__meta">{{ L.area }}</span><span class="menu-choose__go" aria-hidden="true">&rarr;</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ js_href('menu.js') }}" defer></script>
+{% endblock %}

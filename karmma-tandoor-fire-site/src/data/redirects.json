@@ -1,0 +1,23 @@
+{
+  "_about": "Old URL to new URL table (manager-only, BUILD-PLAN 5.1, SCOPE F8). From research/seo.md seo-4: every live URL that is not kept. stub true: the build writes a redirect page at the old folder URL (canonical to the new URL, instant meta refresh, a visible link, noindex); it works on any static host. stub false: the old address is a file name (.pdf) that a static host does not serve as a web page, so it is only a host-level 301 rule, listed in docs/OLD-DOMAIN-REDIRECTS.md for whoever hosts the site. The old domain karmaandkocktails.com is not in this table (its rules are in docs/OLD-DOMAIN-REDIRECTS.md only).",
+  "redirects": [
+    {
+      "from": "/services/",
+      "to": "/order/",
+      "stub": true,
+      "note": "seo-4: old Dine-In, Takeout & Online Ordering page"
+    },
+    {
+      "from": "/assets/menus/grapevine-menu.pdf",
+      "to": "/menu/grapevine/",
+      "stub": false,
+      "note": "seo-4 and seo-8: old Grapevine PDF menu; not published (manager, 12-02), host-level rule only"
+    },
+    {
+      "from": "/assets/menus/dallas-menu.pdf",
+      "to": "/menu/dallas/",
+      "stub": false,
+      "note": "seo-4 and seo-8: old Dallas PDF menu; not published (manager, 12-02), host-level rule only"
+    }
+  ]
+}

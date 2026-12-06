@@ -1,0 +1,22 @@
+{#- G3 restaurant gateway (client request 12-03). Shown by CSS while html.kk-ask (the early script in head.html
+    adds it when no restaurant is chosen yet); gate.js makes the page behind inert, traps focus and stores the
+    choice (sessionStorage kk-loc: this tab only, cleared on reload). Without JavaScript the class is never set: no dialog, both restaurants show.
+    Real text only: the brand name, the location name and the street line from locations.json. -#}
+{% macro switcher(locations, where="header") -%}
+<button class="loc-switch loc-switch--{{ where }}" type="button" data-kk-switch>{% for key, L in locations.items() %}<span data-for="{{ key }}">{{ L.short }}</span>{% endfor %}<span>, change<span class="vh"> restaurant</span></span></button>
+{%- endmacro %}
+
+{% macro gateway(locations, brand) -%}
+<div class="gate" id="kk-gate" role="dialog" aria-modal="true" aria-labelledby="kk-gate-title" data-kk-gate>
+  <div class="gate__panel">
+    <p class="gate__brand">{{ brand }}</p>
+    <h2 class="gate__title" id="kk-gate-title">Choose your restaurant</h2>
+    <ul class="gate__list" role="list">
+      {% for key, L in locations.items() %}
+      <li><button class="gate__opt" type="button" data-kk-choose="{{ key }}"><span class="gate__name">{{ brand }} {{ L.short }}</span>{% if key == "dallas" %}<span class="gate__area">{{ L.area.split(",")[0] }}</span>{% endif %}<span class="gate__street">{{ L.street }}, {{ L.city }}, {{ L.region }} {{ L.zip }}</span></button></li>
+      {% endfor %}
+    </ul>
+    <button class="gate__cancel btn btn--quiet btn--sm" type="button" data-kk-cancel hidden>Cancel</button>
+  </div>
+</div>
+{%- endmacro %}

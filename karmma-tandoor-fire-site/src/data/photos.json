@@ -1,0 +1,395 @@
+{
+  "_about": "Photo table (BUILD-PLAN ADR-8, manager-only). One entry per photo key; templates and menu items use keys only. Written by project/photo_intake.py (W2p): every entry went through photo intake and register_id is its row in the private photos register (photo_index.csv id). The logo entry's \"icons\" are the favicon and touch icon made from the same file. A key that is not listed shows no photo.",
+  "photos": [
+    {
+      "key": "logo",
+      "register_id": "GM-009",
+      "alt": "",
+      "files": [
+        {
+          "path": "photos/logo-96.webp",
+          "width": 96,
+          "height": 96,
+          "sha256": "ca0420ea8e373444884996f1c48069380865f54e6130359ab1531a68c1b08d46"
+        },
+        {
+          "path": "photos/logo-256.webp",
+          "width": 256,
+          "height": 256,
+          "sha256": "3b10113b53618dc12cbf649d74c33e506b9e7707efe0c50bfc56334edc383bdc"
+        }
+      ],
+      "icons": [
+        {
+          "path": "icons/apple-touch-icon.png",
+          "width": 180,
+          "height": 180,
+          "sha256": "ed20db7630cda7a7581c3cb51c98d93fcb01b2f38022cedaa10cfc8674a4bd5d"
+        },
+        {
+          "path": "icons/favicon.ico",
+          "width": 48,
+          "height": 48,
+          "sha256": "d47e730e1106d4215d579dece68276a65f5abff4968732c0777c0b3213c61c61"
+        },
+        {
+          "path": "icons/favicon.png",
+          "width": 32,
+          "height": 32,
+          "sha256": "1f9e27af581e2c5b1913272802f06246dc55cf947e84e86d4162315a098c90d4"
+        }
+      ]
+    },
+    {
+      "key": "storefront",
+      "register_id": "WY-005",
+      "alt": "The Karmma & Kocktails storefront in Grapevine at night: a flower arch, prayer flags and a red carpet at the entrance",
+      "files": [
+        {
+          "path": "photos/storefront-400.webp",
+          "width": 400,
+          "height": 300,
+          "sha256": "949715cd732e0b0378dca1a06135e32e11a59ebbf3b14096ff433e3f4b8153fb"
+        },
+        {
+          "path": "photos/storefront-800.webp",
+          "width": 800,
+          "height": 600,
+          "sha256": "93469cc19f8a6244f7cea232ae4230edadb1b5cb4b9f06a54902fea19d49a6e6"
+        },
+        {
+          "path": "photos/storefront-1600.webp",
+          "width": 1600,
+          "height": 1200,
+          "sha256": "5610f52b77be6541451c9adfb157b791e500deae3b78698d05737e9e8df13baf"
+        }
+      ]
+    },
+    {
+      "key": "shrimp-chilli",
+      "register_id": "WA-018",
+      "alt": "Shrimp chilli in a red sauce with spring onion on a black plate",
+      "light": true,
+      "files": [
+        {
+          "path": "photos/shrimp-chilli-400.webp",
+          "width": 400,
+          "height": 267,
+          "sha256": "3771e1c68cf71ccd79eef2b47a6d03ce73731ab68de9367f61fea86572b50cab"
+        },
+        {
+          "path": "photos/shrimp-chilli-800.webp",
+          "width": 800,
+          "height": 534,
+          "sha256": "847f27d58328b963515b53f1cbc44693488d30a1bd8f457a530fc89cfd546c3b"
+        }
+      ]
+    },
+    {
+      "key": "thakali-set",
+      "register_id": "WX-003",
+      "alt": "A Himalayan Thakali Set on a brass plate: rice in the center with curry, lentil soup, sides, pickle and a gulab jamun",
+      "files": [
+        {
+          "path": "photos/thakali-set-320.webp",
+          "width": 320,
+          "height": 320,
+          "sha256": "1d849568f72fe812c5c28bfe7294f37765e4e59b04fb89fa23b7fa01cc9b3725"
+        },
+        {
+          "path": "photos/thakali-set-400.webp",
+          "width": 400,
+          "height": 400,
+          "sha256": "af0a7187e84bf93000cb1506550a3251af98e2eb5d17e4f266e4fe1972d2be65"
+        },
+        {
+          "path": "photos/thakali-set-720.webp",
+          "width": 720,
+          "height": 720,
+          "sha256": "bd313b5fe7cbbb88fd575b232d67a68c43a5f183a880cb84c2cd467b4770a314"
+        }
+      ]
+    },
+    {
+      "key": "chicken-65",
+      "register_id": "WA-028",
+      "alt": "Red Chicken 65 pieces on salad leaves on a long dark grey tray",
+      "files": [
+        {
+          "path": "photos/chicken-65-400.webp",
+          "width": 400,
+          "height": 400,
+          "sha256": "7dad726761938d71a2f7f140cdcf6d2edd86ffa55d2d3e0bef7f6619b9b1c905"
+        },
+        {
+          "path": "photos/chicken-65-600.webp",
+          "width": 600,
+          "height": 600,
+          "sha256": "c656f4194b3a6d9ba6f0b69d57468f74c469c138fd7a32f25b3fc844a01b1512"
+        }
+      ]
+    },
+    {
+      "key": "thukpa",
+      "register_id": "WA-042",
+      "alt": "A bowl of thukpa noodle soup topped with tomato, red onion, herbs and a lime wedge",
+      "files": [
+        {
+          "path": "photos/thukpa-400.webp",
+          "width": 400,
+          "height": 400,
+          "sha256": "7933efd228352dfc518cfe2cb219072994793183f3f17f97ef65f1b4d0e19b8e"
+        },
+        {
+          "path": "photos/thukpa-700.webp",
+          "width": 700,
+          "height": 700,
+          "sha256": "14e71a645c54cba3177ec907ab6bc80a6e41532e5dd783f63f30bdf70dddec21"
+        }
+      ]
+    },
+    {
+      "key": "group-dallas",
+      "register_id": "RP-027",
+      "alt": "Guests seated along a long dining table with dishes and drinks at Karmma & Kocktails in Dallas, several raising their glasses",
+      "files": [
+        {
+          "path": "photos/group-dallas-400.webp",
+          "width": 400,
+          "height": 300,
+          "sha256": "e709d093aa4fd885c8472e46a5db99d77d87e18aadf81aa2e2355d730ea2a615"
+        },
+        {
+          "path": "photos/group-dallas-720.webp",
+          "width": 720,
+          "height": 540,
+          "sha256": "434e71c43e2d29dfd8b98c7880dbefba941da113b287861f8ad718d3d153527d"
+        },
+        {
+          "path": "photos/group-dallas-1600.webp",
+          "width": 1600,
+          "height": 1200,
+          "sha256": "3d4d7c07856c5da9efafda19e3315e15b48ab426d39ce542d908e8d56c81a78c"
+        }
+      ]
+    },
+    {
+      "key": "group-grapevine",
+      "register_id": "RP-028",
+      "alt": "Guests seated along a long dining table with dishes and drinks at Karmma & Kocktails in Grapevine, with the bar behind them",
+      "files": [
+        {
+          "path": "photos/group-grapevine-400.webp",
+          "width": 400,
+          "height": 300,
+          "sha256": "46d628c926238275d8d7adaba1bcff04d36ae24699fedc622b5dbc91e2c29df8"
+        },
+        {
+          "path": "photos/group-grapevine-720.webp",
+          "width": 720,
+          "height": 540,
+          "sha256": "90151eb5bae861d281ace64e7fcf89ff5e333b506f2109d1cf8fb97954c9c984"
+        },
+        {
+          "path": "photos/group-grapevine-1600.webp",
+          "width": 1600,
+          "height": 1200,
+          "sha256": "a3fc9a998454d88181b415908a7f17bd098265dc71db27d6c295c94c0ff24a50"
+        }
+      ]
+    },
+    {
+      "key": "momo",
+      "register_id": "GA-008",
+      "alt": "Steamed momos around a cup of orange dipping sauce in an open bamboo steamer",
+      "files": [
+        {
+          "path": "photos/momo-400.webp",
+          "width": 400,
+          "height": 378,
+          "sha256": "38bd30f388339967f2accce794ac043e5fe6e2feb61c87ecec5653277c34ddb4"
+        },
+        {
+          "path": "photos/momo-800.webp",
+          "width": 800,
+          "height": 756,
+          "sha256": "50f56c0f234f9b846e9520057efa5f165926d633b047b50c308343306c0b7428"
+        }
+      ]
+    },
+    {
+      "key": "sekuwa-set",
+      "register_id": "WA-048",
+      "alt": "A sekuwa set on a brass plate: grilled chicken pieces on salad leaves, flattened rice, a crunchy snack mix and pickled carrot and beet",
+      "files": [
+        {
+          "path": "photos/sekuwa-set-400.webp",
+          "width": 400,
+          "height": 299,
+          "sha256": "325b093975530209f0d640650c4df2606bfb0e08743abd0fb6746a5f3d43371e"
+        },
+        {
+          "path": "photos/sekuwa-set-780.webp",
+          "width": 780,
+          "height": 584,
+          "sha256": "2e6d0e8da3c2b880b99a5e77b25a36132f77a603c08c002299b78753c99bca42"
+        }
+      ]
+    },
+    {
+      "key": "butter-chicken",
+      "register_id": "GA-002",
+      "alt": "Butter chicken in an orange sauce with a cream swirl and dried herbs in a copper bowl with brass handles",
+      "files": [
+        {
+          "path": "photos/butter-chicken-400.webp",
+          "width": 400,
+          "height": 256,
+          "sha256": "7a5b3e46e759c6eaf0cb8c23732b104ca87806d84ea4d21e517fa5c82b06ac0d"
+        },
+        {
+          "path": "photos/butter-chicken-800.webp",
+          "width": 800,
+          "height": 513,
+          "sha256": "4d83d1ef8c73025ec94ba1afd0fbe5d48f6300e7420406742b4f1cb8515d0715"
+        }
+      ]
+    },
+    {
+      "key": "fried-momo",
+      "register_id": "MP-011",
+      "alt": "Pan-fried momos on salad leaves on a white plate, with a small bowl of orange dipping sauce",
+      "files": [
+        {
+          "path": "photos/fried-momo-400.webp",
+          "width": 400,
+          "height": 400,
+          "sha256": "76c5a7c986337c96c0d27900a82a8cb01733b75dcc636f61dc1ce7702a5e1c9f"
+        }
+      ]
+    },
+    {
+      "key": "choila-momo",
+      "register_id": "MP-008",
+      "alt": "Momos in a red spice coating with chopped garlic and herbs on salad leaves in a black bowl",
+      "files": [
+        {
+          "path": "photos/choila-momo-400.webp",
+          "width": 400,
+          "height": 400,
+          "sha256": "d13e0c56bfd70e8e9e30f800e3996162c6dee5c7d7a2d251b5cd1a7bb7cc29b8"
+        }
+      ]
+    },
+    {
+      "key": "nitro",
+      "register_id": "MP-018",
+      "alt": "Crispy fried chicken pieces with salad leaves on a long black plate",
+      "files": [
+        {
+          "path": "photos/nitro-400.webp",
+          "width": 400,
+          "height": 236,
+          "sha256": "8b2ce411a1ac73052420e8d1d660542190a485d748f3aa4d132e0dcc488ba496"
+        }
+      ]
+    },
+    {
+      "key": "himalayan-curry",
+      "register_id": "WA-029",
+      "alt": "An orange curry with meat pieces and chopped herbs in a copper bowl",
+      "files": [
+        {
+          "path": "photos/himalayan-curry-400.webp",
+          "width": 400,
+          "height": 400,
+          "sha256": "3d0e680bb18524d4a67d7a049d3a467ad5c52526ef8b4085306502c62d3cd656"
+        }
+      ]
+    },
+    {
+      "key": "karmas-delight",
+      "register_id": "WO-050",
+      "alt": "Grilled meats in a red sauce with onion and salad leaves on a foil-lined sizzler plate",
+      "files": [
+        {
+          "path": "photos/karmas-delight-400.webp",
+          "width": 400,
+          "height": 298,
+          "sha256": "65845e6518bc20f47d07f7387a59babe0f7fa1e585e2f7b0cb1a6482500b2339"
+        }
+      ]
+    },
+    {
+      "key": "chicken-tandoori",
+      "register_id": "MP-052",
+      "alt": "Tandoori chicken with sliced onion on cabbage leaves on a foil-lined sizzler plate",
+      "files": [
+        {
+          "path": "photos/chicken-tandoori-400.webp",
+          "width": 400,
+          "height": 385,
+          "sha256": "bbb33f48577dd60bbf819a3df1b51febd4353f4796e41514cb5529c4e397c4b0"
+        }
+      ]
+    },
+    {
+      "key": "choila-set",
+      "register_id": "MP-054",
+      "alt": "A brass plate with spiced grilled meat on salad leaves, rice, a red bean mix, potato pieces and carrot and cucumber slices",
+      "files": [
+        {
+          "path": "photos/choila-set-400.webp",
+          "width": 400,
+          "height": 400,
+          "sha256": "ca0fbf92110e1ee5f48be48745cdb4849ea7931bf13bbccb97aef8073581bd4c"
+        }
+      ]
+    },
+    {
+      "key": "biryani",
+      "register_id": "MP-050",
+      "alt": "Biryani rice topped with red onion rings, fried onion and a boiled egg in a metal bowl, with a small cup of white sauce",
+      "files": [
+        {
+          "path": "photos/biryani-400.webp",
+          "width": 400,
+          "height": 400,
+          "sha256": "a52ea8c5f803aa7add144ae6f4b4a6032c50eeaf226445be3bc38fe058192b01"
+        }
+      ]
+    },
+    {
+      "key": "garlic-naan",
+      "register_id": "MP-055",
+      "alt": "Garlic naan with chopped herbs, cut into pieces, on white paper",
+      "files": [
+        {
+          "path": "photos/garlic-naan-400.webp",
+          "width": 400,
+          "height": 400,
+          "sha256": "1ebe576481f6c06ecdfe6ca5bda09928eb582bf2b1d3e3498ab2b8a18f522a61"
+        }
+      ]
+    },
+    {
+      "key": "dallas-storefront",
+      "register_id": "DP-001",
+      "alt": "The Karmma & Kocktails storefront in Dallas at dusk: the neon window sign reads Karmma & Kocktails, Restaurant & Bar",
+      "files": [
+        {
+          "path": "photos/dallas-storefront-400.webp",
+          "width": 400,
+          "height": 300,
+          "sha256": "71bc958eca320005167cca2c2a8b5f6ebe41be8df8fdec8e0a779006c2827322"
+        },
+        {
+          "path": "photos/dallas-storefront-720.webp",
+          "width": 720,
+          "height": 540,
+          "sha256": "4a4e6dc5b855210ef1d61a2fd443c6cd061ea59dc51b66492e0229494c2558d2"
+        }
+      ]
+    }
+  ]
+}

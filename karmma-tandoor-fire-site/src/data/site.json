@@ -1,0 +1,65 @@
+{
+  "brand": {
+    "name": "Karmma & Kocktails",
+    "alternate_name": "Karma & Kocktails",
+    "tagline": "Nepali & Indian Restaurant & Bar"
+  },
+  "domain": "https://www.karmmankocktails.com",
+  "time_zone": "America/Chicago",
+  "social": {
+    "instagram": "https://www.instagram.com/karmma_and_kocktails/",
+    "youtube": "https://www.youtube.com/@karmmakocktails"
+  },
+  "release": {
+    "mode": "preview",
+    "hours_launch_gate": true,
+    "accept_unconfirmed_hours": false,
+    "story_approved": true
+  },
+  "legal": {
+    "hookah": "Hookah available at Dallas for guests 21 and older. Ask our staff.",
+    "alcohol_to_go": "Alcohol to go: 21 and older, valid photo ID required, must be ordered with food.",
+    "allergen": "Please tell your server about any allergies.",
+    "entities": [
+      {"name": "Teatro Bistro LLC", "location": "grapevine"},
+      {"name": "Shresha Foods Inc", "location": "dallas"}
+    ]
+  },
+  "analytics": {
+    "enabled": false,
+    "token": ""
+  },
+  "enquiry": {
+    "endpoint": ""
+  },
+  "home": {
+    "signature_ids": [
+      "grapevine:himalayan-thakali-set",
+      "dallas:himalayan-thakali-set",
+      "grapevine:steam-momo",
+      "dallas:steam-momo",
+      "grapevine:sekuwa-set",
+      "dallas:sekuwa-set",
+      "grapevine:karmas-delight",
+      "dallas:karmas-delight",
+      "grapevine:butter-chicken",
+      "dallas:butter-chicken-shrimp",
+      "grapevine:chicken-65",
+      "dallas:chicken-65",
+      "dallas:himalayan-mule-2",
+      "dallas:gurkhas-old-fashioned",
+      "dallas:karma-sutra",
+      "dallas:karma-colada",
+      "grapevine:himalayan-mule-2",
+      "grapevine:gurkhas-old-fashioned",
+      "grapevine:karma-sutra",
+      "grapevine:karmas-punch"
+    ],
+    "signature_pairs": [
+      [
+        "grapevine:butter-chicken",
+        "dallas:butter-chicken-shrimp"
+      ]
+    ]
+  }
+}

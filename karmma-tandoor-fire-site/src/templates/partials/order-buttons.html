@@ -1,0 +1,93 @@
+{#- ORDER CONTROLS (SCOPE F1, BUILD-PLAN 8). The ONLY template that writes an order link, the
+    provider name or any pickup/delivery wording. Every other template imports these macros.
+    Link: locations.json <loc>.order_url through order_link() (same tab, never a parameter).
+    Wording: "Order Dallas pickup or delivery on Toast" / "Order Grapevine pickup on Toast",
+    from <loc>.delivery_on_toast. Same tab (never target="_blank"); no aria-label anywhere: the
+    accessible name is the visible text (plus the hidden location name where the place already
+    names it). No alcohol wording in this partial (BUILD-PLAN 8). W4 finished it. -#}
+{% macro what(L) %}{{ "pickup or delivery" if L.delivery_on_toast else "pickup" }}{% endmacro %}
+{% macro mode(L) %}{{ "pickup-delivery" if L.delivery_on_toast else "pickup" }}{% endmacro %}
+
+{#- One order button. variant: chooser | quick | sm | lg | card | sig | row. show_loc: the location
+    name is visible (otherwise it is only read out, the place already names the location).
+    The whole label sits in ONE span: the links are inline-flex, and loose text next to the
+    hidden .vh span would become separate flex items and lose the space ("Orderpickup"). -#}
+{% macro button(key, L, variant="sm", show_loc=false) -%}
+{%- set size = {"chooser": " btn--sm", "quick": " btn--sm", "sm": " btn--sm", "lg": " btn--lg"}.get(variant, "") -%}
+<a class="btn btn--primary btn--wide btn--order{{ size }}" href="{{ order_link(L) }}" data-loc="{{ key }}" data-href="order" data-mode="{{ mode(L) }}">
+{%- if variant in ("lg", "card") %}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>{% endif -%}
+<span class="btn__label">Order {% if show_loc %}{{ L.short }} {% else %}<span class="vh">{{ L.short }} </span>{% endif %}{{ what(L) }} on Toast</span></a>
+{%- endmacro %}
+
+{% macro buttons(key, L, variant="sm", show_loc=false) -%}
+<span class="order-ctl">{{ button(key, L, variant, show_loc) }}</span>
+{%- endmacro %}
+
+{#- The order chooser (header and mobile bar). where: header | mbar -#}
+{% macro chooser(locations, where="header") -%}
+<details class="chooser chooser--order kk-no-loc"><summary class="btn btn--primary{% if where == 'header' %} btn--sm{% endif %}">{% if where == "mbar" %}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>{% endif %}<span>Order online</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="chooser__panel"><p class="chooser__title">Order online from</p>
+{%- for key, L in locations.items() -%}
+<div class="chooser__loc" data-loc="{{ key }}"><p class="chooser__name">{{ L.short }}</p><p class="chooser__meta"><span>{{ L.area }}</span> · {{ what(L) }} on Toast</p><div class="chooser__modes">{{ buttons(key, L, "chooser") }}</div></div>
+{%- endfor -%}
+<p class="chooser__note">You choose your dishes and pay on the restaurant&rsquo;s own ordering page. <a href="/order/">How ordering works</a></p></div></details>
+{%- endmacro %}
+
+{#- G3: the header / bottom bar order button once a restaurant is chosen: ONE direct Toast link per
+    location, tagged data-for (the hiding rule in style.css shows the chosen one); hidden while no choice
+    exists (kk-if-loc), when the chooser above is the fallback. where: header | mbar -#}
+{% macro direct(locations, where="header") -%}
+{%- for key, L in locations.items() -%}
+<a class="btn btn--primary btn--order kk-if-loc{% if where == 'header' %} btn--sm{% endif %}" href="{{ order_link(L) }}" data-loc="{{ key }}" data-for="{{ key }}" data-href="order" data-mode="{{ mode(L) }}">{% if where == "mbar" %}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>{% endif %}<span class="btn__label">Order online<span class="vh">, {{ L.short }} {{ what(L) }} on Toast</span></span></a>
+{%- endfor -%}
+{%- endmacro %}
+
+{#- "You order and pay on our Toast ordering page." (style our) or "You order and pay on Dallas's Toast page." (style place) -#}
+{% macro pay_note(L, style="our") -%}
+{%- if style == "place" -%}You order {{ what(L) }} and pay on {{ L.short }}&rsquo;s Toast page.{%- else -%}You order {{ what(L) }} and pay on our Toast ordering page.{%- endif -%}
+{%- endmacro %}
+
+{#- Location page "Ordering online" rows. -#}
+{% macro rows(key, L) -%}
+<li><span class="lp-rows__n" aria-hidden="true">01</span><p>{% if L.delivery_on_toast %}<strong>Pickup and delivery through Toast:</strong> choose pickup or delivery on our Toast ordering page, add your dishes and pay.{% else %}<strong>Pickup through Toast:</strong> order on our Toast ordering page, then collect your food at the restaurant.{% endif %}</p></li>
+{%- endmacro %}
+
+{#- Location page FAQ answer about ordering. -#}
+{% macro faq_answer(L) -%}
+Yes. Order {{ what(L) }} on our Toast ordering page, where you add your dishes and pay.
+{%- endmacro %}
+
+{#- Home "How to join us": one sentence for both restaurants. -#}
+{% macro summary(locations) -%}
+Order on your restaurant&rsquo;s own Toast ordering page:{% for key, L in locations.items() %}{% if not loop.first %}{{ " and" if loop.last else "," }}{% endif %} {{ what(L) }} in {{ L.short }}{% endfor %}.
+{%- endmacro %}
+
+{#- Footer order link for one location column. -#}
+{% macro footer_link(key, L) -%}
+<li class="footer__order"><a href="{{ order_link(L) }}" data-loc="{{ key }}" data-href="order" data-mode="{{ mode(L) }}"><span>Order <span class="vh">{{ L.short }} </span>{{ what(L) }} on Toast</span></a></li>
+{%- endmacro %}
+
+{#- Gift card button (W4b, A10, client answer 6c): one location's Toast gift card page from
+    locations.json <loc>.links.gift_card, exactly as stored (same tab, never a parameter). Nothing
+    at all while that link is empty. Label "Gift card, Grapevine" / "Gift card, Dallas". There is
+    no loyalty or rewards link (links.loyalty stays empty and is never written). -#}
+{% macro gift_button(key, L) -%}
+{%- if L.links.gift_card %}<a class="btn btn--secondary btn--sm" href="{{ link(L.links.gift_card) }}" data-loc="{{ key }}" data-for="{{ key }}" data-href="gift"><span>Gift card, {{ L.short }}</span></a>{% endif -%}
+{%- endmacro %}
+
+{#- Order page gift card line: one short sentence and one button per location whose link is set;
+    nothing at all (not even the wrapper) while no link is set. -#}
+{% macro gift_buttons(locations) -%}
+{%- set ns = namespace(any=false) -%}
+{%- for key, L in locations.items() %}{% if L.links.gift_card %}{% set ns.any = true %}{% endif %}{% endfor -%}
+{%- if ns.any -%}
+<div class="op-gift-line"><p class="small muted kk-no-loc">Gift cards are sold on each restaurant&rsquo;s own Toast page.</p><p class="small muted kk-if-loc">Gift cards are sold on our Toast page.</p>
+<div class="btn-row op-gift">
+{%- for key, L in locations.items() %}{{ gift_button(key, L) }}{% endfor -%}
+</div></div>
+{%- endif -%}
+{%- endmacro %}
+
+{#- Home signature plates: one button per location; the location switch shows one at a time. -#}
+{% macro sig_buttons(locations, keys, default) -%}
+{%- for key in keys %}{% set L = locations[key] %}<span class="order-ctl" data-sig-for="{{ key }}"{% if key != default %} hidden{% endif %}>{{ button(key, L, "sig", true) }}</span>{% endfor -%}
+{%- endmacro %}

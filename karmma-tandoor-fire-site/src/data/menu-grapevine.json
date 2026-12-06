@@ -1,0 +1,2801 @@
+{
+  "location": "grapevine",
+  "categories": [
+    {
+      "id": "veg-appetizers",
+      "name": "Vegetarian Appetizers",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "vegetable-pakora",
+          "name": "Vegetable Pakora",
+          "description": "Crispy vegetable fritters.",
+          "price": 10,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "karmas-spicy-potatoes",
+          "name": "Karma's Spicy Potatoes",
+          "description": "Potato cubes stir-fried with the kitchen's spice blend.",
+          "price": 12.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "samosa-3-pcs",
+          "name": "Samosa (3 pcs)",
+          "description": "",
+          "price": 10,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "balsamic-sprouts",
+          "name": "Balsamic Sprouts",
+          "description": "Crispy roasted brussels sprouts with a glazed balsamic sauce.",
+          "price": 12.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "baby-corn-chilli",
+          "name": "Baby Corn Chilli",
+          "description": "",
+          "price": 13.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "paneer-chilli",
+          "name": "Paneer Chilli",
+          "description": "",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "gobi-manchurian",
+          "name": "Gobi Manchurian",
+          "description": "Crispy cauliflower in a spicy Indo-Chinese garlic-soy sauce.",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "chips-chilli",
+          "name": "Chips Chilli",
+          "description": "",
+          "price": 11,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "fries",
+          "name": "Fries",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "label": "Regular",
+              "price": 6
+            },
+            {
+              "label": "Masala",
+              "price": 8
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "papadam",
+          "name": "Papadam",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "label": "Plain",
+              "price": 1.99
+            },
+            {
+              "label": "Masala",
+              "price": 4.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "nonveg-appetizers",
+      "name": "Non-Vegetarian Appetizers",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "chicken-lollipop-5-pcs",
+          "name": "Chicken Lollipop (5 pcs)",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "label": "Dry",
+              "price": 15.99
+            },
+            {
+              "label": "Gravy",
+              "price": 17.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "dynamite-chicken",
+          "name": "Dynamite Chicken",
+          "description": "",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "chicken-chilli",
+          "name": "Chicken Chilli",
+          "description": "",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "chicken-65",
+          "name": "Chicken 65",
+          "description": "In a yogurt-based sauce.",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "chicken-65",
+          "photo_alt": "Red Chicken 65 pieces on salad leaves on a long dark grey tray",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "mustang-chicken",
+          "name": "Mustang Chicken",
+          "description": "With Himalayan pepper.",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "sambal-lamb",
+          "name": "Sambal Lamb",
+          "description": "",
+          "price": 16,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "shrimp-chilli",
+          "name": "Shrimp Chilli",
+          "description": "",
+          "price": 16,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "shrimp-chilli",
+          "photo_alt": "Shrimp chilli in a red sauce with spring onion on a black plate",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "chaat",
+      "name": "Chaat & Munchies",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "samosa-chaat",
+          "name": "Samosa Chaat",
+          "description": "",
+          "price": 10,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "dahi-puri",
+          "name": "Dahi Puri",
+          "description": "",
+          "price": 8,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "pani-puri",
+          "name": "Pani Puri",
+          "description": "",
+          "price": 8,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "chatpate",
+          "name": "Chatpate",
+          "description": "",
+          "price": 7,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "himalayan",
+      "name": "Himalayan Delights",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "himalayan-thakali-set",
+          "name": "Himalayan Thakali Set",
+          "description": "Rice, lentil soup, curry, seasonal vegetables or protein, and pickle.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Chicken",
+              "price": 24.99
+            },
+            {
+              "label": "Lamb",
+              "price": 24.99
+            },
+            {
+              "label": "Goat",
+              "price": 26.99
+            },
+            {
+              "label": "Vegetable",
+              "price": 24.99
+            },
+            {
+              "label": "Shrimp",
+              "price": 26.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "thakali-set",
+          "photo_alt": "A Himalayan Thakali Set on a brass plate: rice in the center with curry, lentil soup, sides, pickle and a gulab jamun",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "sekuwa-set",
+          "name": "Sekuwa Set",
+          "description": "Spice-marinated meat grilled over an open flame, with beaten rice, achar and Nepali sides.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Chicken",
+              "price": 19.99
+            },
+            {
+              "label": "Lamb",
+              "price": 21.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "sekuwa-set",
+          "photo_alt": "A sekuwa set on a brass plate: grilled chicken pieces on salad leaves, flattened rice, a crunchy snack mix and pickled carrot and beet",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "choila-set",
+          "name": "Choila Set",
+          "description": "Smoked, spiced meat with mustard oil, garlic and chilli, with beaten rice and pickle.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Chicken",
+              "price": 19.99
+            },
+            {
+              "label": "Lamb",
+              "price": 21.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "choila-set",
+          "photo_alt": "A brass plate with spiced grilled meat on salad leaves, rice, a red bean mix, potato pieces and carrot and cucumber slices",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "momo",
+      "name": "Momo (Dumplings)",
+      "note": "Chicken or vegetable.",
+      "bar": false,
+      "items": [
+        {
+          "id": "steam-momo",
+          "name": "Steam Momo",
+          "description": "Steamed dumplings with a chicken or vegetable filling.",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "momo",
+          "photo_alt": "Steamed momos around a cup of orange dipping sauce in an open bamboo steamer",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "jhol-momo",
+          "name": "Jhol Momo",
+          "description": "Jhol momo with a chicken or vegetable filling.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "fried-momo",
+          "name": "Fried Momo",
+          "description": "Fried dumplings with a chicken or vegetable filling.",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "fried-momo",
+          "photo_alt": "Pan-fried momos on salad leaves on a white plate, with a small bowl of orange dipping sauce",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "chilli-momo",
+          "name": "Chilli Momo",
+          "description": "Spicy chili momo with a chicken or vegetable filling.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "momo-555",
+          "name": "Momo 555",
+          "description": "Momo 555 with a chicken or vegetable filling.",
+          "price": 16.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "choila-momo",
+          "name": "Choila Momo",
+          "description": "Choila momo with a chicken or vegetable filling.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "choila-momo",
+          "photo_alt": "Momos in a red spice coating with chopped garlic and herbs on salad leaves in a black bowl",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "butter-tikka-momo",
+          "name": "Butter/Tikka Momo",
+          "description": "Butter and Tikka momo with a chicken or vegetable filling.",
+          "price": 16,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "specials",
+      "name": "Karma's Specials",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "jhatka-chicken",
+          "name": "Jhatka Chicken",
+          "description": "",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "karmas-delight",
+          "name": "Karma's Delight",
+          "description": "Tandoor platter: chicken tikka, lamb, shrimp and fish.",
+          "price": 24,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "karmas-delight",
+          "photo_alt": "Grilled meats in a red sauce with onion and salad leaves on a foil-lined sizzler plate",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "chefs-special-fried-rice",
+          "name": "Chef's Special Fried Rice",
+          "description": "Chicken, mutton, shrimp and vegetables.",
+          "price": 16,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "tandoori",
+      "name": "Tandoori & Sekuwa",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "chicken-tandoori",
+          "name": "Chicken Tandoori",
+          "description": "",
+          "price": 21,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "chicken-tandoori",
+          "photo_alt": "Tandoori chicken with sliced onion on cabbage leaves on a foil-lined sizzler plate",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "paneer-kebab",
+          "name": "Paneer Kebab",
+          "description": "",
+          "price": 20,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "tandoori-shrimp",
+          "name": "Tandoori Shrimp",
+          "description": "",
+          "price": 23,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "achari-chicken",
+          "name": "Achari Chicken",
+          "description": "",
+          "price": 21,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "lamb-chops",
+          "name": "Lamb Chops",
+          "description": "House spices, mint chutney.",
+          "price": 33,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "veg-entrees",
+      "name": "Vegetarian Entrées",
+      "note": "Served with basmati rice.",
+      "bar": false,
+      "items": [
+        {
+          "id": "paneer-tikka-masala",
+          "name": "Paneer Tikka Masala",
+          "description": "",
+          "price": 21,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "butter-paneer",
+          "name": "Butter Paneer",
+          "description": "",
+          "price": 21,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "malai-kofta",
+          "name": "Malai Kofta",
+          "description": "",
+          "price": 22,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "dal-makhani",
+          "name": "Dal Makhani",
+          "description": "",
+          "price": 20,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "dal-tadka",
+          "name": "Dal Tadka",
+          "description": "",
+          "price": 19.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "aloo-gobi-masala",
+          "name": "Aloo Gobi Masala",
+          "description": "",
+          "price": 19,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "okra-masala",
+          "name": "Okra Masala",
+          "description": "",
+          "price": 19,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "navarattan-korma",
+          "name": "Navarattan Korma",
+          "description": "",
+          "price": 20,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "palak-paneer",
+          "name": "Palak Paneer",
+          "description": "",
+          "price": 20,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "kadhai-paneer",
+          "name": "Kadhai Paneer",
+          "description": "",
+          "price": 20,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "matar-paneer",
+          "name": "Matar Paneer",
+          "description": "",
+          "price": 20,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "mushroom-curry",
+          "name": "Mushroom Curry",
+          "description": "",
+          "price": 19.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "channa-masala",
+          "name": "Channa Masala",
+          "description": "",
+          "price": 19,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "nonveg-entrees",
+      "name": "Non-Vegetarian Entrées",
+      "note": "Served with basmati rice.",
+      "bar": false,
+      "items": [
+        {
+          "id": "butter-chicken",
+          "name": "Butter Chicken",
+          "description": "Aromatic chicken in creamy curry sauce.",
+          "price": 21,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "butter-chicken",
+          "photo_alt": "Butter chicken in an orange sauce with a cream swirl and dried herbs in a copper bowl with brass handles",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "chicken-tikka-masala",
+          "name": "Chicken Tikka Masala",
+          "description": "",
+          "price": 21,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "rogan-josh",
+          "name": "Rogan Josh",
+          "description": "Bone-in goat.",
+          "price": 23,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "egg-masala",
+          "name": "Egg Masala",
+          "description": "",
+          "price": 18.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "korma",
+          "name": "Korma",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "label": "Chicken",
+              "price": 21.99
+            },
+            {
+              "label": "Lamb",
+              "price": 23.99
+            },
+            {
+              "label": "Shrimp",
+              "price": 23.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "saag",
+          "name": "Saag",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "label": "Chicken",
+              "price": 21.99
+            },
+            {
+              "label": "Lamb",
+              "price": 23.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "kadhai",
+          "name": "Kadhai",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "label": "Chicken",
+              "price": 21.99
+            },
+            {
+              "label": "Lamb",
+              "price": 23.99
+            },
+            {
+              "label": "Goat",
+              "price": 23.99
+            },
+            {
+              "label": "Shrimp",
+              "price": 23.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karmas-special-curry",
+          "name": "Karma's Special Curry",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "label": "Chicken",
+              "price": 21.99
+            },
+            {
+              "label": "Lamb",
+              "price": 23.99
+            },
+            {
+              "label": "Goat",
+              "price": 23.99
+            },
+            {
+              "label": "Shrimp",
+              "price": 23.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "himalayan-curry",
+          "photo_alt": "An orange curry with meat pieces and chopped herbs in a copper bowl",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "vindaloo",
+          "name": "Vindaloo",
+          "description": "Spicy.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Chicken",
+              "price": 21.99
+            },
+            {
+              "label": "Lamb",
+              "price": 23.99
+            },
+            {
+              "label": "Shrimp",
+              "price": 23.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "malabari-curry",
+          "name": "Malabari Curry",
+          "description": "Coconut-infused.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Fish",
+              "price": 22
+            },
+            {
+              "label": "Shrimp",
+              "price": 23
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "biryani",
+      "name": "Biryani",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "chicken-biryani",
+          "name": "Chicken Biryani",
+          "description": "",
+          "price": 20,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "biryani",
+          "photo_alt": "Biryani rice topped with red onion rings, fried onion and a boiled egg in a metal bowl, with a small cup of white sauce",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "goat-biryani",
+          "name": "Goat Biryani",
+          "description": "",
+          "price": 22,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "lamb-biryani",
+          "name": "Lamb Biryani",
+          "description": "",
+          "price": 22,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "vegetable-biryani",
+          "name": "Vegetable Biryani",
+          "description": "",
+          "price": 19,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "rice-noodles",
+      "name": "Fried Rice & Noodles",
+      "note": "Add egg $1.49.",
+      "bar": false,
+      "items": [
+        {
+          "id": "egg-fried-rice",
+          "name": "Egg Fried Rice",
+          "description": "",
+          "price": 12,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "fried-rice",
+          "name": "Fried Rice",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "label": "Chicken",
+              "price": 14
+            },
+            {
+              "label": "Goat",
+              "price": 16
+            },
+            {
+              "label": "Lamb",
+              "price": 16
+            },
+            {
+              "label": "Paneer",
+              "price": 14.99
+            },
+            {
+              "label": "Veg",
+              "price": 12
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "hawaiian-fried-rice",
+          "name": "Hawaiian Fried Rice",
+          "description": "",
+          "price": 16,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "egg-chowmein",
+          "name": "Egg Chowmein",
+          "description": "",
+          "price": 13.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "chowmein",
+          "name": "Chowmein",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "label": "Chicken",
+              "price": 14.99
+            },
+            {
+              "label": "Goat",
+              "price": 16.99
+            },
+            {
+              "label": "Lamb",
+              "price": 16.99
+            },
+            {
+              "label": "Veg",
+              "price": 13.99
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "shrimp-chowmein",
+          "name": "Shrimp Chowmein",
+          "description": "",
+          "price": 16.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "thukpa",
+          "name": "Thukpa",
+          "description": "Himalayan noodle soup.",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "thukpa",
+          "photo_alt": "A bowl of thukpa noodle soup topped with tomato, red onion, herbs and a lime wedge",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "wings",
+      "name": "Wings (5 pcs)",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "spicy-garlic-wings",
+          "name": "Spicy Garlic Wings",
+          "description": "",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "honey-garlic-wings",
+          "name": "Honey Garlic Wings",
+          "description": "",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "masala-wings",
+          "name": "Masala Wings",
+          "description": "",
+          "price": 15.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "tandoori-wings",
+          "name": "Tandoori Wings",
+          "description": "",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "breads",
+      "name": "Naan & Breads",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "plain-naan",
+          "name": "Plain Naan",
+          "description": "",
+          "price": 3.5,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "butter-naan",
+          "name": "Butter Naan",
+          "description": "",
+          "price": 4,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "garlic-naan",
+          "name": "Garlic Naan",
+          "description": "",
+          "price": 4.5,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "garlic-naan",
+          "photo_alt": "Garlic naan with chopped herbs, cut into pieces, on white paper",
+          "photo_rights_ok": true,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "bullet-naan",
+          "name": "Bullet Naan",
+          "description": "",
+          "price": 4.5,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "cheese-naan",
+          "name": "Cheese Naan",
+          "description": "",
+          "price": 5,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "chef-special-naan",
+          "name": "Chef Special Naan",
+          "description": "",
+          "price": 6,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "tandoori-roti",
+          "name": "Tandoori Roti",
+          "description": "",
+          "price": 3.5,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "naan-basket-choose-3",
+          "name": "Naan Basket (choose 3)",
+          "description": "",
+          "price": 13,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "kids",
+      "name": "Kids",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "kids-delight",
+          "name": "Kids Delight",
+          "description": "Fries, butter chicken and rice.",
+          "price": 12,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "chicken-tenders",
+          "name": "Chicken Tenders",
+          "description": "With fries and rice.",
+          "price": 12,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "gulab-jamun",
+          "name": "Gulab Jamun",
+          "description": "",
+          "price": 6,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "kheer",
+          "name": "Kheer",
+          "description": "Rice pudding.",
+          "price": 7,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "mithai-chaat",
+          "name": "Mithai Chaat",
+          "description": "",
+          "price": 10,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Non-Alcoholic Drinks",
+      "note": "",
+      "bar": false,
+      "items": [
+        {
+          "id": "iced-tea",
+          "name": "Iced Tea",
+          "description": "",
+          "price": 2.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "plain-lassi",
+          "name": "Plain Lassi",
+          "description": "",
+          "price": 7.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "mango-lassi",
+          "name": "Mango Lassi",
+          "description": "",
+          "price": 8.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "masala-chai",
+          "name": "Masala Chai",
+          "description": "",
+          "price": 4.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "thai-tea",
+          "name": "Thai Tea",
+          "description": "Add boba $1.49.",
+          "price": 7.99,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "happy-hour",
+      "name": "Happy Hour",
+      "note": "Please drink responsibly.",
+      "bar": true,
+      "items": [
+        {
+          "id": "classic-tini",
+          "name": "Classic Tini",
+          "description": "Gin or vodka.",
+          "price": 8,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "dirty-martini",
+          "name": "Dirty Martini",
+          "description": "",
+          "price": 8,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "cosmopolitan",
+          "name": "Cosmopolitan",
+          "description": "",
+          "price": 8,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "electritini",
+          "name": "Electritini",
+          "description": "",
+          "price": 8,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "lemon-drop-martini",
+          "name": "Lemon Drop Martini",
+          "description": "",
+          "price": 8,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "strawberry-lemon-drop",
+          "name": "Strawberry Lemon Drop",
+          "description": "",
+          "price": 8,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "himalayan-mule",
+          "name": "Himalayan Mule",
+          "description": "",
+          "price": 9,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "mumbai-buzz",
+          "name": "Mumbai Buzz",
+          "description": "",
+          "price": 9,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karma-colada",
+          "name": "Karma Colada",
+          "description": "",
+          "price": 9,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "margarita-tamarind-rita",
+          "name": "Margarita / Tamarind-Rita",
+          "description": "",
+          "price": 9,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karmma-shots",
+          "name": "Karmma shots",
+          "description": "Green Tea, Lemon Drop, Mexican Candy or Jager.",
+          "price": 7,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "house-wine",
+          "name": "House wine",
+          "description": "Cabernet, Merlot or House Chardonnay.",
+          "price": 5,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "local-beer",
+          "name": "Local beer",
+          "description": "Mc Ultra, Miller Lite, Shiner Bock, Corona.",
+          "price": 4,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "imported-beer",
+          "name": "Imported beer",
+          "description": "Taaj, Blue Moon.",
+          "price": 5,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "chilli-garlic-wings-4-pcs",
+          "name": "Chilli Garlic Wings (4 pcs)",
+          "description": "",
+          "price": 9,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "loaded-butter-chicken-fries",
+          "name": "Loaded Butter Chicken Fries",
+          "description": "",
+          "price": 9,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "chilli-chicken-nitro-chicken",
+          "name": "Chilli Chicken / Nitro Chicken",
+          "description": "",
+          "price": 9,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "mustangey-potatoes",
+          "name": "Mustangey Potatoes",
+          "description": "",
+          "price": 9,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "crisp-brussels",
+          "name": "Crisp Brussels",
+          "description": "",
+          "price": 9,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "cocktails",
+      "name": "Cocktails",
+      "note": "",
+      "bar": true,
+      "items": [
+        {
+          "id": "classic-tini-2",
+          "name": "Classic Tini",
+          "description": "",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "electric-tini",
+          "name": "Electric Tini",
+          "description": "",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karmas-tini",
+          "name": "Karma's Tini",
+          "description": "X-Rated liqueur, Malibu rum and pineapple juice, shaken over ice.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "cosmopolitan-2",
+          "name": "Cosmopolitan",
+          "description": "",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "lemon-drop-tini",
+          "name": "Lemon Drop Tini",
+          "description": "Absolut Citron vodka, fresh lemon juice and sugar rim.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "strawberry-lemon-drop-tini",
+          "name": "Strawberry Lemon Drop Tini",
+          "description": "Absolut Citron vodka, strawberry puree, lemon juice, sugar rim.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "choco-mocha-tini",
+          "name": "Choco-Mocha Tini",
+          "description": "Vodka, chocolate liqueur and Kahlua coffee liqueur.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "espresso-martini",
+          "name": "Espresso Martini",
+          "description": "Vodka, Kahlua, fresh espresso, shaken, up or on rocks.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karma-sutra",
+          "name": "Karma Sutra",
+          "description": "Vodka, lychee liqueur, rose syrup, fresh lime and a splash of soda/grenadine.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "himalayan-mule-2",
+          "name": "Himalayan Mule",
+          "description": "Vodka, ginger beer, peach puree and fresh lime juice.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "mumbai-buzz-2",
+          "name": "Mumbai Buzz",
+          "description": "Blend of house vodka, rum, gin, tequila, triple sec, chat masala and a splash of cola.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karmas-punch",
+          "name": "Karma's Punch",
+          "description": "Absolut Citron vodka, peach and strawberry schnapps, orange/pineapple.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "velvet-karma",
+          "name": "Velvet Karma",
+          "description": "Whiskey, lemon, simple syrup, Baileys and egg white for a smooth, creamy drink. Made with raw egg white.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "gurkhas-old-fashioned",
+          "name": "Gurkha's Old Fashioned",
+          "description": "Woodford bourbon, simple syrup, orange bitters, smoked cinnamon.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "mango-bliss",
+          "name": "Mango Bliss",
+          "description": "Malibu rum, mango puree, fresh mint, lime juice and soda.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karma-colada-2",
+          "name": "Karma Colada",
+          "description": "Bacardi rum, coconut cream, pineapple juice and a hint of cardamom.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "himalayan-hot-rum-punch",
+          "name": "Himalayan Hot Rum Punch",
+          "description": "Himalayan spiced rum, spiced tea, citrus and warm spices, served hot.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karmahattan",
+          "name": "Karmahattan",
+          "description": "Bourbon whiskey, sweet vermouth, bitters.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "margarita-tamarind-rita-2",
+          "name": "Margarita / Tamarind-Rita",
+          "description": "Tres Agaves Organic Blanco Tequila, tamarind, fresh lime and a hint of spice.",
+          "price": 15,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "wine",
+      "name": "Wine",
+      "note": "Glass / bottle.",
+      "bar": true,
+      "items": [
+        {
+          "id": "kendall-jackson-cabernet-ca",
+          "name": "Kendall Jackson Cabernet, CA",
+          "description": "Red.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 12
+            },
+            {
+              "label": "Bottle",
+              "price": 40
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "kendall-jackson-merlot-ca",
+          "name": "Kendall Jackson Merlot, CA",
+          "description": "Red.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 12
+            },
+            {
+              "label": "Bottle",
+              "price": 40
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "seaglass-pinot-noir-monterrey",
+          "name": "Seaglass Pinot Noir, Monterrey",
+          "description": "Red.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 11
+            },
+            {
+              "label": "Bottle",
+              "price": 35
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "iron-and-sand-cabernet-paso-robles",
+          "name": "Iron and Sand Cabernet, Paso Robles",
+          "description": "Red.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 15
+            },
+            {
+              "label": "Bottle",
+              "price": 60
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "the-show-malbec-argentina",
+          "name": "The Show Malbec, Argentina",
+          "description": "Red.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 13
+            },
+            {
+              "label": "Bottle",
+              "price": 45
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "san-polo-rubio-italy",
+          "name": "San Polo Rubio, Italy",
+          "description": "Red.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 11
+            },
+            {
+              "label": "Bottle",
+              "price": 35
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "quilt-napa-valley-cabernet",
+          "name": "Quilt Napa Valley Cabernet",
+          "description": "Red.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Bottle",
+              "price": 79
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "kendall-jackson-chardonnay-ca",
+          "name": "Kendall Jackson Chardonnay, CA",
+          "description": "White.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 12
+            },
+            {
+              "label": "Bottle",
+              "price": 40
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "ersol-chardonnay-sonoma-ca",
+          "name": "Ersol Chardonnay, Sonoma CA",
+          "description": "White.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 11
+            },
+            {
+              "label": "Bottle",
+              "price": 35
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "joel-gott-sauvignon-blanc-ca",
+          "name": "Joel Gott Sauvignon Blanc, CA",
+          "description": "White.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 10
+            },
+            {
+              "label": "Bottle",
+              "price": 30
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "bieler-sabine-rose-provence",
+          "name": "Bieler Sabine Rose, Provence",
+          "description": "Rosé.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 10
+            },
+            {
+              "label": "Bottle",
+              "price": 30
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "seaglass-pinot-grigio-monterrey",
+          "name": "Seaglass Pinot Grigio, Monterrey",
+          "description": "White.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 10
+            },
+            {
+              "label": "Bottle",
+              "price": 30
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "ceretto-moscato-italy",
+          "name": "Ceretto Moscato, Italy",
+          "description": "White.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Glass",
+              "price": 12
+            },
+            {
+              "label": "Bottle",
+              "price": 40
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "torresella-prosecco-italy",
+          "name": "Prosecco split",
+          "description": "Sparkling.",
+          "price": 12,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "house-wine-2",
+          "name": "House Wine",
+          "description": "",
+          "price": 8,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "beer-shots",
+      "name": "Beer & Shots",
+      "note": "",
+      "bar": true,
+      "items": [
+        {
+          "id": "imported-beer-2",
+          "name": "Imported beer",
+          "description": "Barasinghe Pilsner, Barasinghe IPA, Taj Mahal, Nepal Ice, Corona.",
+          "price": 7,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "domestic-beer",
+          "name": "Domestic beer",
+          "description": "Miller Lite, Shiner Bock, Coors Banquet, Michelob Ultra.",
+          "price": 5,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karmaholic",
+          "name": "Karmaholic",
+          "description": "",
+          "price": 13,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "green-tea-shot",
+          "name": "Green Tea Shot",
+          "description": "",
+          "price": 10,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karma-fuego",
+          "name": "Karma Fuego",
+          "description": "",
+          "price": 11,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "cupcake-shot",
+          "name": "Cupcake Shot",
+          "description": "",
+          "price": 11,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "karma-sour",
+          "name": "Karma Sour",
+          "description": "",
+          "price": 9,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "bar-snacks",
+      "name": "Bar Snacks",
+      "note": "",
+      "bar": true,
+      "items": [
+        {
+          "id": "sandheko-wai-wai",
+          "name": "Sandheko Wai Wai",
+          "description": "Crunchy Wai Wai noodles tossed with onions, tomatoes, cilantro, lemon, peanuts and spices.",
+          "price": 7,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "chatpate-2",
+          "name": "Chatpate",
+          "description": "Puffed rice mixed with potatoes, chickpeas, onions, tomatoes, peanuts, cilantro and tangy spices.",
+          "price": 7,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": false
+        },
+        {
+          "id": "sadheko-aloo",
+          "name": "Sadheko Aloo",
+          "description": "Nepali-style smashed potatoes tossed with mustard oil, sesame, timur, lemon, cilantro, onions and green chilies.",
+          "price": 8,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "sadheko-bhatmas",
+          "name": "Sadheko Bhatmas",
+          "description": "Roasted soybeans mixed with onions, tomatoes, mustard oil, lemon and Himalayan spices.",
+          "price": 7,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "sadheko-peanuts",
+          "name": "Sadheko Peanuts",
+          "description": "Roasted peanuts tossed with onions, cilantro, timur, mustard oil and fresh chilies.",
+          "price": 7,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": true,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "buff-sukuti-sadheko",
+          "name": "Buff Sukuti Sadheko",
+          "description": "Traditional dried meat mixed with tomatoes, onions, garlic, ginger, mustard oil and timur.",
+          "price": 17,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "pork-sekuwa",
+          "name": "Pork Sekuwa",
+          "description": "Grilled pork with roasted cumin, garlic, ginger and fresh herbs.",
+          "price": null,
+          "variants": [
+            {
+              "label": "Sekuwa",
+              "price": 16
+            },
+            {
+              "label": "Set",
+              "price": 19
+            }
+          ],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "pork-chilli",
+          "name": "Pork Chilli",
+          "description": "Crispy pork stir-fried with onions, bell peppers, garlic, green chilies and our signature spicy Indo-Nepali chili sauce.",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "pork-sadheko",
+          "name": "Pork Sadheko",
+          "description": "Thinly sliced cooked pork mixed with mustard oil, lemon juice, onions, tomatoes, cilantro, green chilies and timur for a refreshing, spicy salad.",
+          "price": 14,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "buff-sukuti-chatpate",
+          "name": "Buff Sukuti Chatpate",
+          "description": "Traditional Nepali-style dried buffalo meat tossed with puffed rice, roasted peanuts, onions, tomatoes, cilantro, green chilies, mustard oil, fresh lemon and Himalayan spices.",
+          "price": 10,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        },
+        {
+          "id": "sausage-on-sticks",
+          "name": "Sausage on Sticks",
+          "description": "Juicy grilled chicken sausage skewers seasoned with Himalayan spices and served with house-made tomato achar.",
+          "price": 7,
+          "variants": [],
+          "price_on_request": false,
+          "vegetarian": false,
+          "photo": "",
+          "photo_alt": "",
+          "photo_rights_ok": false,
+          "hidden": false,
+          "confirmed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+/* Enquiry form, contact block and after-mailto panel (W5), loaded on the catering and private-events pages.
+   Builds on the Tandoor Fire form styles in style.css (.form, .field, .form-row) and starts with the
+   catering-page rules (moved from inner.css in W7): brass rules, display-serif names, ember accents. */
+/* ---------- catering and private-events pages (W7: moved here from inner.css, same order; this file loads right after inner.css on exactly these two pages) ---------- */
+.cp-hero__inner { display: grid; gap: var(--sp-4); justify-items: start; padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(3rem, 2rem + 5vw, 7rem); margin-inline: auto; }
+.cp-hero__inner { width: min(100% - 2 * var(--gutter), var(--container)); max-width: none; }
+.cp-calls { padding-block: var(--sp-7); }
+.cp-calls__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.cp-calls__head h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem); }
+.cp-calls__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--brass); }
+.cp-call { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2) var(--sp-5); align-items: center; padding-block: var(--sp-5); border-bottom: 1px solid var(--line); }
+@media (min-width: 56em) { .cp-call { grid-template-columns: 6rem minmax(0, 1fr) auto; } }
+.cp-call__no { font: italic 400 clamp(2.8rem, 2.2rem + 2vw, 4.4rem)/.85 var(--font-display); color: var(--accent); }
+.cp-call__name { font: 400 clamp(2rem, 1.6rem + 1.6vw, 3rem)/1 var(--font-display); }
+.cp-call__area { font: 600 .72rem/1.3 var(--font-body); letter-spacing: .26em; text-transform: uppercase; color: var(--brass); margin-top: .3rem; }
+.cp-call__tel { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-self: start; min-height: 56px; font: 400 clamp(2rem, 1.2rem + 4vw, 4.4rem)/1 var(--font-display); color: var(--ember-text); text-decoration: none; font-variant-numeric: lining-nums; border-bottom: 1px solid rgb(236 106 44 / .5); }
+.cp-call__tel:hover { color: var(--text); border-bottom-color: var(--text); }
+@media (min-width: 56em) { .cp-call__tel { grid-column: auto; justify-self: end; } }
+.cp-calls__email { margin-top: var(--sp-4); }
+.cp-ways { padding-block: var(--sp-7) var(--sp-8); border-top: 1px solid var(--line-soft); background: var(--lattice), #0a0807; }
+.cp-ways__title { font-size: clamp(2.4rem, 1.5rem + 3.2vw, 4.4rem); line-height: .92; margin-bottom: var(--sp-6); }
+.cp-ways__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.cp-way { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3) var(--sp-5); align-items: center; padding-block: var(--sp-5); border-bottom: 1px solid var(--line); }
+.cp-way__num { grid-row: span 2; align-self: start; font: italic 400 clamp(3rem, 2.4rem + 2.4vw, 5rem)/.85 var(--font-display); color: var(--accent); }
+.cp-way__body { display: grid; gap: var(--sp-2); }
+.cp-way__body h3 { font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem); }
+.cp-way__body p { color: #d0c4b6; max-width: 42rem; }
+@media (min-width: 60em) { .cp-way { grid-template-columns: 7rem minmax(0, 1fr) auto; } .cp-way__num { grid-row: auto; } .cp-way__act { justify-content: flex-end; } }
+.cp-enquiry { padding-block: var(--sp-7) var(--sp-8); border-top: 1px solid var(--line-soft); }
+.enq [hidden] { display: none !important; }
+.enq__head { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-6); }
+.enq__title { font-size: clamp(2.4rem, 1.5rem + 3.2vw, 4.4rem); line-height: .92; }
+.enq__grid { display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 60em) { .enq__grid { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: var(--sp-7); } }
+
+/* contact block: always visible, every state */
+.enq-contact { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-top: 2px solid var(--brass); border-radius: var(--radius); background: linear-gradient(160deg, rgb(236 106 44 / .07), transparent 55%), var(--surface); }
+@media (min-width: 60em) { .enq-contact { position: sticky; top: calc(var(--header-h) + var(--sp-4)); } }
+.enq-contact:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+.enq-contact__title { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); }
+.enq-contact__nojs { padding: var(--sp-3) var(--sp-4); border-left: 3px solid var(--accent); background: var(--surface-2); font-weight: 500; }
+.enq-contact__list { list-style: none; padding: 0; margin: 0; display: grid; }
+.enq-contact__loc { display: grid; gap: .15rem; padding-block: var(--sp-4); border-top: 1px solid var(--line); }
+.enq-contact__loc:last-child { padding-bottom: 0; }
+.enq-contact__name { font: 400 clamp(1.7rem, 1.4rem + 1vw, 2.2rem)/1 var(--font-display); }
+.enq-contact__area { font: 600 .7rem/1.3 var(--font-body); letter-spacing: .24em; text-transform: uppercase; color: var(--brass); margin-bottom: var(--sp-2); }
+.enq-contact__line a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: underline 1px rgb(236 106 44 / .55); text-underline-offset: .35em; transition: color .2s var(--ease-out), text-decoration-color .2s var(--ease-out); }
+.enq-contact__tel { font: 400 clamp(1.5rem, 1.2rem + 1vw, 1.9rem)/1 var(--font-display); color: var(--ember-text); font-variant-numeric: lining-nums; }
+.enq-contact__line a:hover { color: var(--text); text-decoration-color: var(--text); }
+/* "Email Dallas" / "Email Grapevine": the shared .btn look, not the underlined phone-link look */
+.enq-contact__line .enq-contact__mail { margin-top: var(--sp-2); text-decoration: none; color: var(--text); transition: border-color .2s var(--ease-out), background-color .2s var(--ease-out); }
+.enq-contact__line .enq-contact__mail:hover { border-color: var(--brass); background: rgb(236 106 44 / .1); }
+
+/* form */
+.enq-main { display: grid; gap: var(--sp-4); min-width: 0; }
+.enq-main__intro { max-width: 40rem; }
+.enq-form { gap: var(--sp-5); }
+.enq-choice { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: var(--sp-2); }
+.enq-choice legend { padding: 0; margin-bottom: var(--sp-2); font-weight: 500; letter-spacing: .03em; }
+.enq-choice__opts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.enq-radio { position: relative; display: inline-flex; align-items: center; gap: .6rem; min-height: var(--tap); padding: .55rem 1.1rem .55rem .9rem; border: 1px solid #6d6157; border-radius: var(--radius-sm); background: #0f0c0b; cursor: pointer; transition: border-color .2s var(--ease-out), background-color .2s var(--ease-out); }
+.enq-radio:hover { border-color: var(--brass); }
+.enq-radio input { flex: none; width: 1.5rem; height: 1.5rem; min-width: 24px; min-height: 24px; margin: 0; accent-color: var(--accent); }
+.enq-radio:has(input:checked) { border-color: var(--accent); background: rgb(236 106 44 / .12); }
+.enq-radio:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.enq-radio:has(input[aria-invalid="true"]) { border-color: var(--error); }
+.enq-reach { display: grid; gap: var(--sp-3); }
+/* W7b: an error under one field of a row no longer pushes its neighbour's label and input down */
+.enq-form .form-row > .field { align-content: start; }
+/* W7b: keyboard focus (also Shift+Tab upwards) keeps the focus ring clear of the sticky header */
+.enq input, .enq textarea, .enq a, .enq button { scroll-margin-block: var(--sp-2); }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--error); }
+/* R1 (WCAG 2.4.7): the date field's calendar button is a focus stop inside the field where Chrome does not set
+   :focus on the input; :focus-within covers it, so every stop shows the same 3 px ring as the other fields */
+.field input[type="date"]:focus-within { border-color: var(--accent); outline: 3px solid var(--focus); outline-offset: 1px; }
+.enq-form__send { justify-self: start; }
+@media (max-width: 29.99em) { .enq-form__send { justify-self: stretch; white-space: normal; } }
+
+/* after-mailto panel: kept until the guest closes it */
+.enq-panel { display: grid; gap: var(--sp-3); padding: var(--sp-5); border: 1px solid rgb(236 106 44 / .55); border-left: 3px solid var(--accent); border-radius: var(--radius); background: linear-gradient(160deg, rgb(236 106 44 / .12), transparent 60%), var(--surface-2); box-shadow: var(--shadow); }
+@media (prefers-reduced-motion: no-preference) { .enq-panel { animation: enq-in .45s var(--ease-out) both; } }
+@keyframes enq-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.enq-panel__title { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); }
+.enq-panel__title:focus { outline: none; }
+.enq-panel__title:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.enq-panel__lead { font-weight: 500; }
+.enq-panel__addr { font-weight: 600; color: var(--text); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+.enq-panel__tel { color: var(--ember-text); font-variant-numeric: lining-nums; }
+.enq-panel__actions { align-items: center; }
+.enq-panel__note { color: var(--muted); font-size: .9rem; }
+.enq-panel__note:empty { display: none; }

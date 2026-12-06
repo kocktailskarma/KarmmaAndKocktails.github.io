@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{#- /accessibility/ (W3b, mockup M1 accessibility, owner chose option A: a page of its own). The target
+    is WCAG 2.2 AA; no claim of full compliance. Phones and the "Email <place>" buttons come from
+    locations.json. The lawyer-review, known-issues and last-reviewed marks show in preview only. -#}
+{% block main %}
+  <section class="page-hero page-hero--pattern" aria-labelledby="page-title">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Accessibility</p>
+      <h1 id="page-title">Access<em>ibility</em></h1>
+      <p class="lede">Our goal for this website, and how to tell us when something does not work for you.</p>
+    </div>
+  </section>
+  <div class="container lp-layout">
+    <nav class="lp-rail" aria-label="On this page"><p class="lp-rail__h" aria-hidden="true">On this page</p><ol role="list"><li><a href="#goal"><span class="lp-rail__n" aria-hidden="true">01</span>Our goal</a></li><li><a href="#report"><span class="lp-rail__n" aria-hidden="true">02</span>Report a problem</a></li>{% if preview %}<li><a href="#known"><span class="lp-rail__n" aria-hidden="true">03</span>Known issues</a></li>{% endif %}</ol></nav>
+    <div class="lp-body">
+      <section class="lp-sec" id="goal" aria-labelledby="h-goal">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">01</span><h2 id="h-goal">Our goal</h2></div>
+        <p>This website aims to meet WCAG 2.2 level AA.</p>
+        {% if preview %}<p>{{ placeholder("Statement wording: to be reviewed by your lawyer, A8") }}</p>{% endif %}
+      </section>
+      <section class="lp-sec" id="report" aria-labelledby="h-report">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">02</span><h2 id="h-report">Report a problem</h2></div>
+        <p class="lede">Trouble using this website? Call {% for key, L in locations.items() %}{% if not loop.first %}{{ " or " if loop.last else ", " }}{% endif %}{{ L.short }} <a href="{{ tel_link(L) }}">{{ L.phone }}</a>{% endfor %}{% if emails %}, or email us{% endif %}, and tell us what did not work.</p>
+        <ul class="acts" role="list">
+          {% for key, L in locations.items() %}
+          <li class="act" data-loc="{{ key }}"><p class="act__k">{{ L.short }}</p><p class="act__d act__phone">{{ L.phone }}</p><div class="act__b"><a class="btn btn--secondary btn--sm" href="{{ tel_link(L) }}">Call<span class="vh"> {{ L.short }}</span></a>{% if L.enquiry_email %}<a class="btn btn--secondary btn--sm" href="{{ mailto_link(L.enquiry_email) }}">Email<span class="vh"> {{ L.short }}</span></a>{% if not L.enquiry_email_confirmed %} {{ marks.email(key) }}{% endif %}{% endif %}</div></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% if preview %}
+      <section class="lp-sec" id="known" aria-labelledby="h-known">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">03</span><h2 id="h-known">Known issues</h2></div>
+        <p>{{ placeholder("Known issues: filled after the W7 accessibility check") }}</p>
+        <p>{{ placeholder("Last reviewed: set at launch") }}</p>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

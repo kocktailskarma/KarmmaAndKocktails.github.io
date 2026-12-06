@@ -1,0 +1,15 @@
+{#- The only template that writes <img> (BUILD-PLAN ADR-8). src, width, height and alt come from
+    photos.json through the photo helper. An unknown or unapproved key writes nothing at all;
+    callers test photos.available(key) / photos.item_available(item) before writing a wrapper. -#}
+{% macro photo(key, size, sizes="", lazy=true, priority=false, item=none) -%}
+{%- set p = photos.for_item(item, size) if item else photos.get(key, size) -%}
+{%- if p -%}
+<img src="{{ p.src }}"{% if p.srcset and sizes %} srcset="{{ p.srcset }}" sizes="{{ sizes }}"{% endif %} width="{{ p.width }}" height="{{ p.height }}"{% if lazy %} loading="lazy"{% endif %}{% if priority %} fetchpriority="high"{% else %} decoding="async"{% endif %} alt="{{ p.alt }}">
+{%- endif -%}
+{%- endmacro %}
+{% macro preload(key, size, sizes) -%}
+{%- set p = photos.get(key, size) -%}
+{%- if p -%}
+<link rel="preload" as="image" href="{{ p.src }}"{% if p.srcset %} imagesrcset="{{ p.srcset }}" imagesizes="{{ sizes }}"{% endif %} fetchpriority="high">
+{%- endif -%}
+{%- endmacro %}

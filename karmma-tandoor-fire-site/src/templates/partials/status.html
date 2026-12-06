@@ -1,0 +1,11 @@
+{#- Open-now status (SCOPE F2, W1a). The static text is always the neutral line "Hours being confirmed.
+    Call (phone)." with the tel: link of the location, never an open/closed text from Python (the static
+    HTML cannot know the time). status.js replaces it only for a location whose hours are confirmed:
+    it writes the computed text into the empty live span with textContent and hides the neutral span.
+    role="status" (polite); nothing in it is focusable except the tel: link, and no element is re-created.
+    live=false (W1b): a second copy of the same location's line on one page (home hero) is not a live
+    region, so a change is read out once (by the copy that keeps role="status"). Not aria-hidden: it
+    holds the focusable tel: link. -#}
+{% macro status(key, live=true) -%}
+<p class="status"{% if live %} role="status"{% endif %} data-status data-loc="{{ key }}" data-for="{{ key }}"><span data-status-neutral>{{ status_text(key) }}</span><span class="status__live" data-status-live hidden></span></p>
+{%- endmacro %}

@@ -1,0 +1,134 @@
+{
+  "grapevine": {
+    "confirmed": true,
+    "week": [
+      {
+        "day": "sun",
+        "closed": false,
+        "open": "12:00",
+        "close": "00:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "mon",
+        "closed": false,
+        "open": "11:00",
+        "close": "00:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "tue",
+        "closed": false,
+        "open": "11:00",
+        "close": "00:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "wed",
+        "closed": false,
+        "open": "11:00",
+        "close": "00:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "thu",
+        "closed": false,
+        "open": "11:00",
+        "close": "00:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "fri",
+        "closed": false,
+        "open": "11:00",
+        "close": "02:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "sat",
+        "closed": false,
+        "open": "11:00",
+        "close": "02:00",
+        "closes_next_day": true
+      }
+    ],
+    "special_days": [],
+    "happy_hour": {
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu"
+      ],
+      "from": "16:00",
+      "to": "19:00",
+      "confirmed": true
+    }
+  },
+  "dallas": {
+    "confirmed": true,
+    "week": [
+      {
+        "day": "sun",
+        "closed": false,
+        "open": "12:00",
+        "close": "00:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "mon",
+        "closed": false,
+        "open": "11:00",
+        "close": "00:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "tue",
+        "closed": false,
+        "open": "11:00",
+        "close": "00:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "wed",
+        "closed": false,
+        "open": "11:00",
+        "close": "00:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "thu",
+        "closed": false,
+        "open": "11:00",
+        "close": "00:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "fri",
+        "closed": false,
+        "open": "11:00",
+        "close": "02:00",
+        "closes_next_day": true
+      },
+      {
+        "day": "sat",
+        "closed": false,
+        "open": "11:00",
+        "close": "02:00",
+        "closes_next_day": true
+      }
+    ],
+    "special_days": [],
+    "happy_hour": {
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu"
+      ],
+      "from": "16:00",
+      "to": "19:00",
+      "confirmed": true
+    }
+  }
+}

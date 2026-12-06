@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% from "partials/photo.html" import photo %}
+{#- /about/ (W3c, mockup M1 about). The story text comes only from src/content/story.html (kk/pages.py
+    load_story: one heading, then paragraphs; each sentence and its source in project/story-sources.md).
+    While site.json release.story_approved is false the preview shows "Draft for approval" and a
+    launch-blocking placeholder (gate "story"); the production build refuses until the client approves
+    (question 11d). Photo: only the approved storefront picture through the photo helper. Addresses come
+    from locations.json. -#}
+{% block main %}
+{% set draft = not site.release.story_approved %}
+  <section class="page-hero page-hero--pattern" aria-labelledby="page-title">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Our story</p>
+      <h1 id="page-title">Our <em>story</em></h1>
+      <p class="lede">{{ site.brand.tagline }} in <span class="kk-no-loc">{% for key, L in locations.items() %}{% if not loop.first %}{{ " and " if loop.last else ", " }}{% endif %}{{ L.short }}{% endfor %}</span>{% for key, L in locations.items() %}<span class="kk-if-loc" data-for="{{ key }}">{{ L.short }}</span>{% endfor %}, Texas.</p>
+    </div>
+  </section>
+  <section class="story2" aria-labelledby="story-title">
+    <div class="container story2__grid">
+      {% if photos.available("storefront") %}
+      <figure class="story2__fig" data-for="grapevine">
+        {{ photo("storefront", 800, sizes="(min-width: 60em) 34rem, 92vw", lazy=false, priority=true) }}
+      </figure>
+      {% endif %}
+      {% if photos.available("dallas-storefront") %}
+      <figure class="story2__fig kk-if-loc" data-for="dallas">
+        {{ photo("dallas-storefront", 800, sizes="(min-width: 60em) 34rem, 92vw") }}
+      </figure>
+      {% endif %}
+      <div class="story2__copy">
+        {% if preview and draft %}
+        <p class="eyebrow">Draft for approval</p>
+        <p class="small">{{ placeholder("Story draft for approval: client to approve", blocks_launch=True, gate="story") }}</p>
+        {% else %}
+        <p class="eyebrow">Our story</p>
+        {% endif %}
+        <h2 id="story-title">{{ story.heading }}</h2>
+        {% for para in story.paras %}
+        {#- G3: a story sentence naming both restaurants is hidden once a restaurant is chosen (text unchanged) -#}
+        <p{% if loop.first %} class="story2__lede"{% endif %}>{% for bit in para.split(". ") %}{% set s = bit ~ (". " if not loop.last else "") %}{% if locations.values()|map(attribute="short")|select("in", s)|list|length > 1 %}<span class="kk-no-loc">{{ s }}</span>{% else %}{{ s }}{% endif %}{% endfor %}</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="ways2" aria-labelledby="visit-title">
+    <div class="container">
+      <div class="ways2__head"><p class="eyebrow">Visit us</p><h2 id="visit-title"><span class="kk-no-loc">{% if locations|length > 1 %}Two restaurants: {% endif %}<em>{% for key, L in locations.items() %}{% if not loop.first %}{{ " and " if loop.last else ", " }}{% endif %}{{ L.short }}{% endfor %}</em></span>{% for key, L in locations.items() %}<em class="kk-if-loc" data-for="{{ key }}">{{ L.short }}</em>{% endfor %}</h2></div>
+      <ol class="ways2__list" role="list">
+        {% for key, L in locations.items() %}
+        <li class="way2" data-loc="{{ key }}" data-for="{{ key }}"><span class="way2__num" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span><div class="way2__body"><h3>{{ L.short }}</h3><p>{{ L.street }}, {{ L.city }}, {{ L.region }} {{ L.zip }}</p></div>
+          <div class="btn-row way2__act"><a class="btn btn--secondary btn--sm" href="/menu/{{ key }}/">{{ L.short }} menu</a><a class="link-arrow" href="/{{ key }}/">{{ L.short }} location <span aria-hidden="true">&rarr;</span></a></div></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+{% endblock %}

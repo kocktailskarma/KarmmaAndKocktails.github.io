@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% from "partials/order-buttons.html" import buttons %}
+{% from "partials/status.html" import status %}
+{#- /contact/ (W3b, mockup M1 contact, accessibility option A: the statement is its own page, this page
+    keeps only the accessibility contact line). Every fact comes from locations.json and hours.json:
+    the W2b hours helper writes the hours (marks in preview, the neutral line in production while a
+    location's hours are unconfirmed), the W1a status partial writes the open-now line, and email is
+    an "Email <place>" button (W3e, never the address as text). -#}
+{% block main %}
+  <section class="page-hero page-hero--pattern" aria-labelledby="page-title">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Contact</p>
+      <h1 id="page-title">Contact <em>us</em></h1>
+      <p class="lede"><span class="kk-no-loc">Call, email or visit either restaurant.</span><span class="kk-if-loc">Call, email or visit us.</span></p>
+    </div>
+  </section>
+  <section class="places" id="contact-main" aria-label="Both restaurants">
+    <div class="container">
+      <div class="places__grid">
+        {% for key, L in locations.items() %}
+        <article class="place" data-loc="{{ key }}" data-for="{{ key }}" aria-labelledby="place-{{ key }}">
+          <div class="place__deco" aria-hidden="true"><p class="place__word">{{ L.short }}</p></div>
+          <div class="place__top"><span class="place__no" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span><div><h2 class="place__name" id="place-{{ key }}"><a href="/{{ key }}/"><span class="vh">{{ site.brand.name }} </span>{{ L.short }}</a></h2><p class="place__area">{{ L.area }}</p></div></div>
+          {{ status(key) }}
+          <address class="place__addr">{{ L.street }}, {{ L.city }}, {{ L.region }} {{ L.zip }}<br><a href="{{ tel_link(L) }}">{{ L.phone }}</a></address>
+          <div class="place__hours">{{ hours_block(key, "list") }}</div>
+          <div class="place__actions">
+            {{ buttons(key, L, "card", true) }}
+            {% if L.links.directions %}<a class="btn btn--secondary" href="{{ link(L.links.directions) }}">Directions<span class="vh"> to {{ L.short }}</span></a>{% endif %}
+            {% if L.links.reserve %}<a class="btn btn--secondary" href="{{ link(L.links.reserve) }}">Reserve<span class="vh"> in {{ L.short }}</span></a>{% endif %}
+            <a class="btn btn--secondary" href="{{ tel_link(L) }}">Call<span class="vh"> {{ L.short }}, {{ L.phone }}</span></a>
+            {% if L.enquiry_email %}<a class="btn btn--secondary" href="{{ mailto_link(L.enquiry_email) }}">Email {{ L.short }}</a>{% endif %}
+          </div>
+          {% if L.enquiry_email and not L.enquiry_email_confirmed %}<p class="small">{{ marks.email(key) }}</p>{% endif %}
+          <p class="place__note">Closing times at or after midnight refer to the following day.</p>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="places__note small muted">Trouble using this website? Call {% for key, L in locations.items() %}<span data-for="{{ key }}">{% if not loop.first %}<span class="kk-no-loc">{{ " or " if loop.last else ", " }}</span>{% endif %}{{ L.short }} <a href="{{ tel_link(L) }}">{{ L.phone }}</a></span>{% endfor %}{% if emails %}, or email us (see the Email buttons above){% endif %}, and tell us what did not work.{% if page_links.accessibility %} <a href="{{ page_links.accessibility }}">Accessibility statement</a>{% endif %}</p>
+    </div>
+  </section>
+
+  {#- Owner option A: no accessibility section here; the places__note line above is the only
+      accessibility contact line. One section left, so no "On this page" rail. -#}
+  <div class="container">
+    <section class="lp-sec section" id="enquiries" aria-labelledby="h-enquiries">
+      <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">01</span><h2 id="h-enquiries">Catering and events</h2></div>
+      <ul class="acts" role="list">
+        <li class="act"><p class="act__k">Catering</p><p class="act__d">Trays for your event, arranged by phone or email<span class="kk-no-loc"> with either restaurant</span>.</p><div class="act__b"><a class="btn btn--secondary btn--sm" href="/catering/">Catering</a></div></li>
+        <li class="act"><p class="act__k">Private events</p><p class="act__d">Celebrations and group dinners.</p><div class="act__b"><a class="btn btn--secondary btn--sm" href="{{ page_links.private_events or '/catering/' }}">Private events</a></div></li>
+      </ul>
+    </section>
+  </div>
+{% endblock %}

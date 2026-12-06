@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% from "partials/order-buttons.html" import buttons %}
+{#- /404.html (W3b, mockup M1 404): noindex (pages.json indexable false), served by hosts that support
+    a root 404 page. Every link is root-relative so it works at any missing URL. Links to both menus
+    (pages.json), both locations, the order page and the order buttons (order partial). -#}
+{% block main %}
+  <section class="page-hero page-hero--pattern" aria-labelledby="page-title">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Error 404</p>
+      <h1 id="page-title">Page not <em>found</em></h1>
+      <p class="lede">This page does not exist or has moved. These links can help.</p>
+    </div>
+  </section>
+  <section class="ways2" aria-labelledby="links-title">
+    <div class="container">
+      <div class="ways2__head"><h2 id="links-title">Where to <em>next</em></h2></div>
+      <ol class="ways2__list" role="list">
+        <li class="way2"><span class="way2__num" aria-hidden="true">01</span><div class="way2__body"><h3>Menus</h3><p>{% for key, L in locations.items() %}{% if not loop.first %}{{ " and " if loop.last else ", " }}{% endif %}{{ L.short }}{% endfor %} menus with prices.</p></div>
+          <div class="btn-row way2__act">{% for key, L in locations.items() %}<a class="btn btn--secondary btn--sm" href="/menu/{{ key }}/" data-loc="{{ key }}">{{ L.short }} menu</a>{% endfor %}</div></li>
+        <li class="way2"><span class="way2__num" aria-hidden="true">02</span><div class="way2__body"><h3>Order online</h3><p>Choose your restaurant. <a href="/order/">How ordering works</a></p></div>
+          <div class="btn-row way2__act">{% for key, L in locations.items() %}{{ buttons(key, L, "sm", true) }}{% endfor %}</div></li>
+        <li class="way2"><span class="way2__num" aria-hidden="true">03</span><div class="way2__body"><h3>Locations</h3><p>Address, phone and hours.</p></div>
+          <div class="btn-row way2__act">{% for key, L in locations.items() %}<a class="btn btn--secondary btn--sm" href="/{{ key }}/">{{ L.short }}</a>{% endfor %}{% if page_links.contact %}<a class="btn btn--secondary btn--sm" href="{{ page_links.contact }}">Contact</a>{% endif %}</div></li>
+        <li class="way2"><span class="way2__num" aria-hidden="true">04</span><div class="way2__body"><h3>Home</h3><p>Start again from the home page.</p></div>
+          <div class="btn-row way2__act"><a class="link-arrow" href="/">Home page <span aria-hidden="true">&rarr;</span></a></div></li>
+      </ol>
+    </div>
+  </section>
+{% endblock %}

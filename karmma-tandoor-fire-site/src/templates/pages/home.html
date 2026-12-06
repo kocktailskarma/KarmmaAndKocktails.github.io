@@ -1,0 +1,225 @@
+{% extends "layout.html" %}
+{% from "partials/order-buttons.html" import buttons, pay_note, summary, sig_buttons, gift_button %}
+{% from "partials/photo.html" import photo %}
+{% from "partials/status.html" import status %}
+{% block main %}
+  <section class="fire-hero" aria-labelledby="hero-title">
+    <div class="container fire-hero__grid">
+      <div class="fire-hero__copy">
+        <p class="eyebrow fire-hero__eyebrow"><span>Nepali &amp; Indian restaurant &amp; bar</span><span class="fire-hero__dot" aria-hidden="true"></span><span><span class="kk-no-loc">{% for key, L in locations.items() %}{% if not loop.first %} &amp; {% endif %}{{ L.short }}{% endfor %}</span>{% for key, L in locations.items() %}<span class="kk-if-loc" data-for="{{ key }}">{{ L.short }}</span>{% endfor %}, Texas</span></p>
+        <h1 class="fire-hero__title" id="hero-title"><span class="fh-line">Momo,</span> <span class="fh-line">thakali</span> <span class="fh-line fh-line--ember">&amp; <em>tandoor</em></span><span class="vh"> at {{ site.brand.name }}</span></h1>
+        <p class="fire-hero__lede">The flavors and traditions of Nepal, brought to Texas. <span class="kk-no-loc">Choose your restaurant and order in two taps.</span><span class="kk-if-loc">Order in two taps.</span></p>
+        <div class="quick" role="group" aria-label="Order online">
+          {% for key, L in locations.items() %}
+          <div class="quick__loc" data-loc="{{ key }}" data-for="{{ key }}" data-src="home_hero">
+            <div class="quick__head"><p class="quick__name"><a href="/{{ key }}/">{{ L.short }}</a></p>{{ status(key, live=false) }}</div>
+            <div class="quick__btns">{{ buttons(key, L, "quick") }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="fire-hero__more"><a class="link-arrow" href="/menu/">See the full menu <span aria-hidden="true">&rarr;</span></a><a class="link-arrow link-arrow--quiet" href="#locations">Hours and directions <span aria-hidden="true">&darr;</span></a></p>
+      </div>
+      {% if photos.available("thakali-set") %}
+      <figure class="fire-plate">
+        <div class="fire-plate__halo" aria-hidden="true"></div><div class="fire-plate__ring" aria-hidden="true"></div>
+        <div class="fire-plate__disc">
+          {{ photo("thakali-set", 400, sizes="(min-width: 80em) 34.5rem, (min-width: 64em) 43vw, (min-width: 48em) 24.5rem, (min-width: 24.5em) 15.5rem, 51vw", lazy=false, priority=true) }}
+        </div>
+        <figcaption class="fire-plate__cap"><span class="fire-plate__num" aria-hidden="true">01</span><span>Himalayan Thakali Set</span></figcaption>
+      </figure>
+      {% endif %}
+    </div>
+    <div class="dhaka-band" aria-hidden="true"></div>
+  </section>
+
+  {% if plates %}
+  {% set default_loc = plates_locs[0] %}
+  <section class="plates" id="signature" aria-labelledby="sig-title">
+    <div class="container plates__head">
+      <div class="plates__title">
+        <p class="eyebrow">Signature plates</p>
+        <h2 id="sig-title">{{ plates_word }} plate{{ "s" if plates|length != 1 else "" }} <em>to start with</em></h2>
+      </div>
+      <div class="plates__ctl">
+        <div class="plates__arrows">
+          <button class="arrow" type="button" data-plates-prev aria-controls="plates-track" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="vh">Previous plates</span></button>
+          <button class="arrow" type="button" data-plates-next aria-controls="plates-track" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span class="vh">Next plates</span></button>
+        </div>
+      </div>
+    </div>
+    <ol class="plates__track" id="plates-track" tabindex="0" aria-label="Signature plates (scroll sideways)">
+      {% for card in plates %}
+      {% set has_photo = photos.item_available(card.photo_item) %}
+      <li class="plate-card{% if not has_photo %} plate-card--text{% endif %}"{% set miss = [] %}{% for key in plates_locs %}{% if key not in card.prices %}{% set _ = miss.append(key) %}{% endif %}{% endfor %}{% if miss %} data-not-for="{{ miss|join(' ') }}"{% endif %}>
+        <span class="plate-card__num" aria-hidden="true">{{ card.number }}</span>
+        {% if has_photo %}
+        <div class="plate-card__media{% if photos.light(card.photo_item.photo) %} plate-card__media--light{% endif %}">{{ photo("", 400, sizes="(min-width: 48em) 22rem, 48vw", item=card.photo_item) }}</div>
+        {% else %}
+        <div class="plate-card__media plate-card__media--pattern" aria-hidden="true"><span>{{ card.kicker }}</span></div>
+        {% endif %}
+        <div class="plate-card__body"><p class="plate-card__kicker">{{ card.kicker }}</p><h3 class="plate-card__name">{{ card.name }}</h3>{% if card.description %}<p class="plate-card__desc">{{ card.description }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="container plates__foot">
+      <div class="btn-row">
+        {{ sig_buttons(locations, plates_locs, default_loc) }}
+        {% for key in plates_locs %}<a class="btn btn--secondary" href="/menu/{{ key }}/" data-sig-for="{{ key }}" data-for="{{ key }}"{% if key != default_loc %} hidden{% endif %}>Full menu<span class="vh">, {{ locations[key].short }}</span></a>{% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="places" id="locations" aria-labelledby="places-title">
+    <div class="container">
+      <div class="places__head">
+        <p class="eyebrow">Hours and locations</p>
+        <h2 id="places-title"><span class="kk-no-loc">Two restaurants: <em>{% for key, L in locations.items() %}{% if not loop.first %} and {% endif %}{{ L.short }}{% endfor %}</em></span>{% for key, L in locations.items() %}<em class="kk-if-loc" data-for="{{ key }}">{{ L.short }}</em>{% endfor %}</h2>
+      </div>
+      <div class="places__grid">
+        {% for key, L in locations.items() %}
+        <article class="place" data-loc="{{ key }}" data-for="{{ key }}" data-src="home_locations" aria-labelledby="place-{{ key }}">
+          <div class="place__deco" aria-hidden="true"><p class="place__word">{{ L.short }}</p></div>
+          <div class="place__top">
+            <span class="place__no" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+            <div>
+              <h3 class="place__name" id="place-{{ key }}"><a href="/{{ key }}/"><span class="vh">{{ site.brand.name }} </span>{{ L.short }}</a></h3>
+              <p class="place__area">{{ L.area }}</p>
+            </div>
+          </div>
+          {{ status(key) }}
+          <address class="place__addr">{{ L.street }}, {{ L.city }}, {{ L.region }} {{ L.zip }}<br><a href="{{ tel_link(L) }}">{{ L.phone }}</a></address>
+          <div class="place__hours">{{ hours_block(key, "table") }}</div>
+          <div class="place__actions">
+            {{ buttons(key, L, "card") }}
+            {% if L.links.reserve %}<a class="btn btn--secondary" href="{{ link(L.links.reserve) }}">Reserve<span class="vh"> in {{ L.short }}</span></a>{% endif %}
+            {% if L.links.directions %}<a class="btn btn--secondary" href="{{ link(L.links.directions) }}">Directions<span class="vh"> to {{ L.short }}</span></a>{% endif %}
+            <a class="btn btn--secondary" href="{{ tel_link(L) }}">Call<span class="vh"> {{ L.short }}, {{ L.phone }}</span></a>
+          </div>
+          <p class="place__note">{{ pay_note(L, "place") }} <a href="/{{ key }}/">{{ L.short }} details, parking and FAQ</a></p>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="hours-note places__note">Closing times at or after midnight refer to the following day.{% if preview %} {{ placeholder("Holiday hours: client to supply") }}{% endif %}</p>
+    </div>
+  </section>
+
+  <section class="kbar" id="bar" aria-labelledby="bar-title">
+    <div class="kbar__word" aria-hidden="true">Kocktails</div>
+    <div class="container kbar__grid">
+      <div class="kbar__intro">
+        <p class="eyebrow">The bar</p>
+        <h2 id="bar-title">Nepali-inspired <em>cocktails</em></h2>
+        <p class="lede">Our chefs and mixologists blend the spirit of Nepal with Texas flair, in the kitchen and behind the bar.</p>
+        {# W7b: which bar menus are online comes from the menu data (a bar category with a visible item) #}
+        <p class="small muted"><span class="kk-no-loc">Both restaurants serve drinks.{% if bar_menu_locs|length == locations|length and bar_menu_locs|length > 1 %} Both bar menus are online now.{% elif bar_menu_locs %} The {% for key in bar_menu_locs %}{% if not loop.first %} and {% endif %}{{ locations[key].short }}{% endfor %} bar menu is online now.{% endif %}</span>{% for key, L in locations.items() %}<span class="kk-if-loc" data-for="{{ key }}">{{ L.short }} serves drinks.{% if key in bar_menu_locs %} Its bar menu is online now.{% endif %}</span>{% endfor %}</p>
+      </div>
+      {% if cocktails %}
+      <div class="kbar__lists">
+        {% for key, L in locations.items() %}{% set cl = cocktails|selectattr("loc", "equalto", key)|list %}{% if cl %}
+        <div class="kbar__list" data-for="{{ key }}">
+          <h3 class="eyebrow">From the {{ L.short }} cocktail list</h3>
+          <dl class="pm-list">
+            {% for c in cl %}
+            <div><dt><span>{{ c.name }}</span><i aria-hidden="true"></i><b>{% if c.price.from %}from {% endif %}{{ c.price.main }}</b></dt>{% if c.description %}<dd>{{ c.description }}</dd>{% endif %}</div>
+            {% endfor %}
+          </dl>
+          {% if key in signature_unconfirmed %}<p class="small">{{ marks.prices_note(loc=key) }}</p>{% endif %}
+          <a class="link-arrow" href="/menu/{{ key }}/#menu-cocktails">All cocktails <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        {% endif %}{% endfor %}
+      </div>
+      {% endif %}
+      <div class="kbar__hh">
+        {% for key, L in locations.items() %}{% set hh = happy[key] %}
+        {% if not hh.placeholder %}
+        <div class="kk-wrap" data-for="{{ key }}"><div class="hh2" data-loc="{{ key }}">
+          <p class="eyebrow">Happy hour · {{ L.short }}</p>
+          <p class="hh2__time">{{ hh.time }}</p>
+          <p class="small">{% if hh.days %}{{ hh.days_cap }}{% else %}{{ placeholder("Happy hour days: client to confirm", key) }}{% endif %}</p>
+          {% if hh.note %}<p class="small">{{ hh.note }}</p>{% endif %}
+          {% if hh.grid %}
+          <ul class="hh2__grid" role="list">
+            {% for g in hh.grid %}<li><b>{% if g.from %}<small>from </small>{% endif %}{{ g.price }}</b><span>{{ g.label }}</span></li>{% endfor %}
+          </ul>
+          {# R1: bar drinks are not sold online, so the note under a happy hour grid (hh_price_note, kk/pages.py) names no ordering page #}
+          {% if not hh.grid_confirmed %}<p class="small">{{ mark("placeholder", bracket("Prices: client to confirm"), loc=key, note=hh_price_note) }}</p>{% endif %}
+          {% endif %}
+          <a class="link-arrow" href="/menu/{{ key }}/#menu-happy-hour">Happy hour menu <span aria-hidden="true">&rarr;</span></a>
+        </div></div>
+        {% endif %}
+        {% endfor %}
+        {% if preview %}
+        {% for key, L in locations.items() %}{% set hh = happy[key] %}
+        {% if hh.placeholder %}
+        <div class="hh2 hh2--ph" data-loc="{{ key }}" data-for="{{ key }}">
+          <p class="eyebrow">Happy hour · {{ L.short }}</p>
+          <p>{{ placeholder(hh.placeholder, key, blocks_launch=hh.blocks_launch) }}</p>
+          <a class="link-arrow" href="/menu/{{ key }}/#menu-happy-hour">{{ L.short }} menu <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+        <p class="small muted">Alcohol is served only to guests of legal drinking age. Please drink responsibly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ways2" id="ways" aria-labelledby="ways-title">
+    <div class="container">
+      <div class="ways2__head"><p class="eyebrow">How to join us</p><h2 id="ways-title">Dine in, order online, <em>catering and events</em></h2></div>
+      <ol class="ways2__list" role="list">
+        <li class="way2"><span class="way2__num" aria-hidden="true">01</span><div class="way2__body"><h3>Dine in</h3><p>Reserve a table online<span class="kk-no-loc"> at either restaurant</span>, or call us.</p></div>
+          <div class="btn-row way2__act">{% for key, L in locations.items() %}{% if L.links.reserve %}<a class="btn btn--secondary btn--sm" href="{{ link(L.links.reserve) }}" data-loc="{{ key }}" data-for="{{ key }}">Reserve {{ L.short }}</a>{% endif %}{% endfor %}</div></li>
+        <li class="way2"><span class="way2__num" aria-hidden="true">02</span><div class="way2__body"><h3>Order online</h3><p><span class="kk-no-loc">{{ summary(locations) }}</span>{% for key, L in locations.items() %}<span class="kk-if-loc" data-for="{{ key }}">{{ summary({key: L}) }}</span>{% endfor %}</p></div>
+          <div class="btn-row way2__act">{% for key, L in locations.items() %}<span class="order-ctl" data-for="{{ key }}">{{ buttons(key, L, "sm", true) }}</span>{% endfor %}</div></li>
+        <li class="way2"><span class="way2__num" aria-hidden="true">03</span><div class="way2__body"><h3>Catering</h3><p>Catering is arranged by phone<span class="kk-no-loc"> at both restaurants</span>. Call us with your event details:{% for key, L in locations.items() %}<span data-for="{{ key }}">{% if not loop.first %}<span class="kk-no-loc">{{ " or" if loop.last else "," }}</span>{% endif %} <a href="{{ tel_link(L) }}" data-loc="{{ key }}">{{ L.short }} {{ L.phone }}</a></span>{% endfor %}.</p></div>
+          <div class="btn-row way2__act"><a class="link-arrow" href="/catering/">Catering inquiry <span aria-hidden="true">&rarr;</span></a></div></li>
+        <li class="way2"><span class="way2__num" aria-hidden="true">04</span><div class="way2__body"><h3>Private events</h3><p>Private events are arranged by phone.</p></div>
+          <div class="btn-row way2__act"><a class="link-arrow" href="/catering/#inquiry">Plan an event <span aria-hidden="true">&rarr;</span></a></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="story2" id="story" aria-labelledby="story-title">
+    <div class="container story2__grid">
+      {% if photos.available("storefront") %}
+      <figure class="story2__fig" data-for="grapevine">
+        {{ photo("storefront", 800, sizes="(min-width: 60em) 34rem, 92vw") }}
+      </figure>
+      {% endif %}
+      {% if photos.available("dallas-storefront") %}
+      <figure class="story2__fig kk-if-loc" data-for="dallas">
+        {{ photo("dallas-storefront", 800, sizes="(min-width: 60em) 34rem, 92vw") }}
+      </figure>
+      {% endif %}
+      <div class="story2__copy">
+        <p class="eyebrow">Our story</p>
+        <h2 id="story-title">From Nepal, <em>to Texas</em></h2>
+        {# W3c: the story lives on /about/ (src/content/story.html); home shows its lead line as a teaser
+           and the link. The approval label shows in preview only while release.story_approved is
+           false (the client approved the story on 12-02, card D2). #}
+        {% if about_url %}
+        {% if preview and not site.release.story_approved %}<p class="small">{{ placeholder("Story draft for approval: client to approve", blocks_launch=True, gate="story") }}</p>{% endif %}
+        <p class="story2__lede">{{ story.lede }}</p>
+        <p><a class="link-arrow" href="{{ about_url }}">Read our story <span aria-hidden="true">&rarr;</span></a></p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% if gift_shown %}
+  <section class="gift2" id="gift" aria-labelledby="gift-title">
+    <div class="container gift2__inner">
+      <h2 id="gift-title">Gift <em>cards</em></h2>
+      {#- W4b: one card per location whose links.gift_card is set; the button comes from the order partial. -#}
+      <div class="gift2__row">
+        {% for key in gift_locs %}{% set L = locations[key] %}
+        <div class="gift2__item" data-loc="{{ key }}" data-for="{{ key }}"><h3>{{ L.short }}</h3><p class="small muted">{{ L.area }}</p><div class="btn-row">{{ gift_button(key, L) }}</div></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+{% endblock %}

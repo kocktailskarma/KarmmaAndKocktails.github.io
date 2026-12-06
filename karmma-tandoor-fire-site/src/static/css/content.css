@@ -1,0 +1,3 @@
+/* Content blocks added in W3a (legal lines on the location pages). Tandoor Fire tokens only. */
+.lp-legal { display: grid; gap: var(--sp-2); margin: 0 0 var(--sp-5); max-width: 62ch; }
+.lp-legal p { margin: 0; }

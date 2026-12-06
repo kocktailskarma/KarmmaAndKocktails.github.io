@@ -1,0 +1,23 @@
+/* Order page only (W4): two location cards side by side on wide screens, stacked on phones.
+   Builds on the Tandoor Fire .op-loc styles in inner.css (brass rule, display-serif name, ember button). */
+.op-cards { display: grid; gap: var(--sp-5); border-top: 0; }
+@media (min-width: 60em) { .op-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); } }
+.op-card { position: relative; grid-template-columns: minmax(0, 1fr) !important; align-content: space-between; gap: var(--sp-5); padding: var(--sp-5); border: 1px solid var(--line); border-top: 2px solid var(--brass); border-radius: var(--radius); background: linear-gradient(160deg, rgb(236 106 44 / .08), transparent 55%), var(--surface); transition: border-color .3s var(--ease-out), transform .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+@media (min-width: 48em) { .op-card { padding: var(--sp-6); } }
+.op-card:hover, .op-card:focus-within { border-color: rgb(236 106 44 / .55); box-shadow: var(--shadow); }
+@media (prefers-reduced-motion: no-preference) { .op-card:hover { transform: translateY(-2px); } }
+.op-card .op-loc__main { gap: var(--sp-3); }
+.op-card .op-loc__addr { font-style: normal; line-height: 1.5; }
+.op-card__hours { padding-top: var(--sp-3); border-top: 1px dashed var(--line); }
+.op-card .op-loc__go { width: 100%; min-width: 0; }
+.op-card .btn--order { width: 100%; min-height: 56px; }
+.op-gift { justify-content: flex-start; }
+/* W7b: the remembered location (order.js writes data-kk-first on <html> before the list is parsed) is painted
+   first, so moving it in the DOM later shifts nothing. One rule per location key in locations.json (a test checks). */
+[data-kk-first="grapevine"] .op-card[data-loc="grapevine"],
+[data-kk-first="dallas"] .op-card[data-loc="dallas"] { order: -1; }
+
+/* G3: with a chosen restaurant only its gift card button shows (the buttons come from the order partial
+   and carry data-loc; the cards and help line above carry data-for). */
+html[data-kk-loc="dallas"] .op-gift [data-loc="grapevine"], html[data-kk-loc="grapevine"] .op-gift [data-loc="dallas"] { display: none !important; }
+@media (min-width: 60em) { html[data-kk-loc] .op-cards { grid-template-columns: minmax(0, 1fr); max-width: 48rem; } }

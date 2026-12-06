@@ -1,0 +1,121 @@
+/* Karmma & Kocktails, Tandoor Fire: inner page layouts (location, order, catering). Loaded after style.css. */
+/* ===== Tandoor Fire inner pages: location, order, catering ===== */
+/* shared hero base */
+.lp-hero, .op-hero, .cp-hero { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(46rem 28rem at 88% 20%, rgb(236 106 44 / .3), transparent 62%), radial-gradient(30rem 20rem at 0% 100%, rgb(168 54 26 / .25), transparent 70%), var(--lattice), #070504; }
+.lp-hero__word, .cp-hero__word { position: absolute; z-index: -1; left: -.04em; bottom: .05em; margin: 0; font: italic 400 clamp(6rem, 1rem + 20vw, 22rem)/.8 var(--font-display); color: transparent; -webkit-text-stroke: 1.5px rgb(217 164 65 / .22); white-space: nowrap; pointer-events: none; letter-spacing: -.03em; }
+.lp-hero__grid { display: grid; gap: var(--sp-6); align-items: center; padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(3rem, 2rem + 5vw, 7rem); }
+@media (min-width: 64em) { .lp-hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+.lp-hero__copy { display: grid; gap: var(--sp-4); justify-items: start; min-width: 0; }
+.lp-hero__eyebrow { display: flex; align-items: center; gap: .9rem; color: var(--brass); }
+.lp-hero__no { font: italic 400 2.2rem/1 var(--font-display); letter-spacing: 0; color: var(--accent); }
+.lp-hero h1, .op-hero h1, .cp-hero h1 { font-size: clamp(3.4rem, 1rem + 9vw, 9rem); line-height: .84; letter-spacing: -.035em; }
+.lp-hero__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+.lp-hero__copy .small a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ember-text); }
+.lp-hero__figs { display: grid; gap: var(--sp-5); min-width: 0; }
+.lp-hero__fig { position: relative; margin: 0 18px 18px 0; }
+.lp-hero__fig::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid rgb(217 164 65 / .5); }
+.lp-hero__fig img { position: relative; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: sepia(.25) saturate(1.1) contrast(1.05); }
+.lp-hero__num { justify-self: center; font: italic 400 clamp(8rem, 4rem + 16vw, 20rem)/.8 var(--font-display); color: var(--accent); text-shadow: 0 0 80px rgb(236 106 44 / .45); }
+@media (max-width: 63.99em) { .lp-hero__num { display: none; } }
+
+/* layout: sticky section rail + body */
+.lp-layout { display: grid; gap: 0; padding-bottom: var(--sp-8); }
+.lp-layout > * { min-width: 0; }
+.lp-rail { position: sticky; top: var(--header-h); z-index: 30; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); background: #0b0908; border-bottom: 1px solid var(--line-soft); }
+.lp-rail__h { display: none; }
+.lp-rail ol { display: flex; gap: .2rem; overflow-x: auto; list-style: none; margin: 0; padding: .3rem 0; scrollbar-width: thin; }
+.lp-rail a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .7rem; white-space: nowrap; text-decoration: none; font: 600 .72rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; }
+.lp-rail a:hover { color: var(--ember-text); }
+.lp-rail__n { font: italic 400 1rem/1 var(--font-display); letter-spacing: 0; color: var(--accent); }
+@media (min-width: 64em) {
+  .lp-layout { grid-template-columns: 13rem minmax(0, 1fr); gap: var(--sp-7); align-items: start; }
+  .lp-rail { top: calc(var(--header-h) + 24px); margin: var(--sp-7) 0 0; padding: 0; background: none; border: 0; border-left: 1px solid var(--line); }
+  .lp-rail__h { display: block; padding: 0 0 var(--sp-2) var(--sp-4); font: 600 .7rem/1 var(--font-body); letter-spacing: .3em; text-transform: uppercase; color: var(--brass); }
+  .lp-rail ol { display: grid; gap: 0; padding: 0; overflow: visible; }
+  .lp-rail a { width: 100%; padding: 0 var(--sp-4); white-space: normal; border-left: 2px solid transparent; margin-left: -1px; }
+  .lp-rail a:hover { border-left-color: var(--accent); background: linear-gradient(90deg, rgb(236 106 44 / .12), transparent); }
+}
+/* R1 (WCAG 2.4.11): on pages with the sticky "On this page" rail, keyboard focus scrolls clear of the header
+   AND the rail (--rail-h = the rail's height: 44 px links + .3rem padding top and bottom + 1 px line). The
+   section jump targets take the same amount off their own margin, so a jump lands where it did before. */
+html:has(.lp-rail) { --rail-h: calc(44px + .6rem + 1px); scroll-padding-top: calc(var(--header-h) + var(--rail-h) + 12px); }
+@media (min-width: 64em) { html:has(.lp-rail) { --rail-h: 0px; } }
+/* R1 (1.4.10 at 400% zoom): on a short screen the rail scrolls away with the page, so content keeps the room */
+@media (max-height: 30em) { .lp-rail { position: static; } html:has(.lp-rail) { --rail-h: 0px; } }
+.lp-sec { padding-top: var(--sp-7); scroll-margin-top: calc(var(--header-h) + 60px - var(--rail-h, 0px)); }
+.lp-sec__head { display: flex; align-items: flex-end; gap: var(--sp-4); padding-bottom: var(--sp-3); margin-bottom: var(--sp-5); border-bottom: 1px solid var(--brass); }
+.lp-sec__num { font: italic 400 clamp(2.6rem, 2rem + 2vw, 4rem)/.8 var(--font-display); color: var(--accent); }
+.lp-sec__head h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem); line-height: .95; }
+
+/* hours as printed-menu rows */
+.lp-hours { display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); }   /* R1 (1.4.12): one column never grows past the screen */
+@media (min-width: 56em) { .lp-hours { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--sp-7); } }
+.hrows__cap { font: 600 .7rem/1.2 var(--font-body); letter-spacing: .26em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--sp-2); }
+.hrows__list { list-style: none; padding: 0; margin: 0; }
+.hrows__list li { display: flex; align-items: baseline; gap: .6rem; padding: .7rem 0; border-bottom: 1px dashed var(--line-soft); }
+.hrows__d { font: 400 1.3rem/1.1 var(--font-display); }
+.hrows__d em { font: 600 .66rem/1 var(--font-body); font-style: normal; letter-spacing: .18em; text-transform: uppercase; color: var(--ember-text); margin-left: .3em; vertical-align: .2em; }
+.hrows__list i { flex: 1; min-width: 1.5rem; border-bottom: 2px dotted rgb(217 164 65 / .45); transform: translateY(-.28em); }
+.hrows__t { font-variant-numeric: tabular-nums; text-align: right; }   /* R1 (1.4.12): no nowrap; the time wraps instead of running past the screen */
+.hrows__list li[data-today] { background: linear-gradient(90deg, rgb(236 106 44 / .16), transparent 70%); padding-inline: .5rem; }
+.hrows .footer__hours { font-size: 1.05rem; }
+.hours-note { margin-top: var(--sp-3); }
+.lp-contact { display: grid; gap: var(--sp-4); align-content: start; }
+.lp-addr { font: 400 clamp(1.5rem, 1.3rem + .8vw, 2rem)/1.2 var(--font-display); font-style: normal; }
+.lp-dl { display: grid; gap: var(--sp-3); }
+.lp-dl > div { display: grid; gap: .2rem; padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line-soft); }
+.lp-dl dd { margin: 0; }
+.lp-dl dd a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--ember-text); }
+
+/* actions as ruled blocks */
+.acts { list-style: none; padding: 0; margin: 0 0 var(--sp-5); border-top: 1px solid var(--line); }
+.act { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2) var(--sp-5); align-items: center; padding-block: var(--sp-4); border-bottom: 1px solid var(--line); }
+@media (min-width: 48em) { .act { grid-template-columns: 10rem minmax(0, 1fr) auto; } }
+.act__k { font: italic 400 1.6rem/1.1 var(--font-display); color: var(--ember-text); }
+.act__d { color: #ddd1c3; }
+.act__d a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ember-text); }
+.act__phone { font: 400 1.5rem/1.2 var(--font-display); color: var(--text); font-variant-numeric: lining-nums; }
+.act__b { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-start; }
+@media (min-width: 48em) { .act__b { justify-content: flex-end; } }
+.act__msg { grid-column: 1 / -1; min-height: 0; }
+.act__msg:empty { display: none; }
+
+/* numbered rows (delivery facts) */
+.lp-rows { list-style: none; padding: 0; margin: 0 0 var(--sp-4); }
+.lp-rows li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--sp-3); align-items: baseline; padding-block: var(--sp-3); border-bottom: 1px dashed var(--line-soft); }
+.lp-rows__n { font: italic 400 1.6rem/1 var(--font-display); color: var(--brass); }
+.lp-rows p { color: #ddd1c3; }
+.hh2__time--ph { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); }
+
+/* FAQ numbered */
+.faq--num summary { justify-content: flex-start; gap: var(--sp-4); }
+.faq--num summary::after { margin-left: auto; }
+.faq__n { font: italic 400 1.7rem/1 var(--font-display); color: var(--accent); min-width: 2.4rem; }
+.faq--num details > div { padding-left: calc(2.4rem + var(--sp-4)); }
+@media (max-width: 29.99em) { .faq--num details > div { padding-left: 0; } }
+.lp-other { margin-top: var(--sp-6); }
+
+/* ---------- order page ---------- */
+.op-hero__inner { display: grid; gap: var(--sp-4); justify-items: start; padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.op { padding-block: var(--sp-7) var(--sp-8); }
+.op__wrap { display: grid; gap: var(--sp-6); }
+.op-choice { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--brass); }
+.op-loc { display: grid; gap: var(--sp-4); align-items: center; padding-block: var(--sp-5); border-bottom: 1px solid var(--line); }
+@media (min-width: 48em) { .op-loc { grid-template-columns: minmax(0, 1fr) auto; } }
+.op-loc__main { display: grid; gap: .4rem; min-width: 0; }
+.op-loc__name { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.8rem); line-height: .9; }
+.op-loc__area { font: 600 .72rem/1.3 var(--font-body); letter-spacing: .26em; text-transform: uppercase; color: var(--brass); }
+.op-loc__addr { color: #ddd1c3; }
+.op-loc__go { min-width: 15rem; }
+@media (max-width: 47.99em) { .op-loc__go { width: 100%; min-width: 0; } }
+.op-loc:has([aria-pressed="true"]) { background: linear-gradient(90deg, rgb(236 106 44 / .1), transparent); }
+.op-nojs__title { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); margin-bottom: var(--sp-4); }
+.order__help a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 47.99em) { .lp-hero h1, .op-hero h1, .cp-hero h1 { font-size: clamp(2.8rem, .8rem + 11vw, 4.6rem); } }
+
+@media (max-width: 26em) { .hrows__d em { display: block; margin: .2rem 0 0; } .hrows__d { font-size: 1.15rem; } .hrows__list li { gap: .4rem; } .hrows__t { font-size: .92rem; } }
+.hrows__list li { min-width: 0; } .hrows__d { min-width: 0; }
+
+/* G3: with a chosen restaurant (html[data-kk-loc], set before first paint) a two-restaurant grid holds one card. */
+@media (min-width: 60em) { html[data-kk-loc] .places__grid { grid-template-columns: minmax(0, 1fr); } html[data-kk-loc] .place + .place { border-left: 1px solid var(--line); } }

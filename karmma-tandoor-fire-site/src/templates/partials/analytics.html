@@ -1,0 +1,6 @@
+{# Visitor counting (SCOPE F11, A4): the cookieless counter (Cloudflare Web Analytics), off by default.
+   Nothing is written while site.analytics.enabled is false. When it is on, the build adds the counter's
+   origin to the meta CSP (kk/render.csp) and checks the token (letters and digits only). #}
+{% if site.analytics.enabled %}
+<script defer src="{{ analytics_src }}" data-cf-beacon='{"token": "{{ analytics_token }}"}'></script>
+{% endif %}

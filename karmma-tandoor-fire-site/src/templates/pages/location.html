@@ -1,0 +1,128 @@
+{% extends "layout.html" %}
+{% from "partials/order-buttons.html" import buttons, pay_note, rows, faq_answer %}
+{% from "partials/photo.html" import photo %}
+{% from "partials/status.html" import status %}
+{% from "partials/legal-notes.html" import notes %}
+{% block main %}
+{% set hh = happy[loc_key] %}
+{% set show_bar = preview or not hh.placeholder %}
+{% set address = loc.street ~ ", " ~ loc.city ~ ", " ~ loc.region ~ " " ~ loc.zip %}
+  <section class="lp-hero" aria-labelledby="loc-title" data-loc="{{ loc_key }}">
+    <p class="lp-hero__word" aria-hidden="true">{{ loc.short }}</p>
+    <div class="container lp-hero__grid">
+      <div class="lp-hero__copy">
+        <p class="eyebrow lp-hero__eyebrow"><span class="lp-hero__no" aria-hidden="true">{{ copy.number }}</span><span>{{ loc.area }}</span></p>
+        {# R1 (seo-6): search and screen readers get the live site's heading ("Karmma & Kocktails Grapevine: Nepali & Indian Restaurant and Bar"); the visible heading stays the city name #}
+        <h1 id="loc-title"><span class="vh">{{ site.brand.name }} </span>{{ loc.short }}<span class="vh">: Nepali &amp; Indian Restaurant and Bar</span></h1>
+        <p class="lede">{{ copy.lede }}</p>
+        {{ status(loc_key) }}
+        <div class="lp-hero__actions">{{ buttons(loc_key, loc, "lg") }}</div>
+        <p class="small muted">{{ pay_note(loc) }} <a href="/order/">How ordering works</a></p>
+      </div>
+      {% if copy.hero_photo and photos.available(copy.hero_photo) %}
+      <div class="lp-hero__figs">
+        <figure class="lp-hero__fig">{{ photo(copy.hero_photo, 800, sizes="(min-width: 64em) 30rem, 92vw", lazy=false, priority=true) }}</figure>
+        {% if copy.hero_photo2 and photos.available(copy.hero_photo2) %}<figure class="lp-hero__fig lp-hero__fig--2">{{ photo(copy.hero_photo2, 800, sizes="(min-width: 64em) 30rem, 92vw") }}</figure>{% endif %}
+      </div>
+      {% else %}
+      <div class="lp-hero__num" aria-hidden="true">{{ copy.number }}</div>
+      {% endif %}
+    </div>
+    <div class="dhaka-band" aria-hidden="true"></div>
+  </section>
+
+  <div class="container lp-layout" data-loc="{{ loc_key }}">
+    <nav class="lp-rail" aria-label="On this page"><p class="lp-rail__h" aria-hidden="true">On this page</p><ol role="list"><li><a href="#hours"><span class="lp-rail__n" aria-hidden="true">01</span>Hours</a></li><li><a href="#order"><span class="lp-rail__n" aria-hidden="true">02</span>Order</a></li><li><a href="#delivery"><span class="lp-rail__n" aria-hidden="true">03</span>Ordering online</a></li>{% if show_bar %}<li><a href="#bar"><span class="lp-rail__n" aria-hidden="true">04</span>Bar</a></li>{% endif %}<li><a href="#faq"><span class="lp-rail__n" aria-hidden="true">{{ "05" if show_bar else "04" }}</span>FAQ</a></li></ol></nav>
+    <div class="lp-body">
+      <section class="lp-sec" id="hours" aria-labelledby="h-hours">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">01</span><h2 id="h-hours">Hours and address</h2></div>
+        <div class="lp-hours">
+          <div>
+            <div class="hrows">{{ hours_block(loc_key, "rows") }}</div>
+            <p class="hours-note">Closing times at or after midnight refer to the following day.{% if preview %} {{ placeholder("Holiday hours: client to supply", loc_key) }}{% endif %}</p>
+          </div>
+          <div class="lp-contact">
+            <address class="lp-addr">{{ loc.street }}<br>{{ loc.city }}, {{ loc.region }} {{ loc.zip }}</address>
+            <dl class="lp-dl">
+              <div><dt class="eyebrow">Phone</dt><dd><a class="contact" href="{{ tel_link(loc) }}">{{ loc.phone }}</a></dd></div>
+              {% if loc.enquiry_email %}
+              <div><dt class="eyebrow">Email</dt><dd><a class="btn btn--secondary btn--sm" href="{{ mailto_link(loc.enquiry_email) }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email {{ loc.short }}</a>{% if not loc.enquiry_email_confirmed %} {{ marks.email(loc_key) }}{% endif %}</dd></div>
+              {% endif %}
+              <div><dt class="eyebrow">Parking</dt><dd>{{ copy.parking.text }}{% if copy.parking.link %} <a href="{{ link(copy.parking.link) }}" rel="external noopener">{{ copy.parking.link_text }}</a>{% endif %}{% if copy.parking.placeholder and preview %} {{ placeholder(copy.parking.placeholder, loc_key) }}{% endif %}</dd></div>
+              {% if loc.links.instagram %}
+              <div><dt class="eyebrow">Instagram</dt><dd><a href="{{ link(loc.links.instagram) }}">{{ loc.links.instagram_handle or "Instagram" }}</a></dd></div>
+              {% endif %}
+              {% if site.social.youtube is defined and site.social.youtube %}
+              <div><dt class="eyebrow">YouTube</dt><dd><a href="{{ link(site.social.youtube) }}">{{ site.social.youtube.rstrip("/").rsplit("/", 1)[1] }}</a></dd></div>
+              {% endif %}
+              {% if loc.links.facebook_name is defined and loc.links.facebook_name %}
+              {% if loc.links.facebook %}
+              <div><dt class="eyebrow">Facebook</dt><dd><a href="{{ link(loc.links.facebook) }}">{{ loc.links.facebook_name }}</a></dd></div>
+              {% elif preview %}
+              <div><dt class="eyebrow">Facebook</dt><dd>{{ loc.links.facebook_name }} {{ placeholder("Facebook link: client to supply", loc_key) }}</dd></div>
+              {% endif %}
+              {% endif %}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-sec" id="order" aria-labelledby="h-order">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">02</span><h2 id="h-order">Order, reserve, find us</h2></div>
+        <ul class="acts" role="list">
+          <li class="act"><p class="act__k">Order online</p><p class="act__d">{{ pay_note(loc) }}</p><div class="act__b">{{ buttons(loc_key, loc, "sm") }}</div></li>
+          {% if loc.links.reserve %}
+          <li class="act"><p class="act__k">Reserve</p><p class="act__d">Reservations open in Google.</p><div class="act__b"><a class="btn btn--secondary btn--sm" href="{{ link(loc.links.reserve) }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Reserve<span class="vh"> in {{ loc.short }}</span></a></div></li>
+          {% endif %}
+          <li class="act"><p class="act__k">Directions</p><p class="act__d">{{ address }}</p><div class="act__b"><button class="btn btn--quiet btn--sm" type="button" data-copy-address="#copy-msg" data-copy-text="{{ site.brand.name }}, {{ address }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>Copy address</button>{% if loc.links.directions %}<a class="btn btn--secondary btn--sm" href="{{ link(loc.links.directions) }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Directions</a>{% endif %}</div><p class="copy-msg act__msg" id="copy-msg" role="status" aria-live="polite"></p></li>
+          <li class="act"><p class="act__k">Call</p><p class="act__d act__phone">{{ loc.phone }}</p><div class="act__b"><a class="btn btn--secondary btn--sm" href="{{ tel_link(loc) }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call<span class="vh"> {{ loc.short }}, {{ loc.phone }}</span></a></div></li>
+          <li class="act"><p class="act__k">Menu</p><p class="act__d">Prices on the menu page are for {{ loc.short }}.</p><div class="act__b"><a class="btn btn--secondary btn--sm" href="/menu/{{ loc_key }}/">See the menu</a></div></li>
+          <li class="act"><p class="act__k">Catering</p><p class="act__d">Catering and private events in {{ loc.short }} are arranged by phone. Call <a href="{{ tel_link(loc) }}">{{ loc.phone }}</a>, and tell us about your event.</p><div class="act__b"><a class="link-arrow" href="/catering/#inquiry">Catering and events <span aria-hidden="true">&rarr;</span></a></div></li>
+        </ul>
+        {{ notes(loc_key, loc, site.legal, hookah_loc) }}
+        {% if loc.links.directions %}
+        <a class="map-link" href="{{ link(loc.links.directions) }}"><span class="vh">Open {{ loc.name }} in Google Maps</span><span class="map-link__label" aria-hidden="true">Open in Google Maps &rarr;</span></a>
+        {% endif %}
+      </section>
+
+      <section class="lp-sec" id="delivery" aria-labelledby="h-delivery" data-src="location_delivery_box">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">03</span><h2 id="h-delivery">Ordering online</h2></div>
+        <ul class="lp-rows" role="list">{{ rows(loc_key, loc) }}</ul>
+        <div class="btn-row">{{ buttons(loc_key, loc, "sm") }}</div>
+      </section>
+
+      {% if show_bar %}
+      <section class="lp-sec" id="bar" aria-labelledby="h-bar">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">04</span><h2 id="h-bar">Bar and happy hour</h2></div>
+        {% if hh.placeholder %}
+        <div class="hh2 hh2--ph" data-loc="{{ loc_key }}"><p class="eyebrow">Happy hour</p><p class="hh2__time hh2__time--ph">{{ placeholder(hh.placeholder, loc_key, blocks_launch=hh.blocks_launch) }}</p></div>
+        {% else %}
+        <div class="hh2" data-loc="{{ loc_key }}"><p class="eyebrow">Happy hour</p><p class="hh2__time">{{ hh.time }}</p><p class="small">{% if hh.days %}{{ hh.days_cap }}{% else %}{{ placeholder("Happy hour days: client to confirm", loc_key) }}{% endif %}</p>{% if hh.note %}<p class="small">{{ hh.note }}</p>{% endif %}{% if hh.grid %}<ul class="hh2__grid" role="list">{% for g in hh.grid %}<li><b>{% if g.from %}<small>from </small>{% endif %}{{ g.price }}</b><span>{{ g.label }}</span></li>{% endfor %}</ul>{% if not hh.grid_confirmed %}<p class="small">{{ mark("placeholder", bracket("Prices: client to confirm"), loc=loc_key, note=hh_price_note) }}</p>{% endif %}{% endif %}<a class="link-arrow" href="/menu/{{ loc_key }}/#menu-happy-hour">Happy hour menu <span aria-hidden="true">&rarr;</span></a></div>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      {% set n = namespace(i=0) %}
+      <section class="lp-sec" id="faq" aria-labelledby="faq-title">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">{{ "05" if show_bar else "04" }}</span><h2 id="faq-title">Questions</h2></div>
+        <div class="faq faq--num">
+          {% set n.i = n.i + 1 %}<details><summary><span class="faq__n" aria-hidden="true">{{ "%02d"|format(n.i) }}</span><span class="faq__q">What are your hours?</span></summary><div>{{ hours_block(loc_key, "list") }}<p>Closing times at or after midnight refer to the following day.{% if preview %} {{ placeholder("Holiday hours: client to supply", loc_key) }}{% endif %}</p></div></details>
+          {% set n.i = n.i + 1 %}<details><summary><span class="faq__n" aria-hidden="true">{{ "%02d"|format(n.i) }}</span><span class="faq__q">Can I order online?</span></summary><div><p>{{ faq_answer(loc) }}</p><p>Call us with any question about your order: <a href="{{ tel_link(loc) }}">{{ loc.phone }}</a>.</p></div></details>
+          {% set n.i = n.i + 1 %}<details><summary><span class="faq__n" aria-hidden="true">{{ "%02d"|format(n.i) }}</span><span class="faq__q">Do you have vegetarian options?</span></summary><div><p>Yes. Vegetarian dishes are marked on our menu, including vegetarian appetizers, chaat and a full section of vegetarian curries served with basmati rice.</p><p>{{ site.legal.allergen }}</p></div></details>
+          {% set n.i = n.i + 1 %}<details><summary><span class="faq__n" aria-hidden="true">{{ "%02d"|format(n.i) }}</span><span class="faq__q">Do you take reservations?</span></summary><div><p>Yes. {% if loc.links.reserve %}<a href="{{ link(loc.links.reserve) }}">Reserve a table online</a> (opens Google), or call{% else %}Call{% endif %} <a href="{{ tel_link(loc) }}">{{ loc.phone }}</a>.</p></div></details>
+          {% set n.i = n.i + 1 %}<details><summary><span class="faq__n" aria-hidden="true">{{ "%02d"|format(n.i) }}</span><span class="faq__q">Do you offer catering or private events?</span></summary><div><p>Yes. Catering and private events are arranged by phone: <a href="{{ tel_link(loc) }}">call us at {{ loc.phone }}</a> with your event details. More on our <a href="/catering/">catering and events</a> page.</p></div></details>
+          {% if hh.placeholder %}
+          {% if preview %}
+          {% set n.i = n.i + 1 %}<details><summary><span class="faq__n" aria-hidden="true">{{ "%02d"|format(n.i) }}</span><span class="faq__q">Do you serve drinks and have a happy hour?</span></summary><div><p>Yes, {{ loc.short }} serves drinks and has a happy hour. {{ placeholder(hh.placeholder, loc_key, blocks_launch=hh.blocks_launch) }} {{ placeholder("Grapevine drinks menu: client to supply", loc_key) }}</p><p>Alcohol is served only to guests of legal drinking age.</p></div></details>
+          {% endif %}
+          {% else %}
+          {% set n.i = n.i + 1 %}<details><summary><span class="faq__n" aria-hidden="true">{{ "%02d"|format(n.i) }}</span><span class="faq__q">Do you have a happy hour and a bar?</span></summary><div><p>Yes. Happy hour at {{ loc.short }} runs {{ hh.time }}{% if hh.days == "every day" %} every day{% elif hh.days %} on {{ hh.days }}{% endif %}{% if hh_sentence[loc_key] %}, with {{ hh_sentence[loc_key] }}{% endif %}.{% if not hh.days %} {{ placeholder("Happy hour days: client to confirm", loc_key) }}{% endif %}{% if hh.note %} {{ hh.note }}{% if hh.note[-1] not in ".!?" %}.{% endif %}{% endif %}{% if hh_sentence[loc_key] and not hh.grid_confirmed %} {{ mark("placeholder", bracket("Prices: client to confirm"), loc=loc_key, note=hh_price_note) }}{% endif %}</p><p>The {{ loc.short }} menu has cocktails, martinis, wine, beer and shots. Alcohol is served only to guests of legal drinking age.</p></div></details>
+          {% endif %}
+        </div>
+        {% for okey, O in other %}
+        <p class="lp-other" data-for="{{ okey }}"><a class="link-arrow" href="/{{ okey }}/">Also visit us in {{ O.short }} <span aria-hidden="true">&rarr;</span></a></p>
+        {% endfor %}
+      </section>
+    </div>
+  </div>
+{% endblock %}

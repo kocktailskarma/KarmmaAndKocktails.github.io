@@ -1,0 +1,45 @@
+{% from "partials/photo.html" import preload %}
+<meta charset="utf-8">
+{# W6 meta CSP (BUILD-PLAN 8): built by kk/render.csp with the hash of the inline script below. No https-upgrade directive here, ever (SCOPE F8). #}
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site.domain }}{{ page.url }}">
+{% if noindex %}
+<meta name="robots" content="noindex, nofollow">
+{% endif %}
+<meta name="theme-color" content="#0d0b0a">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.domain }}{{ page.url }}">
+<meta property="og:site_name" content="{{ site.brand.name }}">
+{% set og = photos.url("thakali-set", 720) %}
+{% if og %}
+<meta property="og:image" content="{{ site.domain }}{{ og }}">
+{% endif %}
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+{% if page.loc is defined and page.loc in ("grapevine", "dallas") %}
+<meta name="kk-page-loc" content="{{ page.loc }}">
+{% endif %}
+<script>{{ early_js }}</script>
+{% if page.template == "home.html" %}
+{#- W7b: same sizes as the hero plate photo in home.html. Tablet and desktop: the measured shown width (1.18 zoom
+    included), from 392 px wide 15.5rem. Phones under 392 px: 51vw, the layout width (about 52vw) rounded down,
+    so a 2x phone loads the 400 file; the 720 file there cost about 0.45 s of largest paint on the check's
+    throttled 390 px phone (project/qa/W7b/lcp-*.txt). -#}
+{{ preload("thakali-set", 320, "(min-width: 80em) 34.5rem, (min-width: 64em) 43vw, (min-width: 48em) 24.5rem, (min-width: 24.5em) 15.5rem, 51vw") }}
+{% elif page.loc is defined and copy.hero_photo %}
+{{ preload(copy.hero_photo, 800, "(min-width: 64em) 30rem, 92vw") }}
+{% endif %}
+{#- W7: one style sheet per page, its parts joined in cascade order under a content-hash name (kk/assets.py) -#}
+{% set sheets = ["style.css"] + ([] if page.template == "home.html" else ["inner.css"]) + (page.css if page.css is defined else []) %}
+<link rel="stylesheet" href="{{ css_href(sheets) }}">
+<script src="{{ js_href('kk-data.js') }}" defer></script>
+<script src="{{ js_href('site.js') }}" defer></script>
+{% for block in jsonld(page) %}
+<script type="application/ld+json">{{ block }}</script>
+{% endfor %}

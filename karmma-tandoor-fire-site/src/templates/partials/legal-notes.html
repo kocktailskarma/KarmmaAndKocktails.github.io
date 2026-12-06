@@ -1,0 +1,20 @@
+{#- LEGAL LINES (SCOPE F4, BUILD-PLAN 5.1 and 5.3, W3a). Every word comes from site.json legal.*;
+    nothing is added around a line. Used once on each location page, next to the order buttons.
+    - allergen: always.
+    - alcohol to go: plain text only while locations.json <loc>.alcohol_to_go_confirmed is true.
+      While false (today: the owner said no alcohol to go, CLIENT-ANSWERS.md, W3d): nothing at all,
+      in preview and production; no line, no label, no mark. check_static fails any alcohol to-go
+      text on a page whose flag is false, marked or not.
+    - hookah (A5): only the location named in hookah_loc (Dallas), plain text, no heading or anchor.
+    No pickup or delivery words in this partial (SCOPE F4, check 11). -#}
+{% macro notes(loc_key, loc, legal, hookah_loc) -%}
+<div class="lp-legal" data-loc="{{ loc_key }}">
+<p class="small muted">{{ legal.allergen }}</p>
+{% if loc.alcohol_to_go_confirmed is sameas true %}
+<p class="small muted">{{ legal.alcohol_to_go }}</p>
+{% endif %}
+{% if loc_key == hookah_loc %}
+<p class="small muted">{{ legal.hookah }}</p>
+{% endif %}
+</div>
+{%- endmacro %}

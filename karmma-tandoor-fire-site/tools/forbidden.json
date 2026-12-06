@@ -1,0 +1,32 @@
+{
+  "_about": "Rules for tools/check_static.py. Change a legal line here and in src/data/site.json in the same change (BUILD-PLAN section 8).",
+  "terms": [
+    {"text": "cloveronline"},
+    {"text": "clover"},
+    {"text": "halal"},
+    {"text": "gluten-free"},
+    {"text": "gluten free"},
+    {"text": "GF", "whole_word": true},
+    {"text": "bottomless"},
+    {"text": "hookah lounge"},
+    {"text": "indoor hookah"},
+    {"text": "Karma Fusion", "output_only": true}
+  ],
+  "csp_directive": "upgrade-insecure-requests",
+  "csp_allowed_files": ["_headers", ".htaccess"],
+  "hookah_line": "Hookah available at Dallas for guests 21 and older. Ask our staff.",
+  "hookah_pages": ["/dallas/", "/menu/dallas/", "/happy-hour/"],
+  "alcohol_to_go_line": "Alcohol to go: 21 and older, valid photo ID required, must be ordered with food.",
+  "link_schemes": ["https:", "tel:", "mailto:"],
+  "toast_urls": {
+    "dallas": "https://order.toasttab.com/online/karma-kocktails-dallas-3011-gulden-ln-unit-102",
+    "grapevine": "https://order.toasttab.com/online/teatro-karma-kocktails-120-s-main-st-suite-50"
+  },
+  "toast_order_link_count": 2,
+  "mark_kinds": ["price-menu", "hours", "placeholder", "email"],
+  "menu_level_mark_text": "[Prices to confirm with the client]",
+  "menu_item_classes": ["kk-item", "menu-item", "plate-card", "dish"],
+  "menu_item_attributes": ["data-item", "data-item-id"],
+  "preview_banner_classes": ["kk-preview-banner"],
+  "preview_banner_text": "PREVIEW ONLY"
+}

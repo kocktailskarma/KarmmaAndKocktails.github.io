@@ -1,0 +1,80 @@
+{#- Enquiry form per location (W5, BUILD-PLAN 9, SCOPE F5). Host-neutral:
+    - no `action`, and the only submit button is `hidden disabled`, so without scripts Enter does
+      nothing and no request with guest data is ever made (HTML implicit-submission rule);
+    - enquiry.js shows the button, validates, then opens a mailto: to the chosen location's
+      enquiry_email (or POSTs to site.json enquiry.endpoint first, when set);
+    - the contact block (both emails, both phones, all from locations.json) is always visible. -#}
+<div class="enq">
+  <div class="enq__head">
+    <p class="eyebrow">Call, email or write to us</p>
+    <h2 id="enq-title" class="enq__title">Tell us about your <em>event</em></h2>
+  </div>
+
+  <div class="enq__grid">
+    {#- W7b: a named section (region), not <aside>: a complementary landmark inside <main> fails axe -#}
+    <section class="enq-contact" aria-labelledby="enq-contact-title">
+      <h3 id="enq-contact-title" class="enq-contact__title">Contact the restaurant</h3>
+      <p class="enq-contact__nojs" data-enq-nojs>Please email or call us using the links below.</p>
+      <ul class="enq-contact__list" role="list">
+        {% for key, L in locations.items() %}
+        <li class="enq-contact__loc" data-loc="{{ key }}" data-for="{{ key }}">
+          <p class="enq-contact__name">{{ L.short }}</p>
+          <p class="enq-contact__area">{{ L.area }}</p>
+          <p class="enq-contact__line"><a class="enq-contact__tel" href="{{ tel_link(L) }}"><span class="vh">Call {{ L.short }}, </span>{{ L.phone }}</a></p>
+          {% if L.enquiry_email %}
+          <p class="enq-contact__line"><a class="btn btn--secondary btn--sm enq-contact__mail" href="{{ mailto_link(L.enquiry_email) }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email {{ L.short }}</a>{% if not L.enquiry_email_confirmed %} {{ marks.email(key) }}{% endif %}</p>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <div class="enq-main">
+      <p class="muted enq-main__intro">Fill this in and press the button. It opens your email app with your details ready<span class="kk-no-loc">, addressed to the restaurant you choose</span>.</p>
+      <form class="form enq-form" id="inquiry-form" novalidate data-endpoint="{{ site.enquiry.endpoint }}" data-tz="{{ site.time_zone }}">
+        {# R1 (WCAG 3.3.2): say which fields are needed before the fields; aria-required on each needed one (phone and email: one of the two, see the hint) #}
+        <p class="hint enq-form__req" id="e-req-note">All fields are needed unless marked optional.</p>
+        <fieldset class="enq-choice" role="radiogroup" aria-required="true" aria-describedby="e-type-err">
+          <legend>What is it for?</legend>
+          <div class="enq-choice__opts">
+            <label class="enq-radio"><input type="radio" name="type" value="catering" aria-describedby="e-type-err"> <span>Catering</span></label>
+            <label class="enq-radio"><input type="radio" name="type" value="event" aria-describedby="e-type-err"> <span>Private event</span></label>
+          </div>
+          <p class="field__error" id="e-type-err"></p>
+        </fieldset>
+
+        {#- G3: with a chosen restaurant this choice is hidden and preselected by enquiry.js (the form goes to that restaurant) -#}
+        <fieldset class="enq-choice kk-no-loc" role="radiogroup" aria-required="true" aria-describedby="e-loc-err">
+          <legend>Which restaurant?</legend>
+          <div class="enq-choice__opts">
+            {% for key, L in locations.items() %}
+            <label class="enq-radio"><input type="radio" name="location" value="{{ key }}" data-short="{{ L.short }}" data-email="{{ L.enquiry_email }}" data-phone="{{ L.phone }}" data-tel="{{ tel_link(L) }}" aria-describedby="e-loc-err"> <span>{{ L.short }}</span></label>
+            {% endfor %}
+          </div>
+          <p class="field__error" id="e-loc-err"></p>
+        </fieldset>
+
+        <div class="field"><label for="e-name">Your name</label><input id="e-name" name="name" type="text" autocomplete="name" maxlength="120" aria-required="true" aria-describedby="e-name-err"><p class="field__error" id="e-name-err"></p></div>
+
+        <div class="enq-reach">
+          <p class="hint" id="e-reach-hint">A phone number or an email address, so the restaurant can reply. One is enough.</p>
+          <div class="form-row">
+            <div class="field"><label for="e-phone">Phone</label><input id="e-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="e-reach-hint e-phone-err"><p class="field__error" id="e-phone-err"></p></div>
+            <div class="field"><label for="e-email">Email</label><input id="e-email" name="email" type="email" autocomplete="email" maxlength="160" aria-describedby="e-reach-hint e-email-err"><p class="field__error" id="e-email-err"></p></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field"><label for="e-date">Event date</label><input id="e-date" name="date" type="date" aria-required="true" aria-describedby="e-date-err"><p class="field__error" id="e-date-err"></p></div>
+          <div class="field"><label for="e-guests">Number of guests</label><input id="e-guests" name="guests" type="number" inputmode="numeric" min="1" max="1000" step="1" aria-required="true" aria-describedby="e-guests-err"><p class="field__error" id="e-guests-err"></p></div>
+        </div>
+
+        <div class="field"><label for="e-message">Message <span class="optional">(optional)</span></label><textarea id="e-message" name="message" rows="4" maxlength="1000" aria-describedby="e-message-hint"></textarea><p class="hint" id="e-message-hint">Time, dishes you have in mind, dietary needs, anything else.</p></div>
+
+        <button class="btn btn--primary btn--lg enq-form__send" type="submit" hidden disabled>Open my email app</button>
+        <p class="form-status enq-form__status" data-enq-status role="status" aria-live="polite" hidden></p>
+      </form>
+      <div class="enq-panel-slot" data-enq-panel-slot></div>
+    </div>
+  </div>
+</div>

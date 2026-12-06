@@ -1,0 +1,22 @@
+{% from "partials/order-buttons.html" import chooser, direct %}
+{% from "partials/gateway.html" import switcher %}
+{% from "partials/photo.html" import photo %}
+{#- W3c: the old home anchors lead to the built pages (each page only once its template exists). -#}
+{% set nav_pages = {"/#bar": page_links.happy_hour, "/#contact": page_links.contact, "/#story": about_url} %}
+<header class="site-header" data-header>
+  <div class="site-header__inner container">
+    <a class="brand" href="/">{{ photo("logo", 96, lazy=false) }}<span class="brand__text">{{ site.brand.name }}</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main"><ul>{% for nav_url, label, cls in nav %}{% set url = nav_pages.get(nav_url) or nav_url %}{% if nav_url == "/#locations" %}{#- G3: "Locations" goes to the chosen restaurant's page; the home section without a choice -#}<li class="kk-no-loc{% if cls %} {{ cls }}{% endif %}"><a href="{{ url }}">{{ label }}</a></li>{% for key, L in locations.items() %}<li class="kk-if-loc{% if cls %} {{ cls }}{% endif %}" data-for="{{ key }}"><a href="/{{ key }}/">{{ label }}</a></li>{% endfor %}{% else %}<li{% if cls %} class="{{ cls }}"{% endif %}><a href="{{ url }}"{% if url == page.url or (url == "/menu/" and page.url.startswith("/menu/")) %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endif %}{% endfor %}<li class="nav-switch kk-if-loc">{{ switcher(locations, "nav") }}</li></ul></nav>
+    <div class="site-header__actions">
+      <span class="header-switch kk-if-loc">{{ switcher(locations, "header") }}</span>
+      {{ chooser(locations, "header") }}{{ direct(locations, "header") }}
+      {% set reserve = locations.items()|selectattr("1.links.reserve")|list %}
+      {% if reserve %}
+      <div class="header-reserve">{% for key, L in reserve %}<a class="btn btn--secondary btn--sm kk-if-loc" data-loc="{{ key }}" data-for="{{ key }}" href="{{ link(L.links.reserve) }}">Reserve<span class="vh"> a table, {{ L.short }}</span></a>{% endfor %}<details class="chooser chooser--reserve kk-no-loc"><summary class="btn btn--secondary btn--sm"><span>Reserve</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="chooser__panel"><p class="chooser__title">Reserve a table at</p>{% for key, L in reserve %}<a class="chooser__opt" data-loc="{{ key }}" href="{{ link(L.links.reserve) }}"><span class="chooser__name">{{ L.short }}</span><span class="chooser__meta">{{ L.area }}</span><span class="chooser__go">Reserve <span aria-hidden="true">&rarr;</span></span></a>{% endfor %}<p class="chooser__note">Reservations open in Google.</p></div></details></div>
+      {% endif %}
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg><span class="vh">Menu and pages</span>
+      </button>
+    </div>
+  </div>
+</header>

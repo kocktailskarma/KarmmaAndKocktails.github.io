@@ -1,0 +1,54 @@
+{
+  "grapevine": {
+    "name": "Karmma & Kocktails Grapevine",
+    "short": "Grapevine",
+    "area": "Main Street, Grapevine",
+    "street": "120 S Main St, Suite 50",
+    "city": "Grapevine",
+    "region": "TX",
+    "zip": "76051",
+    "phone": "(682) 223-1123",
+    "tel": "tel:+16822231123",
+    "order_url": "https://order.toasttab.com/online/teatro-karma-kocktails-120-s-main-st-suite-50",
+    "delivery_on_toast": false,
+    "alcohol_to_go_confirmed": false,
+    "alcohol_delivery_confirmed": false,
+    "enquiry_email": "kocktailskarma0@gmail.com",
+    "enquiry_email_confirmed": true,
+    "links": {
+      "reserve": "https://www.google.com/maps/reserve/v/dine/c/d2eosVQaoB0?hl=en-US",
+      "directions": "https://maps.app.goo.gl/uTUKaAPoKi7F6Hhk7",
+      "instagram": "https://www.instagram.com/karmma_and_kocktails/",
+      "instagram_handle": "@karmma_and_kocktails",
+      "gift_card": "https://order.toasttab.com/egiftcards/teatro-karma-kocktails-120-s-main-st-suite-50",
+      "loyalty": ""
+    }
+  },
+  "dallas": {
+    "name": "Karmma & Kocktails Dallas",
+    "short": "Dallas",
+    "area": "Trinity Groves, West Dallas",
+    "street": "3011 Gulden Ln, Unit 102",
+    "city": "Dallas",
+    "region": "TX",
+    "zip": "75212",
+    "phone": "(469) 722-1100",
+    "tel": "tel:+14697221100",
+    "order_url": "https://order.toasttab.com/online/karma-kocktails-dallas-3011-gulden-ln-unit-102",
+    "delivery_on_toast": true,
+    "alcohol_to_go_confirmed": false,
+    "alcohol_delivery_confirmed": false,
+    "enquiry_email": "kocktailskarma@gmail.com",
+    "enquiry_email_confirmed": true,
+    "links": {
+      "reserve": "https://www.google.com/maps/reserve/v/dine/c/3GkXYd-I7G0?hl=en-US",
+      "directions": "https://maps.app.goo.gl/ALyZLgiMujUwfLEb9",
+      "instagram": "https://www.instagram.com/karma_kocktails_dallas/",
+      "instagram_handle": "@karma_kocktails_dallas",
+      "facebook_name": "Karma & Kocktails Dallas",
+      "facebook": "https://www.facebook.com/p/Karma-Kocktails-Dallas-100071345018038/",
+      "gift_card": "https://order.toasttab.com/egiftcards/karma-kocktails-dallas-3011-gulden-ln-unit-102",
+      "loyalty": ""
+    }
+  }
+}

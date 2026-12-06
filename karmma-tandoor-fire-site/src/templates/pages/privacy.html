@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% from "partials/order-buttons.html" import pay_note %}
+{#- /privacy/ (W3b, mockup M1 privacy). Headings from the mockup; the text says only what this site
+    really does: the enquiry form opens the guest's own email app (or, once site.json enquiry.endpoint
+    is set, a launch-blocking placeholder until that text is written), the visitor counter is off
+    unless site.json analytics.enabled, no tracking cookies, orders are paid on each restaurant's own
+    ordering page (order partial). Legal names come from site.json legal.entities (client answer 11c);
+    a restaurant without one shows the launch-blocking placeholder. The lawyer-review marks (A8)
+    show in preview only. -#}
+{% block main %}
+  <section class="page-hero page-hero--pattern" aria-labelledby="page-title">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Privacy</p>
+      <h1 id="page-title">Privacy</h1>
+      <p class="lede">How the {{ site.brand.name }} website handles the information you send us.</p>
+      {% if preview %}<p>{{ placeholder("Privacy text: to be reviewed by your lawyer, A8") }}</p>{% endif %}
+    </div>
+  </section>
+  <div class="container lp-layout">
+    <nav class="lp-rail" aria-label="On this page"><p class="lp-rail__h" aria-hidden="true">On this page</p><ol role="list"><li><a href="#who"><span class="lp-rail__n" aria-hidden="true">01</span>Who we are</a></li><li><a href="#form"><span class="lp-rail__n" aria-hidden="true">02</span>What the enquiry form collects</a></li><li><a href="#counting"><span class="lp-rail__n" aria-hidden="true">03</span>Visitor counting</a></li><li><a href="#ordering"><span class="lp-rail__n" aria-hidden="true">04</span>Ordering online</a></li><li><a href="#contact-us"><span class="lp-rail__n" aria-hidden="true">05</span>Contact us about privacy</a></li>{% if preview %}<li><a href="#changes"><span class="lp-rail__n" aria-hidden="true">06</span>Changes to this page</a></li>{% endif %}</ol></nav>
+    <div class="lp-body">
+      <section class="lp-sec" id="who" aria-labelledby="h-who">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">01</span><h2 id="h-who">Who we are</h2></div>
+        <p>This website belongs to {{ site.brand.name }}. Each restaurant is run by its own business:</p>
+        <dl class="lp-dl">
+          {% for key, short, name in entities %}
+          <div data-loc="{{ key }}"><dt class="eyebrow">{{ short }}</dt><dd>{% if name %}{{ name }}{% else %}{{ placeholder("Legal business name: client to supply", key, blocks_launch=true) }}{% endif %}</dd></div>
+          {% endfor %}
+        </dl>
+      </section>
+      <section class="lp-sec" id="form" aria-labelledby="h-form">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">02</span><h2 id="h-form">What the enquiry form collects</h2></div>
+        {% if site.enquiry.endpoint %}
+        <p>{{ placeholder("Enquiry form text for the form handler: to be written and reviewed by your lawyer, A8", blocks_launch=true) }}</p>
+        {% else %}
+        <p>The catering and private events form asks for your name, a phone number or an email address, the event date, the number of guests and an optional message.</p>
+        <p>This website does not send or keep these details. When you press the button, the form opens your own email app with your details filled in, addressed to the restaurant you chose. Nothing is sent until you press Send in your email app.</p>
+        {% endif %}
+      </section>
+      <section class="lp-sec" id="counting" aria-labelledby="h-counting">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">03</span><h2 id="h-counting">Visitor counting</h2></div>
+        {% if site.analytics.enabled %}
+        <p>This website counts visits with a visitor counter that uses no cookies. It sets no tracking cookies.</p>
+        {% else %}
+        <p>This website does not count visitors and sets no tracking cookies.</p>
+        {% endif %}
+      </section>
+      <section class="lp-sec" id="ordering" aria-labelledby="h-ordering">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">04</span><h2 id="h-ordering">Ordering online</h2></div>
+        <p>Orders and payments are not made on this website.</p>
+        <ul class="acts" role="list">
+          {% for key, L in locations.items() %}
+          <li class="act" data-loc="{{ key }}"><p class="act__k">{{ L.short }}</p><p class="act__d">{{ pay_note(L, "place") }}</p></li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section class="lp-sec" id="contact-us" aria-labelledby="h-contact-us">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">05</span><h2 id="h-contact-us">Contact us about privacy</h2></div>
+        <p>Questions about this page? Call or email the restaurant.</p>
+        <ul class="acts" role="list">
+          {% for key, L in locations.items() %}
+          <li class="act" data-loc="{{ key }}"><p class="act__k">{{ L.short }}</p><p class="act__d act__phone">{{ L.phone }}</p><div class="act__b"><a class="btn btn--secondary btn--sm" href="{{ tel_link(L) }}">Call<span class="vh"> {{ L.short }}</span></a>{% if L.enquiry_email %}<a class="btn btn--secondary btn--sm" href="{{ mailto_link(L.enquiry_email) }}">Email<span class="vh"> {{ L.short }}</span></a>{% if not L.enquiry_email_confirmed %} {{ marks.email(key) }}{% endif %}{% endif %}</div></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% if preview %}
+      <section class="lp-sec" id="changes" aria-labelledby="h-changes">
+        <div class="lp-sec__head"><span class="lp-sec__num" aria-hidden="true">06</span><h2 id="h-changes">Changes to this page</h2></div>
+        <p>{{ placeholder("Last updated: set at launch") }}</p>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

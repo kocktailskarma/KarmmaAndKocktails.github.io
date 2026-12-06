@@ -1,0 +1,210 @@
+{
+  "_about": "Catering tray menu (W5b, SCOPE F4 and F9). Copied exactly as printed in the client's catering PDFs Dallas_Catering_Menu.pdf and Grapevine_Catering_Menu.pdf (client files 2026-12-01): the same groups, names, notes, sizes and prices at both restaurants, so there is one shared list. Never correct, round or fix a price. The Veg Chowmein tray costs more than the Egg one: the client confirmed that is correct (12-01). Terms confirmed by the client on 12-01 (question 6a). A group with \"unit\" has one price per item (as printed, for example By Piece); every other group has a price for each tray size.",
+  "sizes": [
+    {"key": "small", "label": "Small Tray", "serves": "12-16"},
+    {"key": "medium", "label": "Medium Tray", "serves": "18-22"},
+    {"key": "large", "label": "Large Tray", "serves": "25-30"}
+  ],
+  "terms": ["No minimum order.", "Please give us at least 24 hours notice.", "Call us any time during opening hours."],
+  "groups": [
+    {
+      "name": "Veg-Appetizers",
+      "items": [
+        {"name": "Vegetable Pakora", "prices": {"small": 50, "medium": 75, "large": 100}},
+        {"name": "Crisp Brussels", "prices": {"small": 65, "medium": 90, "large": 130}},
+        {"name": "Mustang Aloo", "prices": {"small": 70, "medium": 105, "large": 140}},
+        {"name": "Chips Chilly", "prices": {"small": 70, "medium": 105, "large": 140}},
+        {"name": "Gobi Manchurian", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Baby Corn Chilly", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Paneer Chilly", "prices": {"small": 75, "medium": 115, "large": 150}}
+      ]
+    },
+    {
+      "name": "Non Veg-Appetizers",
+      "items": [
+        {"name": "Chicken Nitro", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Mustang Chicken", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Gunpowder Chicken", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Blaze Chicken", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Chicken Sekuwa", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Chicken Choila", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Chicken Chilly", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Chicken 65", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Dynamite Chicken", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Shrimp Nitro", "prices": {"small": 85, "medium": 130, "large": 170}},
+        {"name": "Shrimp Chili", "prices": {"small": 85, "medium": 130, "large": 170}}
+      ]
+    },
+    {
+      "name": "Momo (Dumplings)",
+      "note": "Chicken or Veg",
+      "items": [
+        {"name": "Steam Momo", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Fried Momo", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Chili Momo", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Jhol Momo", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Choila Momo", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Butter / Tikka Momo", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Momo Reloaded", "prices": {"small": 75, "medium": 105, "large": 150}}
+      ]
+    },
+    {
+      "name": "Chaat & Salads",
+      "items": [
+        {"name": "Mix Salad", "prices": {"small": 40, "medium": 80, "large": 120}},
+        {"name": "Tikka Salad", "note": "Chicken or Paneer", "prices": {"small": 65, "medium": 95, "large": 145}},
+        {"name": "Samosa Chat", "prices": {"small": 75, "medium": 115, "large": 150}}
+      ]
+    },
+    {
+      "name": "Tandoor & Grill",
+      "items": [
+        {"name": "Chicken Tandoori", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Paneer Kebab", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Tandoori Shrimp", "prices": {"small": 85, "medium": 130, "large": 170}},
+        {"name": "Karma's Delight", "note": "Mixed tandoor platter", "prices": {"small": 85, "medium": 130, "large": 170}}
+      ]
+    },
+    {
+      "name": "Veg Curries",
+      "note": "All curries come with rice",
+      "items": [
+        {"name": "Dal Makhani", "prices": {"small": 70, "medium": 105, "large": 140}},
+        {"name": "Dal Tadka", "prices": {"small": 70, "medium": 105, "large": 140}},
+        {"name": "Chana Masala", "prices": {"small": 70, "medium": 105, "large": 140}},
+        {"name": "Alo Gobi Masala", "prices": {"small": 70, "medium": 105, "large": 140}},
+        {"name": "Okra Masala", "prices": {"small": 70, "medium": 105, "large": 140}},
+        {"name": "Mushroom Curry", "prices": {"small": 70, "medium": 105, "large": 140}},
+        {"name": "Butter Paneer", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Malai Kofta", "prices": {"small": 75, "medium": 105, "large": 150}},
+        {"name": "Palak Paneer", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Paneer Tikka Masala", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Kadhai Paneer", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Mattar Paneer", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Navaratan Korma", "prices": {"small": 75, "medium": 115, "large": 150}}
+      ]
+    },
+    {
+      "name": "Breads (Naan)",
+      "unit": "By Piece",
+      "items": [
+        {"name": "Plain / Butter Naan", "price": 2},
+        {"name": "Tandoori Roti", "price": 2},
+        {"name": "Garlic / Bullet Naan", "price": 2.49},
+        {"name": "Cheese Naan", "price": 3.99}
+      ]
+    },
+    {
+      "name": "Non Veg Curries",
+      "note": "All curries come with rice",
+      "items": [
+        {"name": "Egg Masala", "prices": {"small": 70, "medium": 105, "large": 140}},
+        {"name": "Chicken Tikka Masala", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Butter Chicken", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Saag Chicken", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Rogan Gosh", "prices": {"small": 85, "medium": 130, "large": 170}},
+        {"name": "Butter Shrimp", "prices": {"small": 85, "medium": 130, "large": 170}},
+        {"name": "Saag Lamb", "prices": {"small": 85, "medium": 130, "large": 170}}
+      ],
+      "subgroups": [
+        {
+          "name": "Korma",
+          "items": [
+            {"name": "Chicken", "prices": {"small": 75, "medium": 115, "large": 150}},
+            {"name": "Lamb", "prices": {"small": 85, "medium": 130, "large": 170}},
+            {"name": "Shrimp", "prices": {"small": 85, "medium": 130, "large": 170}}
+          ]
+        },
+        {
+          "name": "Kadhai",
+          "items": [
+            {"name": "Chicken", "prices": {"small": 75, "medium": 115, "large": 150}},
+            {"name": "Lamb", "prices": {"small": 85, "medium": 130, "large": 170}},
+            {"name": "Goat", "prices": {"small": 85, "medium": 130, "large": 170}},
+            {"name": "Shrimp", "prices": {"small": 85, "medium": 130, "large": 170}}
+          ]
+        },
+        {
+          "name": "Karmma Curry",
+          "items": [
+            {"name": "Chicken", "prices": {"small": 75, "medium": 115, "large": 150}},
+            {"name": "Lamb", "prices": {"small": 85, "medium": 130, "large": 170}},
+            {"name": "Goat", "prices": {"small": 85, "medium": 130, "large": 170}},
+            {"name": "Shrimp", "prices": {"small": 85, "medium": 130, "large": 170}}
+          ]
+        },
+        {
+          "name": "Vindaloo",
+          "items": [
+            {"name": "Chicken", "prices": {"small": 75, "medium": 115, "large": 150}},
+            {"name": "Lamb", "prices": {"small": 85, "medium": 130, "large": 170}},
+            {"name": "Shrimp", "prices": {"small": 85, "medium": 130, "large": 170}}
+          ]
+        },
+        {
+          "name": "Malabari Fish Curry",
+          "items": [
+            {"name": "Fish", "prices": {"small": 85, "medium": 130, "large": 170}},
+            {"name": "Shrimp", "prices": {"small": 85, "medium": 130, "large": 170}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Biryani",
+      "items": [
+        {"name": "Veg", "prices": {"small": 65, "medium": 90, "large": 120}},
+        {"name": "Chicken", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Goat", "prices": {"small": 85, "medium": 130, "large": 170}},
+        {"name": "Lamb", "prices": {"small": 85, "medium": 130, "large": 170}},
+        {"name": "Shrimp", "prices": {"small": 85, "medium": 130, "large": 170}}
+      ]
+    },
+    {
+      "name": "Rice",
+      "items": [
+        {"name": "Pulao Rice", "prices": {"small": 50, "medium": 75, "large": 100}},
+        {"name": "Jeera Rice", "prices": {"small": 50, "medium": 75, "large": 100}}
+      ]
+    },
+    {
+      "name": "Fried Rice",
+      "items": [
+        {"name": "Egg", "prices": {"small": 60, "medium": 85, "large": 115}},
+        {"name": "Hawaiian", "prices": {"small": 70, "medium": 95, "large": 140}},
+        {"name": "Chicken", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Mutton", "prices": {"small": 85, "medium": 130, "large": 170}},
+        {"name": "Shrimp", "prices": {"small": 85, "medium": 130, "large": 170}}
+      ]
+    },
+    {
+      "name": "Chowmein",
+      "items": [
+        {"name": "Egg", "prices": {"small": 65, "medium": 90, "large": 130}},
+        {"name": "Veg", "prices": {"small": 75, "medium": 110, "large": 150}},
+        {"name": "Chicken", "prices": {"small": 75, "medium": 115, "large": 150}},
+        {"name": "Mutton", "prices": {"small": 85, "medium": 130, "large": 170}},
+        {"name": "Shrimp", "prices": {"small": 85, "medium": 130, "large": 170}},
+        {"name": "Buff Sukuti", "prices": {"small": 85, "medium": 130, "large": 170}}
+      ]
+    },
+    {
+      "name": "Desserts",
+      "items": [
+        {"name": "Kheer", "prices": {"small": 65, "medium": 100, "large": 130}},
+        {"name": "Gajar halwa", "prices": {"small": 70, "medium": 105, "large": 140}}
+      ]
+    },
+    {
+      "name": "Others",
+      "unit": "By Piece",
+      "items": [
+        {"name": "Gulab Jamun", "price": 0.5},
+        {"name": "Samosa", "price": 2},
+        {"name": "Chicken Lolipop", "price": 3},
+        {"name": "Mango Lassi (glass)", "price": 3},
+        {"name": "Plain Lassi (glass)", "price": 3}
+      ]
+    }
+  ]
+}

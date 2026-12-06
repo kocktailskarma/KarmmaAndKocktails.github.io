@@ -1,0 +1,43 @@
+# Karmma & Kocktails: written by build.py --host hostinger. Do not edit by hand; rebuild instead.
+# Hostinger shared hosting (Apache/LiteSpeed). Upload this whole folder into public_html.
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# 1 One permanent redirect per row of src/data/redirects.json
+Redirect 301 /services/ /order/
+Redirect 301 /assets/menus/grapevine-menu.pdf /menu/grapevine/
+Redirect 301 /assets/menus/dallas-menu.pdf /menu/dallas/
+
+# 2 HTTPS and www: one hop. Also right behind the Cloudflare proxy (Full strict) via X-Forwarded-Proto.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?karmmankocktails\.com$ [NC]
+RewriteRule ^(.*)$ https://www.karmmankocktails.com/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^karmmankocktails\.com$ [NC]
+RewriteRule ^(.*)$ https://www.karmmankocktails.com/$1 [R=301,L]
+</IfModule>
+
+# 3 Cache: hashed files for a year, pages always checked
+<IfModule mod_headers.c>
+<FilesMatch "\.(css|js|webp|svg|ico|woff2?)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(html|xml|txt|json|webmanifest)$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+Header always set X-Content-Type-Options nosniff
+Header always set Referrer-Policy strict-origin-when-cross-origin
+Header always set X-Frame-Options SAMEORIGIN
+</IfModule>
+
+# 4 Compression
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json application/xml image/svg+xml text/plain
+</IfModule>
+
+# 5 Never serve hidden files (except .well-known for the SSL check)
+<FilesMatch "^\.(?!well-known)">
+Require all denied
+</FilesMatch>

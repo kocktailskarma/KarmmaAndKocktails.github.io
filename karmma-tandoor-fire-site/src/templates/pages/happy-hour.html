@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{#- /happy-hour/ (W3b, mockup M1 happy-hour). Times and days from hours.json, prices from the menus
+    (pages.happy_hour). A location's price grid is printed only while every item behind it is
+    confirmed (hh_grid_ok); otherwise the box shows the time, the days (or the days mark) and the
+    link to that location's happy hour menu. A location whose happy hour is still a data
+    placeholder shows only in preview. No hookah, no to-go, no discount wording here. -#}
+{% block main %}
+  <section class="page-hero page-hero--pattern" aria-labelledby="page-title">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Happy hour</p>
+      <h1 id="page-title">Happy <em>hour</em></h1>
+      <p class="lede">Our chefs and mixologists blend the spirit of Nepal with Texas flair, in the kitchen and behind the bar.</p>
+    </div>
+  </section>
+  <section class="kbar" aria-labelledby="hh-title">
+    <div class="kbar__word" aria-hidden="true">Kocktails</div>
+    <div class="container kbar__grid">
+      <div class="kbar__intro">
+        <p class="eyebrow">{% if locations|length > 1 %}<span class="kk-no-loc">Both restaurants</span>{% for key, L in locations.items() %}<span class="kk-if-loc" data-for="{{ key }}">{{ L.short }}</span>{% endfor %}{% else %}{% for key, L in locations.items() %}{{ L.short }}{% endfor %}{% endif %}</p>
+        <h2 id="hh-title">Bites and drinks at <em>happy hour</em></h2>
+        <p class="small muted">Alcohol is served only to guests of legal drinking age.</p>
+      </div>
+      {% for key, L in locations.items() %}{% set hh = happy[key] %}
+      {% if not hh.placeholder %}
+      <div class="kbar__hh" data-for="{{ key }}">
+        <div class="hh2" data-loc="{{ key }}">
+          <p class="eyebrow">Happy hour · {{ L.short }}</p>
+          <p class="hh2__time">{{ hh.time }}</p>
+          <p class="small">{% if hh.days %}{{ hh.days_cap }}{% else %}{{ placeholder("Happy hour days: client to confirm", key) }}{% endif %}</p>
+          {% if hh.note %}<p class="small">{{ hh.note }}</p>{% endif %}
+          {% if hh.grid and hh_grid_ok[key] %}
+          <ul class="hh2__grid" role="list">
+            {% for g in hh.grid %}<li><b>{% if g.from %}<small>from </small>{% endif %}{{ g.price }}</b><span>{{ g.label }}</span></li>{% endfor %}
+          </ul>
+          {% endif %}
+          <a class="link-arrow" href="/menu/{{ key }}/#menu-happy-hour">{{ L.short }} happy hour menu <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      {% elif preview %}
+      <div class="kbar__hh" data-for="{{ key }}">
+        <div class="hh2 hh2--ph" data-loc="{{ key }}">
+          <p class="eyebrow">Happy hour · {{ L.short }}</p>
+          <p>{{ placeholder(hh.placeholder, key, blocks_launch=hh.blocks_launch) }}</p>
+          <a class="link-arrow" href="/menu/{{ key }}/#menu-happy-hour">{{ L.short }} menu <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

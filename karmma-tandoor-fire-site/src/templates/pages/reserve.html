@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{#- /reserve/ (W3b, mockup M1 reserve). Per location: its reserve link from locations.json links.reserve
+    when set, and always its Call button. No booking system on this site. -#}
+{% block main %}
+  <section class="page-hero page-hero--pattern" aria-labelledby="page-title">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Reservations</p>
+      <h1 id="page-title">Reserve a <em>table</em></h1>
+      <p class="lede">Pick the restaurant. {% if locations.values()|selectattr("links.reserve")|list %}Reservations open in Google, or call us.{% else %}Call us to reserve a table.{% endif %}</p>
+    </div>
+  </section>
+  <section class="op" aria-label="Choose your restaurant">
+    <div class="container">
+      <ul class="op-choice" role="list">
+        {% for key, L in locations.items() %}
+        <li class="op-loc" data-loc="{{ key }}" data-for="{{ key }}"><div class="op-loc__main"><p class="op-loc__area">{{ L.area }}</p><h2 class="op-loc__name">{{ L.short }}</h2><p class="op-loc__addr">{{ L.street }}, {{ L.city }}, {{ L.region }} {{ L.zip }}</p></div>
+          <div class="btn-row">{% if L.links.reserve %}<a class="btn btn--primary btn--lg" href="{{ link(L.links.reserve) }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Reserve {{ L.short }}</a>{% endif %}<a class="btn {{ 'btn--secondary' if L.links.reserve else 'btn--primary' }} btn--lg" href="{{ tel_link(L) }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call<span class="vh"> {{ L.short }},</span> {{ L.phone }}</a></div></li>
+        {% endfor %}
+      </ul>
+      <p class="small muted lp-other">Planning a group? <a href="{{ page_links.private_events or '/catering/' }}">Private events</a></p>
+    </div>
+  </section>
+{% endblock %}

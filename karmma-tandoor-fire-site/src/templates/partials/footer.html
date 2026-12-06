@@ -1,0 +1,71 @@
+{% from "partials/order-buttons.html" import footer_link %}
+{% from "partials/photo.html" import photo %}
+{% set name_parts = site.brand.name.split(" & ") %}
+<footer class="site-footer" id="contact">
+  <div class="container footer__grid">
+    <div class="stack">
+      <p class="footer__brand">{{ photo("logo", 96) }}<span>{% if name_parts|length == 2 %}{{ name_parts[0] }} &amp;<br>{{ name_parts[1] }}{% else %}{{ site.brand.name }}{% endif %}</span></p>
+      <p class="muted small">{{ site.brand.tagline }} in <span class="kk-no-loc">{% for key, L in locations.items() %}{% if not loop.first %}{{ " and " if loop.last else ", " }}{% endif %}{{ L.short }}{% endfor %}</span>{% for key, L in locations.items() %}<span class="kk-if-loc" data-for="{{ key }}">{{ L.short }}</span>{% endfor %}, Texas. {{ site.brand.name }}, also searched as {{ site.brand.alternate_name }}.</p>
+      {% if emails %}
+      <div class="btn-row">{% for key, L in emails %}<span class="btn-row__item" data-for="{{ key }}"><a class="btn btn--secondary btn--sm" href="{{ mailto_link(L.enquiry_email) }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email {{ L.short }}</a>{% if not L.enquiry_email_confirmed %} {{ marks.email(key) }}{% endif %}</span>{% endfor %}</div>
+      {% endif %}
+      <ul class="footer__links">
+        {% if site.social.instagram is defined and site.social.instagram %}
+        {% set handle = locations.values()|selectattr("links.instagram", "equalto", site.social.instagram)|map(attribute="links")|list %}
+        {% set owner = locations.items()|selectattr("1.links.instagram", "equalto", site.social.instagram)|map(attribute="0")|list %}
+        <li{% if owner %} data-for="{{ owner[0] }}"{% endif %}><a href="{{ link(site.social.instagram) }}">Instagram{% if handle and handle[0].instagram_handle %} {{ handle[0].instagram_handle }}{% endif %}</a></li>
+        {% endif %}
+        {#- G3: the other restaurant's own social links, shown only once it is the chosen one -#}
+        {% for key, L in locations.items() %}{% if L.links.get("instagram") and L.links.instagram != site.social.instagram %}
+        <li class="kk-if-loc" data-for="{{ key }}"><a href="{{ link(L.links.instagram) }}">Instagram{% if L.links.get("instagram_handle") %} {{ L.links.instagram_handle }}{% endif %}</a></li>
+        {% endif %}{% if L.links.get("facebook") %}
+        <li class="kk-if-loc" data-for="{{ key }}"><a href="{{ link(L.links.facebook) }}">Facebook{% if L.links.get("facebook_name") %} {{ L.links.facebook_name }}{% endif %}</a></li>
+        {% endif %}{% endfor %}
+        {% if site.social.youtube is defined and site.social.youtube %}
+        <li><a href="{{ link(site.social.youtube) }}">YouTube</a></li>
+        {% endif %}
+      </ul>
+    </div>
+    {% for key, L in locations.items() %}
+    <div class="stack" data-loc="{{ key }}" data-for="{{ key }}">
+      <p class="footer__h"><a href="/{{ key }}/">{{ L.short }}</a></p>
+      <address class="contact">{{ L.street }}<br>{{ L.city }}, {{ L.region }} {{ L.zip }}<br><a href="{{ tel_link(L) }}">{{ L.phone }}</a></address>
+      {{ hours_block(key, "list") }}
+      <ul class="footer__links">{{ footer_link(key, L) }}{% if L.links.reserve %}<li><a href="{{ link(L.links.reserve) }}">Reserve</a></li>{% endif %}{% if L.links.directions %}<li><a href="{{ link(L.links.directions) }}">Directions</a></li>{% endif %}</ul>
+    </div>
+    {% endfor %}
+    <nav class="stack" aria-label="Footer">
+      <p class="footer__h">Explore</p>
+      <ul class="footer__links">
+        <li><a href="/menu/">Menu</a></li>
+        <li><a href="/order/">How ordering works</a></li>
+        {% if gift_shown %}
+        <li><a href="/#gift">Gift cards</a></li>
+        {% endif %}
+        {% for key, L in locations.items() %}
+        <li data-for="{{ key }}"><a href="/{{ key }}/">{{ L.short }} location</a></li>
+        {% endfor %}
+        <li><a href="{{ page_links.happy_hour or '/#bar' }}">Bar and happy hour</a></li>
+        <li><a href="/catering/">Catering{% if not page_links.private_events %} and private events{% endif %}</a></li>
+        {% if page_links.private_events %}
+        <li><a href="{{ page_links.private_events }}">Private events</a></li>
+        {% endif %}
+        {% if page_links.reserve %}
+        <li><a href="{{ page_links.reserve }}">Reserve a table</a></li>
+        {% endif %}
+        {% if page_links.contact %}
+        <li><a href="{{ page_links.contact }}">Contact</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer__legal">
+    <p>&copy; {{ year }} {{ site.brand.name }}</p>
+    <p>Closing times at or after midnight refer to the following day. Alcohol is served only to guests of legal drinking age.</p>
+    {% if page_links.privacy or page_links.accessibility %}
+    <p>{% if page_links.privacy %}<a href="{{ page_links.privacy }}">Privacy</a>{% endif %}{% if page_links.privacy and page_links.accessibility %} · {% endif %}{% if page_links.accessibility %}<a href="{{ page_links.accessibility }}">Accessibility</a>{% endif %}</p>
+    {% elif preview %}
+    <p>{{ placeholder("Privacy policy: client to supply") }}</p>
+    {% endif %}
+  </div>
+</footer>

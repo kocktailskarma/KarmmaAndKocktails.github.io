@@ -1,0 +1,65 @@
+{#- Catering tray menu (W5b, SCOPE F4 and F9). Every group, dish, note, size and price comes from
+    src/data/catering.json through kk/pages.py catering_context (prices via the menus' money helper);
+    this partial holds no dish name and no price. Plain HTML tables: readable with scripts off.
+    No mark on any tray price (the client's own printed catering menu). -#}
+<section class="ct" id="trays" aria-labelledby="trays-title">
+  <div class="container">
+    <div class="ct__head">
+      <p class="eyebrow">From our catering menu</p>
+      <h2 id="trays-title" class="ct__title">Catering <em>trays</em></h2>
+      {% if catering.terms %}
+      <ul class="ct__terms" role="list">
+        {% for t in catering.terms %}
+        <li>{{ t }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+
+    <div class="ct__grid">
+      {% for g in catering.groups %}
+      <div class="ct-group">
+        <h3 id="{{ g.anchor }}" class="ct-group__name">{{ g.name }}</h3>
+        {% if g.note %}<p class="ct-group__note">{{ g.note }}</p>{% endif %}
+        <table class="ct-table{% if g.unit is not none %} ct-table--unit{% endif %}" aria-labelledby="{{ g.anchor }}">
+          <thead>
+            <tr>
+              <th scope="col" class="ct-table__dish"><span class="ct-sr">Dish</span></th>
+              {% if g.unit is not none %}
+              <th scope="col" class="ct-table__size">{{ g.unit }}</th>
+              {% else %}
+              {% for s in catering.sizes %}
+              <th scope="col" class="ct-table__size">{{ s.label }}{% if s.serves %} <span class="ct-table__serves">({{ s.serves }})</span>{% endif %}</th>
+              {% endfor %}
+              {% endif %}
+            </tr>
+          </thead>
+          {% if g.rows %}
+          <tbody>
+            {% for r in g.rows %}
+            <tr>
+              <th scope="row" class="ct-table__dish">{{ r.name }}{% if r.note %} <span class="ct-table__note">{{ r.note }}</span>{% endif %}</th>
+              {% for p in r.prices %}<td class="ct-table__price">{{ p }}</td>{% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+          {% endif %}
+          {% for part in g.parts %}
+          <tbody class="ct-table__part">
+            <tr>
+              <th scope="rowgroup" colspan="{{ 2 if g.unit is not none else catering.sizes|length + 1 }}" class="ct-table__partname">{{ part.name }}</th>
+            </tr>
+            {% for r in part.rows %}
+            <tr>
+              <th scope="row" class="ct-table__dish ct-table__dish--sub">{{ r.name }}{% if r.note %} <span class="ct-table__note">{{ r.note }}</span>{% endif %}</th>
+              {% for p in r.prices %}<td class="ct-table__price">{{ p }}</td>{% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+          {% endfor %}
+        </table>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

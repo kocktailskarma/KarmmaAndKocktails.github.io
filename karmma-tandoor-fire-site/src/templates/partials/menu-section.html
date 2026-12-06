@@ -1,0 +1,47 @@
+{#- One menu category with its items (W2c). Everything comes resolved from kk/menu.py: hidden items
+    are not in `cat.dishes`, prices are already formatted. A dish photo only through the photo()
+    helper (approved photos.json entry AND photo_rights_ok on the item); every other dish shows none.
+    G2: `it.gluten_free` is true only on the Dallas dishes the client confirmed; the tag text is fixed
+    (tools/check_static.py allows exactly this text, on /menu/dallas/ only).
+    Import with context (needs `photos`, `placeholder`). hh: the location's resolved happy hour. -#}
+{% from "partials/photo.html" import photo %}
+{% macro item(it) -%}
+{%- set p = it.price -%}
+{%- set has_photo = photos.item_available(it.raw) -%}
+<li class="mi kk-item{% if has_photo %} mi--photo{% endif %}" data-item-id="{{ it.id }}"{% if it.vegetarian %} data-veg{% endif %}>
+  <div class="mi__row"><h3 class="mi__name"><span class="mi__n">{{ it.name }}</span>{% if p.kind == "variants" and p.variants|length == 1 %} <span class="mi__size">({{ p.variants[0].label }})</span>{% endif %}</h3><span class="mi__dots" aria-hidden="true"></span>
+  {%- if p.kind == "ask" %}<span class="mi__ask">{{ p.main }}</span>
+  {%- elif p.kind == "variants" and p.variants|length > 1 %}<span class="mi__price">{% if p.from %}<small>from </small>{% endif %}{{ p.main }}</span>
+  {%- else %}<span class="mi__price">{{ p.main }}</span>{% endif %}</div>
+  {% if it.vegetarian or it.gluten_free or it.description %}
+  <p class="mi__desc">{% if it.vegetarian %}<span class="veg">Vegetarian</span> {% endif %}{% if it.gluten_free %}<span class="mi__tag">Gluten-free</span> {% endif %}{% if it.description %}<span class="mi__d">{{ it.description }}</span>{% endif %}</p>
+  {% endif %}
+  {% if p.kind == "variants" and p.variants|length > 1 %}
+  <ul class="mi__vars" aria-label="Prices">{% for v in p.variants %}<li>{{ v.label }} <b>{{ v.price }}</b></li>{% endfor %}</ul>
+  {% endif %}
+  {% if has_photo %}
+  <div class="mi__img{% if photos.light(it.raw.photo) %} mi__img--light{% endif %}">{{ photo(none, 400, sizes="(min-width: 48em) 5.5rem, 4.5rem", item=it.raw) }}</div>
+  {% endif %}
+</li>
+{%- endmacro %}
+
+{% macro category(cat, loc_key, hh) -%}
+<section class="menu-cat{% if cat.bar %} menu-cat--bar{% endif %}" id="{{ cat.anchor }}" aria-labelledby="h-{{ cat.anchor }}"{% if cat.type %} data-menu-type="{{ cat.type }}"{% endif %} data-menu-cat>
+  <div class="menu-cat__head"><span class="menu-cat__num" aria-hidden="true">{{ cat.number }}</span><h2 class="menu-cat__title" id="h-{{ cat.anchor }}">{{ cat.name }}</h2></div>
+  {% if cat.id == "happy-hour" and hh and not hh.placeholder %}
+  <p class="menu-cat__note">Happy hour {{ hh.time }}{% if hh.days %}, {{ hh.menu_line }}.{% else %}. {{ placeholder("Happy hour days: client to confirm", loc_key) }}{% endif %}</p>
+  {% endif %}
+  {% if cat.note %}
+  <p class="menu-cat__note">{{ cat.note }}</p>
+  {% endif %}
+  {% if cat.dishes %}
+  <ul class="items" role="list">
+    {% for it in cat.dishes %}
+    {{ item(it) }}
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="menu-ph">{{ placeholder(cat.placeholder.placeholder, loc_key, blocks_launch=cat.placeholder.blocks_launch) }}</div>
+  {% endif %}
+</section>
+{%- endmacro %}

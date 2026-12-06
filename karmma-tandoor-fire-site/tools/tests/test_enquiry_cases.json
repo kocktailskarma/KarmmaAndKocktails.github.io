@@ -1,0 +1,34 @@
+{
+ "_about": "Enquiry form cases (W5, SCOPE F5, checks 30 to 33). Used by test_enquiry_browser.py: enquiry.js runs in a headless browser with timezone_id = zone and the clock at `local`. `today` is the date in America/Chicago (the restaurant's zone, site.json time_zone), whatever zone the visitor is in. Field values are test data only and never reach the site.",
+ "time_zone": "America/Chicago",
+ "today_cases": [
+  {"id": "central-late-from-india", "zone": "Asia/Kolkata", "local": "2026-12-02T11:00:00+05:30", "central": "2026-12-01T23:30:00-06:00", "today": "2026-12-01",
+   "note": "23:30 Central on 2026-12-01 is already 2026-12-02 in India: today is still 2026-12-01"},
+  {"id": "central-midnight", "zone": "America/Chicago", "local": "2026-12-02T00:00:00-06:00", "central": "2026-12-02T00:00:00-06:00", "today": "2026-12-02"},
+  {"id": "central-early-from-hawaii", "zone": "Pacific/Honolulu", "local": "2026-12-01T21:00:00-10:00", "central": "2026-12-02T01:00:00-06:00", "today": "2026-12-02",
+   "note": "still 2026-12-01 in Hawaii, already 2026-12-02 in Central Time"},
+  {"id": "summer-time", "zone": "Europe/London", "local": "2026-07-04T05:30:00+01:00", "central": "2026-07-03T23:30:00-05:00", "today": "2026-07-03"}
+ ],
+ "date_cases": [
+  {"id": "yesterday-central", "zone": "Asia/Kolkata", "local": "2026-12-02T11:00:00+05:30", "date": "2026-11-30", "error": "Choose a date from today onwards."},
+  {"id": "today-central-from-india", "zone": "Asia/Kolkata", "local": "2026-12-02T11:00:00+05:30", "date": "2026-12-01", "error": ""},
+  {"id": "tomorrow", "zone": "Asia/Kolkata", "local": "2026-12-02T11:00:00+05:30", "date": "2026-12-02", "error": ""},
+  {"id": "empty", "zone": "America/Chicago", "local": "2026-12-01T12:00:00-06:00", "date": "", "error": "Choose the event date."}
+ ],
+ "valid_fields": {"type": "catering", "name": "Test Guest", "phone": "214 555 0100", "email": "", "date": "2026-12-20", "guests": "25", "message": "Test message & more"},
+ "field_cases": [
+  {"id": "no-contact", "change": {"phone": "", "email": ""}, "field": "phone", "error": "Enter a phone number or an email address."},
+  {"id": "email-only", "change": {"phone": "", "email": "guest@example.com"}, "field": "", "error": ""},
+  {"id": "bad-email", "change": {"email": "guest@"}, "field": "email", "error": "Enter an email address like name@example.com."},
+  {"id": "short-phone", "change": {"phone": "12345"}, "field": "phone", "error": "Enter a phone number with at least 10 digits."},
+  {"id": "no-type", "change": {"type": ""}, "field": "type", "error": "Choose catering or private event."},
+  {"id": "no-location", "change": {"location": ""}, "field": "location", "error": "Choose the restaurant."},
+  {"id": "guests-zero", "change": {"guests": "0"}, "field": "guests", "error": "Enter the number of guests (1 to 1000)."},
+  {"id": "guests-fraction", "change": {"guests": "2.5"}, "field": "guests", "error": "Enter the number of guests (1 to 1000)."}
+ ],
+ "subject_cases": [
+  {"type": "catering", "location": "dallas", "date": "2026-12-20", "subject": "Catering enquiry, Dallas, 2026-12-20"},
+  {"type": "event", "location": "grapevine", "date": "2027-01-09", "subject": "Private event enquiry, Grapevine, 2027-01-09"}
+ ],
+ "markers": {"name": "ZQMARKNAME", "phone": "2145550199", "email": "zqmark@example.com", "date": "2026-12-24", "guests": "37", "message": "ZQMARKMSG"}
+}

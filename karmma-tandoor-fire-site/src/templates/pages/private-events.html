@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{#- /private-events/ (W3b, mockup M1 private-events). Text only from the client's own published words
+    ("Catering and private events at both: arranged by phone", SOURCE-DATA.md) and the design's
+    catering page. Phones and the "Email <place>" buttons come from locations.json (W3e: never the
+    address as text). The form is the W5 enquiry partial (separate phone and email fields; its
+    "copy this address" panel is the W5 panel written by enquiry.js). -#}
+{% block main %}
+  <section class="cp-hero" aria-labelledby="page-title">
+    <p class="cp-hero__word" aria-hidden="true">Events</p>
+    <div class="container cp-hero__inner">
+      <p class="eyebrow">Private events</p>
+      <h1 id="page-title">Private <em>events</em></h1>
+      <p class="lede"><span class="kk-no-loc">Private events at both restaurants are arranged by phone. Call the restaurant where you would like to host your event, or send us an enquiry.</span><span class="kk-if-loc">Private events are arranged by phone. Call us, or send us an enquiry.</span></p>
+      {% if preview %}<p>{{ placeholder("Short text in the client’s own words: client to supply") }}</p>{% endif %}
+      <div class="btn-row"><a class="btn btn--primary" href="#inquiry">Send an enquiry</a></div>
+    </div>
+    <div class="dhaka-band" aria-hidden="true"></div>
+  </section>
+
+  <section class="cp-calls" aria-labelledby="calls-title">
+    <div class="container">
+      <div class="cp-calls__head"><h2 id="calls-title">Call or email to arrange</h2><p class="muted">Have your date and number of guests ready.</p></div>
+      <ul class="cp-calls__list" role="list">
+        {% for key, L in locations.items() %}
+        <li class="cp-call" data-loc="{{ key }}" data-for="{{ key }}"><span class="cp-call__no" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span><div class="cp-call__body"><p class="cp-call__name">{{ L.short }}</p><p class="cp-call__area">{{ L.area }}</p></div>
+          <a class="cp-call__tel" href="{{ tel_link(L) }}"><span class="vh">Call {{ L.short }}, </span>{{ L.phone }}</a></li>
+        {% endfor %}
+      </ul>
+      {% if emails %}
+      <div class="btn-row cp-calls__email">{% for key, L in emails %}<span class="email-ctl" data-for="{{ key }}"><a class="btn btn--secondary btn--sm" href="{{ mailto_link(L.enquiry_email) }}" data-loc="{{ key }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email {{ L.short }}</a>{% if not L.enquiry_email_confirmed %} {{ marks.email(key) }}{% endif %}</span>{% endfor %}</div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="cp-ways" aria-labelledby="ways-title">
+    <div class="container">
+      <h2 id="ways-title" class="cp-ways__title">What we need <em>to know</em></h2>
+      <ol class="cp-ways__list" role="list">
+        <li class="cp-way"><span class="cp-way__num" aria-hidden="true">01</span><div class="cp-way__body"><h3>Date and group size</h3><p>Tell us the date, the time and the number of guests when you call or write.</p></div></li>
+        <li class="cp-way"><span class="cp-way__num" aria-hidden="true">02</span><div class="cp-way__body"><h3>Food for your event</h3><p>Dishes from our menu. For catering trays, see the catering page.</p></div>
+          <div class="btn-row cp-way__act"><a class="btn btn--secondary btn--sm" href="/catering/">Catering</a><a class="btn btn--secondary btn--sm" href="/menu/">Menus</a></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cp-enquiry" id="inquiry" aria-labelledby="enq-title">
+    <div class="container">
+      {% include "partials/enquiry-form.html" %}
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ js_href('enquiry.js') }}" defer></script>
+{% endblock %}
