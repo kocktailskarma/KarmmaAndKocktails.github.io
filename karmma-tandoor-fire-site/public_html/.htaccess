@@ -27,6 +27,10 @@ Header set Cache-Control "public, max-age=31536000, immutable"
 <FilesMatch "\.(html|xml|txt|json|webmanifest)$">
 Header set Cache-Control "public, max-age=0, must-revalidate"
 </FilesMatch>
+<FilesMatch "^index\.html$">
+# Link header for AI agents: where the site summary and the sitemap are (rel values: IANA describedby, sitemap)
+Header add Link "</llms.txt>; rel=\"describedby\"; title=\"Site summary for LLMs\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+</FilesMatch>
 Header always set X-Content-Type-Options nosniff
 Header always set Referrer-Policy strict-origin-when-cross-origin
 Header always set X-Frame-Options SAMEORIGIN

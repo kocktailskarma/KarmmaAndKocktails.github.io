@@ -1,0 +1,65 @@
+# Publishes the website to Hostinger (live site www.karmmankocktails.com).
+#
+# The finished site is the folder karmma-tandoor-fire-site/public_html on main. Hostinger can only deploy a
+# whole branch, so this copies that folder to the branch "hostinger-live" (site files at the top level).
+# Hostinger (hPanel > Advanced > GIT, auto-deploy on) pulls that branch into public_html.
+#
+# To update the website: change files in karmma-tandoor-fire-site/public_html and push to main.
+# Never edit the hostinger-live branch by hand.
+name: Publish website to Hostinger branch
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "karmma-tandoor-fire-site/public_html/**"
+      - ".github/workflows/hostinger.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hostinger-live
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Safety checks on the site folder
+        run: |
+          set -euo pipefail
+          SRC=karmma-tandoor-fire-site/public_html
+          for f in index.html 404.html .htaccess sitemap.xml robots.txt menu/dallas/index.html menu/grapevine/index.html; do test -f "$SRC/$f"; done
+          if find "$SRC" \( -name '*.php' -o -name '*.env' -o -name '.git' \) | grep -q .; then echo "forbidden file in site folder"; exit 1; fi
+          echo "Site has $(find "$SRC" -type f | wc -l) files, $(du -sh "$SRC" | cut -f1)"
+
+      - name: Copy the site folder to the hostinger-live branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SRC="$PWD/karmma-tandoor-fire-site/public_html"
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$URL" hostinger-live >/dev/null; then
+            git clone --quiet --depth 1 --branch hostinger-live "$URL" ../live
+          else
+            mkdir ../live && git -C ../live init --quiet -b hostinger-live && git -C ../live remote add origin "$URL"
+          fi
+          rsync -a --delete --exclude '.git/' "$SRC/" ../live/
+          cd ../live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No change in the site files."
+          else
+            git commit --quiet -m "Website from main ${GITHUB_SHA::7}"
+            git push --quiet origin hostinger-live
+            echo "Pushed to hostinger-live."
+          fi
