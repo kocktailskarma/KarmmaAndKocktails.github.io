@@ -11,17 +11,9 @@
 # the old index.html/style.css/script.js stay out of the live site.
 name: Deploy Karmma website
 
+# TURNED OFF 2026-12-08: the live site is on Hostinger now (see hostinger.yml) and GitHub Pages is unpublished.
+# The push trigger was removed so this never republishes by itself. Manual run only.
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "karmma-website/frontend/**"
-      - "CNAME"
-      - "google6993532c5338de6d.html"
-      - "restaurant-management/**"
-      - "files/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:      # also lets the manager press "Run workflow" in the Actions tab
 
 permissions:
