@@ -1,0 +1,5 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Disallow:
+
+Sitemap: https://www.karmmankocktails.com/sitemap.xml
