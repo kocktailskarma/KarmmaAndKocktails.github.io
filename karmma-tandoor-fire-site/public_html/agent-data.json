@@ -1,0 +1,1854 @@
+{
+ "name": "Karmma & Kocktails",
+ "also_known_as": "Karma & Kocktails",
+ "description": "Nepali & Indian Restaurant & Bar",
+ "website": "https://www.karmmankocktails.com/",
+ "cuisine": [
+  "Nepali",
+  "Indian"
+ ],
+ "updated": "2026-12-16",
+ "restaurants": {
+  "grapevine": {
+   "name": "Karmma & Kocktails Grapevine",
+   "short_name": "Grapevine",
+   "area": "Main Street, Grapevine",
+   "address": "120 S Main St, Suite 50, Grapevine, TX 76051",
+   "phone": "(682) 223-1123",
+   "time_zone": "America/Chicago",
+   "hours": "Monday to Thursday 11 AM to midnight; Friday and Saturday 11 AM to 2 AM; Sunday 12 PM to midnight",
+   "happy_hour": "Monday to Thursday, 4 PM to 7 PM",
+   "online_orders": "pickup",
+   "links": {
+    "page": "https://www.karmmankocktails.com/grapevine/",
+    "menu": "https://www.karmmankocktails.com/menu/grapevine/",
+    "order_online": "https://order.toasttab.com/online/teatro-karma-kocktails-120-s-main-st-suite-50",
+    "reserve": "https://www.google.com/maps/reserve/v/dine/c/d2eosVQaoB0?hl=en-US",
+    "directions": "https://maps.app.goo.gl/uTUKaAPoKi7F6Hhk7",
+    "gift_card": "https://order.toasttab.com/egiftcards/teatro-karma-kocktails-120-s-main-st-suite-50",
+    "contact": "https://www.karmmankocktails.com/contact/",
+    "catering": "https://www.karmmankocktails.com/catering/",
+    "private_events": "https://www.karmmankocktails.com/private-events/"
+   },
+   "faq": [
+    {
+     "question": "What kind of food does Karmma & Kocktails Grapevine serve?",
+     "answer": "Nepali and Indian food. The menu has momo (Nepali dumplings), the Himalayan Thakali Set, sekuwa, tandoor dishes, curries and biryani."
+    },
+    {
+     "question": "How late is Karmma & Kocktails Grapevine open?",
+     "answer": "We are open seven days a week: until midnight Sunday to Thursday and until 2 AM on Friday and Saturday."
+    },
+    {
+     "question": "Are you open for lunch?",
+     "answer": "Yes. We open at 11 AM Monday to Saturday and at 12 PM on Sunday."
+    },
+    {
+     "question": "Where can I park?",
+     "answer": "There are free public lots and street parking around Historic Main Street. The Grapevine Main garage, 255 E. Dallas Rd., is free for the first 90 minutes."
+    }
+   ],
+   "menu": [
+    {
+     "category": "Vegetarian Appetizers",
+     "items": [
+      {
+       "name": "Vegetable Pakora",
+       "price": "$10",
+       "description": "Crispy vegetable fritters.",
+       "vegetarian": true
+      },
+      {
+       "name": "Karma's Spicy Potatoes",
+       "price": "$12.99",
+       "description": "Potato cubes stir-fried with the kitchen's spice blend.",
+       "vegetarian": true
+      },
+      {
+       "name": "Samosa (3 pcs)",
+       "price": "$10",
+       "vegetarian": true
+      },
+      {
+       "name": "Balsamic Sprouts",
+       "price": "$12.99",
+       "description": "Crispy roasted brussels sprouts with a glazed balsamic sauce.",
+       "vegetarian": true
+      },
+      {
+       "name": "Baby Corn Chilli",
+       "price": "$13.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Paneer Chilli",
+       "price": "$14",
+       "vegetarian": true
+      },
+      {
+       "name": "Gobi Manchurian",
+       "price": "$14",
+       "description": "Crispy cauliflower in a spicy Indo-Chinese garlic-soy sauce.",
+       "vegetarian": true
+      },
+      {
+       "name": "Chips Chilli",
+       "price": "$11",
+       "vegetarian": true
+      },
+      {
+       "name": "Fries",
+       "price": "Regular $6, Masala $8",
+       "vegetarian": true
+      },
+      {
+       "name": "Papadam",
+       "price": "Plain $1.99, Masala $4.99",
+       "vegetarian": true
+      }
+     ]
+    },
+    {
+     "category": "Non-Vegetarian Appetizers",
+     "items": [
+      {
+       "name": "Chicken Lollipop (5 pcs)",
+       "price": "Dry $15.99, Gravy $17.99"
+      },
+      {
+       "name": "Dynamite Chicken",
+       "price": "$14"
+      },
+      {
+       "name": "Chicken Chilli",
+       "price": "$14"
+      },
+      {
+       "name": "Chicken 65",
+       "price": "$14",
+       "description": "In a yogurt-based sauce."
+      },
+      {
+       "name": "Mustang Chicken",
+       "price": "$14",
+       "description": "With Himalayan pepper."
+      },
+      {
+       "name": "Sambal Lamb",
+       "price": "$16"
+      },
+      {
+       "name": "Shrimp Chilli",
+       "price": "$16"
+      }
+     ]
+    },
+    {
+     "category": "Chaat & Munchies",
+     "items": [
+      {
+       "name": "Samosa Chaat",
+       "price": "$10",
+       "vegetarian": true
+      },
+      {
+       "name": "Dahi Puri",
+       "price": "$8",
+       "vegetarian": true
+      },
+      {
+       "name": "Pani Puri",
+       "price": "$8",
+       "vegetarian": true
+      },
+      {
+       "name": "Chatpate",
+       "price": "$7",
+       "vegetarian": true
+      }
+     ]
+    },
+    {
+     "category": "Himalayan Delights",
+     "items": [
+      {
+       "name": "Himalayan Thakali Set",
+       "price": "Chicken $23, Lamb $26, Goat $26, Vegetable $23, Shrimp $26.99",
+       "description": "Rice, lentil soup, curry, seasonal vegetables or protein, and pickle."
+      },
+      {
+       "name": "Sekuwa Set",
+       "price": "Chicken $22, Lamb $24",
+       "description": "Spice-marinated meat grilled over an open flame, with beaten rice, achar and Nepali sides."
+      },
+      {
+       "name": "Choila Set",
+       "price": "Chicken $22, Lamb $24",
+       "description": "Smoked, spiced meat with mustard oil, garlic and chilli, with beaten rice and pickle."
+      }
+     ]
+    },
+    {
+     "category": "Momo (Dumplings)",
+     "items": [
+      {
+       "name": "Steam Momo",
+       "price": "$14",
+       "description": "Steamed dumplings with a chicken or vegetable filling."
+      },
+      {
+       "name": "Jhol Momo",
+       "price": "$15",
+       "description": "Jhol momo with a chicken or vegetable filling."
+      },
+      {
+       "name": "Fried Momo",
+       "price": "$14",
+       "description": "Fried dumplings with a chicken or vegetable filling."
+      },
+      {
+       "name": "Chilli Momo",
+       "price": "$15",
+       "description": "Spicy chili momo with a chicken or vegetable filling."
+      },
+      {
+       "name": "Momo 555",
+       "price": "$16.99",
+       "description": "Momo 555 with a chicken or vegetable filling."
+      },
+      {
+       "name": "Choila Momo",
+       "price": "$15",
+       "description": "Choila momo with a chicken or vegetable filling."
+      },
+      {
+       "name": "Butter/Tikka Momo",
+       "price": "$16",
+       "description": "Butter and Tikka momo with a chicken or vegetable filling."
+      }
+     ],
+     "note": "Chicken or vegetable."
+    },
+    {
+     "category": "Karma's Specials",
+     "items": [
+      {
+       "name": "Jhatka Chicken",
+       "price": "$15"
+      },
+      {
+       "name": "Karma's Delight",
+       "price": "$24",
+       "description": "Tandoor platter: chicken tikka, lamb, shrimp and fish."
+      },
+      {
+       "name": "Chef's Special Fried Rice",
+       "price": "$16",
+       "description": "Chicken, mutton, shrimp and vegetables."
+      }
+     ]
+    },
+    {
+     "category": "Tandoori & Sekuwa",
+     "items": [
+      {
+       "name": "Chicken Tandoori",
+       "price": "$21"
+      },
+      {
+       "name": "Paneer Kebab",
+       "price": "$20",
+       "vegetarian": true
+      },
+      {
+       "name": "Tandoori Shrimp",
+       "price": "$23"
+      },
+      {
+       "name": "Achari Chicken",
+       "price": "$21"
+      },
+      {
+       "name": "Lamb Chops",
+       "price": "$33",
+       "description": "House spices, mint chutney."
+      }
+     ]
+    },
+    {
+     "category": "Vegetarian Entrées",
+     "items": [
+      {
+       "name": "Paneer Tikka Masala",
+       "price": "$21",
+       "vegetarian": true
+      },
+      {
+       "name": "Butter Paneer",
+       "price": "$21",
+       "vegetarian": true
+      },
+      {
+       "name": "Malai Kofta",
+       "price": "$22",
+       "vegetarian": true
+      },
+      {
+       "name": "Dal Makhani",
+       "price": "$20",
+       "vegetarian": true
+      },
+      {
+       "name": "Dal Tadka",
+       "price": "$19.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Aloo Gobi Masala",
+       "price": "$19",
+       "vegetarian": true
+      },
+      {
+       "name": "Okra Masala",
+       "price": "$19",
+       "vegetarian": true
+      },
+      {
+       "name": "Navarattan Korma",
+       "price": "$20",
+       "vegetarian": true
+      },
+      {
+       "name": "Palak Paneer",
+       "price": "$20",
+       "vegetarian": true
+      },
+      {
+       "name": "Kadhai Paneer",
+       "price": "$20",
+       "vegetarian": true
+      },
+      {
+       "name": "Matar Paneer",
+       "price": "$20",
+       "vegetarian": true
+      },
+      {
+       "name": "Mushroom Curry",
+       "price": "$19.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Channa Masala",
+       "price": "$19",
+       "vegetarian": true
+      }
+     ],
+     "note": "Served with basmati rice."
+    },
+    {
+     "category": "Non-Vegetarian Entrées",
+     "items": [
+      {
+       "name": "Butter Chicken",
+       "price": "$21",
+       "description": "Aromatic chicken in creamy curry sauce."
+      },
+      {
+       "name": "Chicken Tikka Masala",
+       "price": "$21"
+      },
+      {
+       "name": "Rogan Josh",
+       "price": "$23",
+       "description": "Bone-in goat."
+      },
+      {
+       "name": "Egg Masala",
+       "price": "$18.99"
+      },
+      {
+       "name": "Korma",
+       "price": "Chicken $21, Lamb $23, Shrimp $23"
+      },
+      {
+       "name": "Saag",
+       "price": "Chicken $21, Lamb $23"
+      },
+      {
+       "name": "Kadhai",
+       "price": "Chicken $21, Lamb $23, Goat $24, Shrimp $23.99"
+      },
+      {
+       "name": "Karma's Special Curry",
+       "price": "Chicken $21, Lamb $23, Goat $24, Shrimp $23"
+      },
+      {
+       "name": "Vindaloo",
+       "price": "Chicken $21, Lamb $23, Shrimp $23",
+       "description": "Spicy."
+      },
+      {
+       "name": "Malabari Curry",
+       "price": "Fish $22, Shrimp $23",
+       "description": "Coconut-infused."
+      }
+     ],
+     "note": "Served with basmati rice."
+    },
+    {
+     "category": "Biryani",
+     "items": [
+      {
+       "name": "Chicken Biryani",
+       "price": "$20"
+      },
+      {
+       "name": "Goat Biryani",
+       "price": "$22"
+      },
+      {
+       "name": "Lamb Biryani",
+       "price": "$22"
+      },
+      {
+       "name": "Vegetable Biryani",
+       "price": "$19",
+       "vegetarian": true
+      }
+     ]
+    },
+    {
+     "category": "Fried Rice & Noodles",
+     "items": [
+      {
+       "name": "Egg Fried Rice",
+       "price": "$12"
+      },
+      {
+       "name": "Fried Rice",
+       "price": "Chicken $14, Goat $16, Lamb $16, Paneer $14.99, Veg $12"
+      },
+      {
+       "name": "Hawaiian Fried Rice",
+       "price": "$16"
+      },
+      {
+       "name": "Egg Chowmein",
+       "price": "$13.99"
+      },
+      {
+       "name": "Chowmein",
+       "price": "Chicken $14, Goat $16, Lamb $16, Veg $13"
+      },
+      {
+       "name": "Shrimp Chowmein",
+       "price": "$16.99"
+      },
+      {
+       "name": "Thukpa",
+       "price": "$14",
+       "description": "Himalayan noodle soup."
+      }
+     ],
+     "note": "Add egg $1.49."
+    },
+    {
+     "category": "Wings (5 pcs)",
+     "items": [
+      {
+       "name": "Spicy Garlic Wings",
+       "price": "$15"
+      },
+      {
+       "name": "Honey Garlic Wings",
+       "price": "$15"
+      },
+      {
+       "name": "Masala Wings",
+       "price": "$15.99"
+      },
+      {
+       "name": "Tandoori Wings",
+       "price": "$15"
+      }
+     ]
+    },
+    {
+     "category": "Naan & Breads",
+     "items": [
+      {
+       "name": "Plain Naan",
+       "price": "$3.50",
+       "vegetarian": true
+      },
+      {
+       "name": "Butter Naan",
+       "price": "$4",
+       "vegetarian": true
+      },
+      {
+       "name": "Garlic Naan",
+       "price": "$4.50",
+       "vegetarian": true
+      },
+      {
+       "name": "Bullet Naan",
+       "price": "$4.50",
+       "vegetarian": true
+      },
+      {
+       "name": "Cheese Naan",
+       "price": "$5",
+       "vegetarian": true
+      },
+      {
+       "name": "Chef Special Naan",
+       "price": "$6"
+      },
+      {
+       "name": "Tandoori Roti",
+       "price": "$3.50",
+       "vegetarian": true
+      },
+      {
+       "name": "Naan Basket (choose 3)",
+       "price": "$13",
+       "vegetarian": true
+      }
+     ]
+    },
+    {
+     "category": "Kids",
+     "items": [
+      {
+       "name": "Kids Delight",
+       "price": "$12",
+       "description": "Fries, butter chicken and rice."
+      },
+      {
+       "name": "Chicken Tenders",
+       "price": "$12",
+       "description": "With fries and rice."
+      }
+     ]
+    },
+    {
+     "category": "Desserts",
+     "items": [
+      {
+       "name": "Gulab Jamun",
+       "price": "$6"
+      },
+      {
+       "name": "Kheer",
+       "price": "$7",
+       "description": "Rice pudding."
+      },
+      {
+       "name": "Mithai Chaat",
+       "price": "$10"
+      }
+     ]
+    },
+    {
+     "category": "Non-Alcoholic Drinks",
+     "items": [
+      {
+       "name": "Iced Tea",
+       "price": "$2.99"
+      },
+      {
+       "name": "Plain Lassi",
+       "price": "$7.99"
+      },
+      {
+       "name": "Mango Lassi",
+       "price": "$8.99"
+      },
+      {
+       "name": "Masala Chai",
+       "price": "$4.99"
+      },
+      {
+       "name": "Thai Tea",
+       "price": "$7.99",
+       "description": "Add boba $1.49."
+      }
+     ]
+    },
+    {
+     "category": "Happy Hour",
+     "items": [
+      {
+       "name": "Classic Tini",
+       "price": "$8",
+       "description": "Gin or vodka."
+      },
+      {
+       "name": "Dirty Martini",
+       "price": "$8"
+      },
+      {
+       "name": "Cosmopolitan",
+       "price": "$8"
+      },
+      {
+       "name": "Electritini",
+       "price": "$8"
+      },
+      {
+       "name": "Lemon Drop Martini",
+       "price": "$8"
+      },
+      {
+       "name": "Strawberry Lemon Drop",
+       "price": "$8"
+      },
+      {
+       "name": "Himalayan Mule",
+       "price": "$9"
+      },
+      {
+       "name": "Mumbai Buzz",
+       "price": "$9"
+      },
+      {
+       "name": "Karma Colada",
+       "price": "$9"
+      },
+      {
+       "name": "Margarita / Tamarind-Rita",
+       "price": "$9"
+      },
+      {
+       "name": "Karmma shots",
+       "price": "$7",
+       "description": "Green Tea, Lemon Drop, Mexican Candy or Jager."
+      },
+      {
+       "name": "House wine",
+       "price": "$5",
+       "description": "Cabernet, Merlot or House Chardonnay."
+      },
+      {
+       "name": "Local beer",
+       "price": "$4",
+       "description": "Mc Ultra, Miller Lite, Shiner Bock, Corona."
+      },
+      {
+       "name": "Imported beer",
+       "price": "$5",
+       "description": "Taaj, Blue Moon."
+      },
+      {
+       "name": "Chilli Garlic Wings (4 pcs)",
+       "price": "$9"
+      },
+      {
+       "name": "Loaded Butter Chicken Fries",
+       "price": "$9"
+      },
+      {
+       "name": "Chilli Chicken / Nitro Chicken",
+       "price": "$9"
+      },
+      {
+       "name": "Mustangey Potatoes",
+       "price": "$9"
+      },
+      {
+       "name": "Crisp Brussels",
+       "price": "$9"
+      }
+     ],
+     "note": "Please drink responsibly."
+    },
+    {
+     "category": "Cocktails",
+     "items": [
+      {
+       "name": "Classic Tini",
+       "price": "$14"
+      },
+      {
+       "name": "Electric Tini",
+       "price": "$14"
+      },
+      {
+       "name": "Karma's Tini",
+       "price": "$15",
+       "description": "X-Rated liqueur, Malibu rum and pineapple juice, shaken over ice."
+      },
+      {
+       "name": "Cosmopolitan",
+       "price": "$14"
+      },
+      {
+       "name": "Lemon Drop Tini",
+       "price": "$15",
+       "description": "Absolut Citron vodka, fresh lemon juice and sugar rim."
+      },
+      {
+       "name": "Strawberry Lemon Drop Tini",
+       "price": "$15",
+       "description": "Absolut Citron vodka, strawberry puree, lemon juice, sugar rim."
+      },
+      {
+       "name": "Choco-Mocha Tini",
+       "price": "$15",
+       "description": "Vodka, chocolate liqueur and Kahlua coffee liqueur."
+      },
+      {
+       "name": "Espresso Martini",
+       "price": "$15",
+       "description": "Vodka, Kahlua, fresh espresso, shaken, up or on rocks."
+      },
+      {
+       "name": "Karma Sutra",
+       "price": "$15",
+       "description": "Vodka, lychee liqueur, rose syrup, fresh lime and a splash of soda/grenadine."
+      },
+      {
+       "name": "Himalayan Mule",
+       "price": "$15",
+       "description": "Vodka, ginger beer, peach puree and fresh lime juice."
+      },
+      {
+       "name": "Mumbai Buzz",
+       "price": "$15",
+       "description": "Blend of house vodka, rum, gin, tequila, triple sec, chat masala and a splash of cola."
+      },
+      {
+       "name": "Karma's Punch",
+       "price": "$15",
+       "description": "Absolut Citron vodka, peach and strawberry schnapps, orange/pineapple."
+      },
+      {
+       "name": "Velvet Karma",
+       "price": "$15",
+       "description": "Whiskey, lemon, simple syrup, Baileys and egg white for a smooth, creamy drink. Made with raw egg white."
+      },
+      {
+       "name": "Gurkha's Old Fashioned",
+       "price": "$15",
+       "description": "Woodford bourbon, simple syrup, orange bitters, smoked cinnamon."
+      },
+      {
+       "name": "Mango Bliss",
+       "price": "$15",
+       "description": "Malibu rum, mango puree, fresh mint, lime juice and soda."
+      },
+      {
+       "name": "Karma Colada",
+       "price": "$15",
+       "description": "Bacardi rum, coconut cream, pineapple juice and a hint of cardamom."
+      },
+      {
+       "name": "Himalayan Hot Rum Punch",
+       "price": "$15",
+       "description": "Himalayan spiced rum, spiced tea, citrus and warm spices, served hot."
+      },
+      {
+       "name": "Karmahattan",
+       "price": "$15",
+       "description": "Bourbon whiskey, sweet vermouth, bitters."
+      },
+      {
+       "name": "Margarita / Tamarind-Rita",
+       "price": "$15",
+       "description": "Tres Agaves Organic Blanco Tequila, tamarind, fresh lime and a hint of spice."
+      }
+     ]
+    },
+    {
+     "category": "Wine",
+     "items": [
+      {
+       "name": "Kendall Jackson Cabernet, CA",
+       "price": "Glass $12, Bottle $40",
+       "description": "Red."
+      },
+      {
+       "name": "Kendall Jackson Merlot, CA",
+       "price": "Glass $12, Bottle $40",
+       "description": "Red."
+      },
+      {
+       "name": "Seaglass Pinot Noir, Monterrey",
+       "price": "Glass $11, Bottle $35",
+       "description": "Red."
+      },
+      {
+       "name": "Iron and Sand Cabernet, Paso Robles",
+       "price": "Glass $15, Bottle $60",
+       "description": "Red."
+      },
+      {
+       "name": "The Show Malbec, Argentina",
+       "price": "Glass $13, Bottle $45",
+       "description": "Red."
+      },
+      {
+       "name": "San Polo Rubio, Italy",
+       "price": "Glass $11, Bottle $35",
+       "description": "Red."
+      },
+      {
+       "name": "Quilt Napa Valley Cabernet",
+       "price": "$79 (Bottle)",
+       "description": "Red."
+      },
+      {
+       "name": "Kendall Jackson Chardonnay, CA",
+       "price": "Glass $12, Bottle $40",
+       "description": "White."
+      },
+      {
+       "name": "Ersol Chardonnay, Sonoma CA",
+       "price": "Glass $11, Bottle $35",
+       "description": "White."
+      },
+      {
+       "name": "Joel Gott Sauvignon Blanc, CA",
+       "price": "Glass $10, Bottle $30",
+       "description": "White."
+      },
+      {
+       "name": "Bieler Sabine Rose, Provence",
+       "price": "Glass $10, Bottle $30",
+       "description": "Rosé."
+      },
+      {
+       "name": "Seaglass Pinot Grigio, Monterrey",
+       "price": "Glass $10, Bottle $30",
+       "description": "White."
+      },
+      {
+       "name": "Ceretto Moscato, Italy",
+       "price": "Glass $12, Bottle $40",
+       "description": "White."
+      },
+      {
+       "name": "Prosecco split",
+       "price": "$12",
+       "description": "Sparkling."
+      },
+      {
+       "name": "House Wine",
+       "price": "$8"
+      }
+     ],
+     "note": "Glass / bottle."
+    },
+    {
+     "category": "Beer & Shots",
+     "items": [
+      {
+       "name": "Imported beer",
+       "price": "$7",
+       "description": "Barasinghe Pilsner, Barasinghe IPA, Taj Mahal, Nepal Ice, Corona."
+      },
+      {
+       "name": "Domestic beer",
+       "price": "$5",
+       "description": "Miller Lite, Shiner Bock, Coors Banquet, Michelob Ultra."
+      },
+      {
+       "name": "Karmaholic",
+       "price": "$13"
+      },
+      {
+       "name": "Green Tea Shot",
+       "price": "$10"
+      },
+      {
+       "name": "Karma Fuego",
+       "price": "$11"
+      },
+      {
+       "name": "Cupcake Shot",
+       "price": "$11"
+      },
+      {
+       "name": "Karma Sour",
+       "price": "$9"
+      }
+     ]
+    },
+    {
+     "category": "Bar Snacks",
+     "items": [
+      {
+       "name": "Sandheko Wai Wai",
+       "price": "$7",
+       "description": "Crunchy Wai Wai noodles tossed with onions, tomatoes, cilantro, lemon, peanuts and spices.",
+       "vegetarian": true
+      },
+      {
+       "name": "Chatpate",
+       "price": "$7",
+       "description": "Puffed rice mixed with potatoes, chickpeas, onions, tomatoes, peanuts, cilantro and tangy spices.",
+       "vegetarian": true
+      },
+      {
+       "name": "Sadheko Aloo",
+       "price": "$8",
+       "description": "Nepali-style smashed potatoes tossed with mustard oil, sesame, timur, lemon, cilantro, onions and green chilies.",
+       "vegetarian": true
+      },
+      {
+       "name": "Sadheko Bhatmas",
+       "price": "$7",
+       "description": "Roasted soybeans mixed with onions, tomatoes, mustard oil, lemon and Himalayan spices.",
+       "vegetarian": true
+      },
+      {
+       "name": "Sadheko Peanuts",
+       "price": "$7",
+       "description": "Roasted peanuts tossed with onions, cilantro, timur, mustard oil and fresh chilies.",
+       "vegetarian": true
+      },
+      {
+       "name": "Buff Sukuti Sadheko",
+       "price": "$17",
+       "description": "Traditional dried meat mixed with tomatoes, onions, garlic, ginger, mustard oil and timur."
+      },
+      {
+       "name": "Pork Sekuwa",
+       "price": "Sekuwa $16, Set $19",
+       "description": "Grilled pork with roasted cumin, garlic, ginger and fresh herbs."
+      },
+      {
+       "name": "Pork Chilli",
+       "price": "$14",
+       "description": "Crispy pork stir-fried with onions, bell peppers, garlic, green chilies and our signature spicy Indo-Nepali chili sauce."
+      },
+      {
+       "name": "Pork Sadheko",
+       "price": "$14",
+       "description": "Thinly sliced cooked pork mixed with mustard oil, lemon juice, onions, tomatoes, cilantro, green chilies and timur for a refreshing, spicy salad."
+      },
+      {
+       "name": "Buff Sukuti Chatpate",
+       "price": "$10",
+       "description": "Traditional Nepali-style dried buffalo meat tossed with puffed rice, roasted peanuts, onions, tomatoes, cilantro, green chilies, mustard oil, fresh lemon and Himalayan spices."
+      },
+      {
+       "name": "Sausage on Sticks",
+       "price": "$7",
+       "description": "Juicy grilled chicken sausage skewers seasoned with Himalayan spices and served with house-made tomato achar."
+      }
+     ]
+    }
+   ]
+  },
+  "dallas": {
+   "name": "Karmma & Kocktails Dallas",
+   "short_name": "Dallas",
+   "area": "Trinity Groves, West Dallas",
+   "address": "3011 Gulden Ln, Unit 102, Dallas, TX 75212",
+   "phone": "(469) 722-1100",
+   "time_zone": "America/Chicago",
+   "hours": "Monday to Thursday 11 AM to midnight; Friday and Saturday 11 AM to 2 AM; Sunday 12 PM to midnight",
+   "happy_hour": "Monday to Thursday, 4 PM to 7 PM",
+   "online_orders": "pickup or delivery",
+   "links": {
+    "page": "https://www.karmmankocktails.com/dallas/",
+    "menu": "https://www.karmmankocktails.com/menu/dallas/",
+    "order_online": "https://order.toasttab.com/online/karma-kocktails-dallas-3011-gulden-ln-unit-102",
+    "reserve": "https://www.google.com/maps/reserve/v/dine/c/3GkXYd-I7G0?hl=en-US",
+    "directions": "https://maps.app.goo.gl/ALyZLgiMujUwfLEb9",
+    "gift_card": "https://order.toasttab.com/egiftcards/karma-kocktails-dallas-3011-gulden-ln-unit-102",
+    "contact": "https://www.karmmankocktails.com/contact/",
+    "catering": "https://www.karmmankocktails.com/catering/",
+    "private_events": "https://www.karmmankocktails.com/private-events/"
+   },
+   "faq": [
+    {
+     "question": "When does the kitchen close?",
+     "answer": "The kitchen closes 15 minutes before closing time. Online ordering stops at 11:30 PM Sunday to Thursday and 12:30 AM Friday and Saturday."
+    },
+    {
+     "question": "How far do you deliver?",
+     "answer": "Delivery ordered on our online ordering page covers up to 10 miles from the restaurant. The delivery fee is $3.99, plus $1.75 for addresses more than 6 miles away. Delivery apps set their own delivery areas."
+    },
+    {
+     "question": "What kind of food does Karmma & Kocktails Dallas serve?",
+     "answer": "Nepali and Indian food, both South Asian cuisines. The menu has momo (Nepali dumplings), the Himalayan Thakali Set, sekuwa and choila sets, thukpa, tandoor dishes, curries, biryani and chaat."
+    },
+    {
+     "question": "Which momo do you serve in Dallas?",
+     "answer": "Seven kinds: Steam, Fried, Jhol, Chilli, Choila, Butter/Tikka and Momo Reloaded. Each comes with a chicken or vegetable filling."
+    },
+    {
+     "question": "How late is Karmma & Kocktails Dallas open?",
+     "answer": "We are open seven days a week: until midnight Sunday to Thursday and until 2 AM on Friday and Saturday. The kitchen closes 15 minutes before closing time."
+    },
+    {
+     "question": "Are you open for lunch?",
+     "answer": "Yes. We open at 11 AM Monday to Saturday and at 12 PM on Sunday."
+    },
+    {
+     "question": "Are you open on Christmas and New Year?",
+     "answer": "Yes. We are open regular hours on Christmas and New Year."
+    },
+    {
+     "question": "Do you have mocktails and other drinks without alcohol?",
+     "answer": "Yes. The Dallas menu has mocktails, including Virgin Mojito, Dragon Fruit Citrus Fizz and Peachy Pine, plus mango lassi, plain lassi, Irani chai and masala chai."
+    },
+    {
+     "question": "Is Karmma & Kocktails Dallas good for families?",
+     "answer": "Yes. The Dallas menu has a Kids section with Kids Delight, Kids Tikka Masala and Chicken Tenders."
+    },
+    {
+     "question": "Can you host a large group or a birthday dinner?",
+     "answer": "Yes. We host large groups and private events. Call (469) 722-1100 with your date and number of guests."
+    },
+    {
+     "question": "Does Karmma & Kocktails Dallas have a patio?",
+     "answer": "Yes. Our Dallas restaurant at Trinity Groves has a patio."
+    },
+    {
+     "question": "Do you serve brunch?",
+     "answer": "Yes. We serve brunch at our Dallas restaurant. Call (469) 722-1100 for brunch days and times."
+    },
+    {
+     "question": "Do you have a sports bar?",
+     "answer": "Yes. Our Dallas restaurant has a sports bar. Call (469) 722-1100 for details."
+    },
+    {
+     "question": "Is Karmma & Kocktails Dallas a fine dining restaurant?",
+     "answer": "Yes. We offer fine dining with Nepali and Indian food and a full bar. You can reserve a table online or by phone."
+    },
+    {
+     "question": "Is there a lounge?",
+     "answer": "Yes. Our Dallas restaurant has a lounge and a full bar."
+    },
+    {
+     "question": "Is Karmma & Kocktails Dallas open for a night out?",
+     "answer": "Yes. We have a full bar and a lounge, and we are open until 2 AM on Friday and Saturday. There is no live music or DJ."
+    },
+    {
+     "question": "Is Karmma & Kocktails Dallas good for a date night or a girls’ night?",
+     "answer": "Yes. We serve dinner, cocktails and mocktails, take reservations, and stay open until 2 AM on Friday and Saturday."
+    }
+   ],
+   "menu": [
+    {
+     "category": "Vegetarian Appetizers",
+     "items": [
+      {
+       "name": "Vegetable Pakora",
+       "price": "$8.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Samosa (3 pcs)",
+       "price": "$8.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Mustang Potatoes",
+       "price": "$9.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Crispy Brussels Sprouts",
+       "price": "$9.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Himalayan Chilli Corn",
+       "price": "$9.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Gobi Manchurian",
+       "price": "$10.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Paneer Chilli",
+       "price": "$11.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Chips Chilli",
+       "price": "$8.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Fries",
+       "price": "Masala $5.99, Regular $4.99",
+       "vegetarian": true
+      }
+     ]
+    },
+    {
+     "category": "Non-Vegetarian Appetizers",
+     "items": [
+      {
+       "name": "Nitro",
+       "price": "Chicken $12.99, Shrimp $14.99"
+      },
+      {
+       "name": "Mustang Chicken",
+       "price": "$12.99"
+      },
+      {
+       "name": "Gunpowder Chicken",
+       "price": "$12.99",
+       "description": "Crispy chicken in explosive spices."
+      },
+      {
+       "name": "Chicken Lollipop (5 pcs)",
+       "price": "$13.99"
+      },
+      {
+       "name": "Chicken 65",
+       "price": "$12.99"
+      },
+      {
+       "name": "Chicken Chilli",
+       "price": "$12.99"
+      },
+      {
+       "name": "Lamb Manchurian",
+       "price": "$14.99"
+      },
+      {
+       "name": "Shrimp Chilli",
+       "price": "$14.99"
+      }
+     ]
+    },
+    {
+     "category": "Chaat",
+     "items": [
+      {
+       "name": "Samosa Chaat",
+       "price": "$8.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Dahi Puri",
+       "price": "$6.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Pani Puri",
+       "price": "$5.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Chatpate",
+       "price": "$5.99",
+       "vegetarian": true
+      }
+     ]
+    },
+    {
+     "category": "Soup & Salad",
+     "items": [
+      {
+       "name": "Egg Drop Soup",
+       "price": "Small $3.99, Large $7.99"
+      },
+      {
+       "name": "Lentil Soup",
+       "price": "Small $3.99, Large $7.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Tikka Salad",
+       "price": "Chicken $9.99, Paneer $9.99"
+      },
+      {
+       "name": "Mix Salad",
+       "price": "$5.99",
+       "vegetarian": true
+      }
+     ]
+    },
+    {
+     "category": "Himalayan Delights",
+     "items": [
+      {
+       "name": "Himalayan Thakali Set",
+       "price": "Veg $20.99, Chicken $20.99, Lamb $22.99, Goat $22.99, Shrimp $22.99"
+      },
+      {
+       "name": "Sekuwa Set",
+       "price": "Chicken $20.99, Lamb $22.99"
+      },
+      {
+       "name": "Choila Set",
+       "price": "Chicken $20.99, Lamb $22.99"
+      }
+     ]
+    },
+    {
+     "category": "Momo (Dumplings)",
+     "items": [
+      {
+       "name": "Steam Momo",
+       "price": "$11.99",
+       "description": "Steamed dumplings with a chicken or vegetable filling."
+      },
+      {
+       "name": "Fried Momo",
+       "price": "$11.99",
+       "description": "Fried dumplings with a chicken or vegetable filling."
+      },
+      {
+       "name": "Jhol Momo",
+       "price": "$12.99",
+       "description": "Jhol momo with a chicken or vegetable filling."
+      },
+      {
+       "name": "Chilli Momo",
+       "price": "$13.99",
+       "description": "Spicy chili momo with a chicken or vegetable filling."
+      },
+      {
+       "name": "Momo Reloaded",
+       "price": "$13.99",
+       "description": "Momo Reloaded with a chicken or vegetable filling."
+      },
+      {
+       "name": "Choila Momo",
+       "price": "$13.99",
+       "description": "Choila momo with a chicken or vegetable filling."
+      },
+      {
+       "name": "Butter/Tikka Momo",
+       "price": "$13.99",
+       "description": "Butter and Tikka momo with a chicken or vegetable filling."
+      }
+     ]
+    },
+    {
+     "category": "Chef's Specials",
+     "items": [
+      {
+       "name": "Karma's Delight",
+       "price": "$22.99"
+      },
+      {
+       "name": "Blaze Chicken",
+       "price": "$13.99"
+      },
+      {
+       "name": "Chef's Special Fried Rice",
+       "price": "$16.99"
+      }
+     ]
+    },
+    {
+     "category": "Tandoor & Grill",
+     "items": [
+      {
+       "name": "Lamb Chops",
+       "price": "$29.99"
+      },
+      {
+       "name": "Tandoori Shrimp",
+       "price": "$22.99"
+      },
+      {
+       "name": "Chicken Tandoori",
+       "price": "Half $13.99, Full $21.99"
+      },
+      {
+       "name": "Paneer Kebab",
+       "price": "$20.99",
+       "vegetarian": true
+      }
+     ]
+    },
+    {
+     "category": "Vegetarian Classics",
+     "items": [
+      {
+       "name": "Malai Kofta",
+       "price": "$15.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Paneer Tikka Masala",
+       "price": "$15.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Butter Paneer",
+       "price": "$15.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Palak Paneer",
+       "price": "$15.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Kadhai Paneer",
+       "price": "$15.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Matar Paneer",
+       "price": "$15.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Imperial Korma",
+       "price": "$17.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Dal Makhani",
+       "price": "$14.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Dal Tadka",
+       "price": "$14.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Channa Masala",
+       "price": "$14.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Aloo Gobi Masala",
+       "price": "$14.99",
+       "vegetarian": true
+      },
+      {
+       "name": "Okra Masala",
+       "price": "$14.99",
+       "vegetarian": true
+      }
+     ],
+     "note": "Served with basmati rice."
+    },
+    {
+     "category": "Poultry, Meat & Seafood",
+     "items": [
+      {
+       "name": "Butter Chicken / Shrimp",
+       "price": "Chicken $16.99, Shrimp $18.99",
+       "description": "Aromatic chicken in creamy curry sauce, or shrimp. Choose mild, medium, spicy or extra spicy."
+      },
+      {
+       "name": "Chicken Tikka Masala",
+       "price": "$16.99"
+      },
+      {
+       "name": "Rogan Josh",
+       "price": "$18.99"
+      },
+      {
+       "name": "Karma's Himalayan Curry",
+       "price": "Chicken $16.99, Goat $18.99, Lamb $18.99, Shrimp $18.99"
+      },
+      {
+       "name": "Korma",
+       "price": "Chicken $16.99, Lamb $18.99, Shrimp $18.99"
+      },
+      {
+       "name": "Saag",
+       "price": "Chicken $16.99, Lamb $18.99"
+      },
+      {
+       "name": "Kadhai",
+       "price": "Chicken $16.99, Goat $18.99, Lamb $18.99, Shrimp $18.99"
+      },
+      {
+       "name": "Vindaloo",
+       "price": "Chicken $16.99, Lamb $18.99, Shrimp $18.99"
+      },
+      {
+       "name": "Malabari Curry",
+       "price": "Fish $18.99, Shrimp $19.99"
+      },
+      {
+       "name": "Egg Masala",
+       "price": "$15.99"
+      }
+     ],
+     "note": "Served with basmati rice."
+    },
+    {
+     "category": "Biryani, Rice & Noodles",
+     "items": [
+      {
+       "name": "Biryani",
+       "price": "Veg $14.99, Chicken $15.99, Goat $17.99, Lamb $17.99, Shrimp $17.99"
+      },
+      {
+       "name": "Egg Fried Rice",
+       "price": "$11.99"
+      },
+      {
+       "name": "Hawaiian Fried Rice",
+       "price": "Veg $12.99, Chicken $12.99, Goat $14.99, Lamb $14.99, Shrimp $14.99"
+      },
+      {
+       "name": "Noodles & Chowmein",
+       "price": "Veg $12.99, Egg $12.99, Chicken $13.99, Goat $15.99, Lamb $15.99, Shrimp $15.99"
+      },
+      {
+       "name": "Bhatti Style Buff Sukuti Chowmein",
+       "price": "$16.99"
+      },
+      {
+       "name": "Thukpa",
+       "price": "Veg $12.99, Chicken $13.99, Lamb $15.99"
+      }
+     ]
+    },
+    {
+     "category": "Naan & Breads",
+     "items": [
+      {
+       "name": "Plain / Butter Naan",
+       "price": "Plain $2.99, Butter $2.99"
+      },
+      {
+       "name": "Garlic / Bullet Naan",
+       "price": "Garlic $3.49, Bullet $3.49"
+      },
+      {
+       "name": "Cheese Naan",
+       "price": "$4.49"
+      },
+      {
+       "name": "Keema Naan",
+       "price": "$5.99"
+      },
+      {
+       "name": "Tandoori Roti",
+       "price": "$2.99"
+      },
+      {
+       "name": "Naan Basket",
+       "price": "$9.99"
+      }
+     ]
+    },
+    {
+     "category": "Kids",
+     "items": [
+      {
+       "name": "Kids Delight",
+       "price": "$12.99"
+      },
+      {
+       "name": "Kids Tikka Masala",
+       "price": "$12.99"
+      },
+      {
+       "name": "Chicken Tenders",
+       "price": "$12.99"
+      }
+     ]
+    },
+    {
+     "category": "Desserts",
+     "items": [
+      {
+       "name": "Fried Ice Cream",
+       "price": "$8.99"
+      },
+      {
+       "name": "Pistachio Cheesecake",
+       "price": "$8.99"
+      },
+      {
+       "name": "Kheer",
+       "price": "$8.99"
+      },
+      {
+       "name": "Gulab Jamun",
+       "price": "$6.99"
+      }
+     ]
+    },
+    {
+     "category": "Beverages",
+     "items": [
+      {
+       "name": "Mango Lassi",
+       "price": "$8.99"
+      },
+      {
+       "name": "Plain Lassi",
+       "price": "$7.99"
+      },
+      {
+       "name": "Irani Chai",
+       "price": "$3.49"
+      },
+      {
+       "name": "Masala Chai",
+       "price": "$2.99"
+      },
+      {
+       "name": "Still Water",
+       "price": "$2.99"
+      },
+      {
+       "name": "Sparkling Water",
+       "price": "$2.99"
+      },
+      {
+       "name": "Iced Tea / Sodas",
+       "price": "$2.99"
+      }
+     ]
+    },
+    {
+     "category": "Happy Hour",
+     "items": [
+      {
+       "name": "Tandoori Chicken Tacos",
+       "price": "$9",
+       "description": "Tandoori chicken, creamy sauce. Happy hour bite."
+      },
+      {
+       "name": "Butter Chicken Loaded Fries",
+       "price": "$9",
+       "description": "Crispy fries, creamy butter chicken, melted cheese. Happy hour bite."
+      },
+      {
+       "name": "Nitro Chicken",
+       "price": "$9",
+       "description": "Crispy chicken, signature nitro sauce. Happy hour bite."
+      },
+      {
+       "name": "Chilli/Honey Garlic Wings (4 pcs)",
+       "price": "$9",
+       "description": "Choice of chilli garlic or honey garlic. Happy hour bite."
+      },
+      {
+       "name": "Gunpowder Chicken",
+       "price": "$9",
+       "description": "Crispy chicken, house special gunpowder. Happy hour bite."
+      },
+      {
+       "name": "Crispy Brussels Sprouts",
+       "price": "$9",
+       "description": "Crispy brussels, sweet and savory glaze. Happy hour bite.",
+       "vegetarian": true
+      },
+      {
+       "name": "Mustang Spiced Potatoes",
+       "price": "$9",
+       "description": "Crispy potatoes, Nepali spices, house dip. Happy hour bite.",
+       "vegetarian": true
+      },
+      {
+       "name": "Chilli Garlic Paneer",
+       "price": "$9",
+       "description": "Cottage cheese, house special chilli garlic sauce. Happy hour bite.",
+       "vegetarian": true
+      },
+      {
+       "name": "Naan Chips",
+       "price": "$9",
+       "description": "Naan chips, house special dipping sauce. Happy hour bite.",
+       "vegetarian": true
+      },
+      {
+       "name": "Tamarind-Rita",
+       "price": "$8",
+       "description": "Tequila, tamarind, lime, chilli salt. Happy hour cocktail."
+      },
+      {
+       "name": "Lychee Martini",
+       "price": "$8",
+       "description": "Vodka, lychee, citrus. Happy hour cocktail."
+      },
+      {
+       "name": "Himalayan Mule",
+       "price": "$8",
+       "description": "Vodka, ginger beer, lime. Happy hour cocktail."
+      },
+      {
+       "name": "Guava Paloma",
+       "price": "$8",
+       "description": "Tequila, guava, grapefruit, lime. Happy hour cocktail."
+      },
+      {
+       "name": "Classic Martini",
+       "price": "$8",
+       "description": "Gin or vodka, dry vermouth. Happy hour cocktail."
+      },
+      {
+       "name": "Dirty Martini",
+       "price": "$8",
+       "description": "Gin or vodka, olive brine, vermouth. Happy hour cocktail."
+      },
+      {
+       "name": "Strawberry Lemon Drop",
+       "price": "$8",
+       "description": "Vodka, strawberry, fresh lemon. Happy hour cocktail."
+      },
+      {
+       "name": "House wine",
+       "price": "$7",
+       "description": "Cabernet Sauvignon, Merlot or Chardonnay."
+      },
+      {
+       "name": "Happy hour shots",
+       "price": "$6",
+       "description": "Green Tea, Masala Candy, Mango Chilli, Lychee Drop, Tamarind Tequila."
+      },
+      {
+       "name": "Beer",
+       "price": "Domestic $4, Imported $5"
+      }
+     ],
+     "note": "Please drink responsibly."
+    },
+    {
+     "category": "Cocktails",
+     "items": [
+      {
+       "name": "Karma Sutra",
+       "price": "$12",
+       "description": "Vodka, lychee liqueur, rose syrup, fresh lime, splash of soda/grenadine."
+      },
+      {
+       "name": "Himalayan Mule",
+       "price": "$12",
+       "description": "Hanson vodka, ginger beer, peach puree and fresh lime juice."
+      },
+      {
+       "name": "Mumbai Buzz",
+       "price": "$12",
+       "description": "Blend of house vodka, rum, gin, tequila, triple sec, splash of cola, hint of spice."
+      },
+      {
+       "name": "Margarita / Tamarind-Rita",
+       "price": "$12",
+       "description": "Tres Agaves Organic Blanco Tequila, tamarind, fresh lime and a hint of spice."
+      },
+      {
+       "name": "Karma's Punch",
+       "price": "$12",
+       "description": "Absolut Citron vodka, peach and strawberry schnapps, orange and pineapple juices."
+      },
+      {
+       "name": "Sunny Mimosa",
+       "price": "$12",
+       "description": "Benvolio Prosecco with fresh orange juice."
+      },
+      {
+       "name": "Gurkha's Old Fashioned",
+       "price": "$12",
+       "description": "Woodford Reserve bourbon, simple syrup, orange bitters, cinnamon burn."
+      },
+      {
+       "name": "Mango Bliss",
+       "price": "$12",
+       "description": "Bacardi white rum, mango puree, fresh mint, lime juice and soda."
+      },
+      {
+       "name": "Karma Colada",
+       "price": "$12",
+       "description": "Malibu rum, coconut cream, pineapple juice and a hint of cardamom."
+      },
+      {
+       "name": "Himalayan Hot Rum Punch",
+       "price": "$12",
+       "description": "Myers dark rum, spiced tea, citrus and warm spices, served hot."
+      },
+      {
+       "name": "Karma Velvet",
+       "price": "$12",
+       "description": "Whiskey, Baileys, lemon juice and silky egg foam. Made with raw egg white."
+      },
+      {
+       "name": "Karmahattan",
+       "price": "$12",
+       "description": "Blend of whiskey, sweet vermouth and bitters."
+      },
+      {
+       "name": "Negroni",
+       "price": "$12",
+       "description": "House gin, Campari, sweet vermouth with an orange peel."
+      },
+      {
+       "name": "Mocktails",
+       "price": "$8",
+       "description": "Including Virgin Mojito, Dragon Fruit Citrus Fizz and Peachy Pine. Ask us for available flavors."
+      }
+     ],
+     "note": "$12 each."
+    },
+    {
+     "category": "Martinis",
+     "items": [
+      {
+       "name": "Classic Tini",
+       "price": "$11",
+       "description": "House gin or vodka, dry vermouth, served with an olive. Make it dirty?"
+      },
+      {
+       "name": "Cosmopolitan",
+       "price": "$11",
+       "description": "Hanson Organic vodka, cranberry juice, triple sec, fresh lime, shaken."
+      },
+      {
+       "name": "Electric Tini",
+       "price": "$12",
+       "description": "House vodka, Blue Curacao and orange juice, shaken over ice."
+      },
+      {
+       "name": "Karma's Tini",
+       "price": "$12",
+       "description": "X-Rated Fusion liqueur, Malibu rum and pineapple juice, shaken over ice."
+      },
+      {
+       "name": "Lemon Drop Tini",
+       "price": "$12",
+       "description": "Absolut Citron vodka, fresh lemon juice and sugar rim."
+      },
+      {
+       "name": "Strawberry Lemon Drop Tini",
+       "price": "$12",
+       "description": "Absolut Citron vodka, strawberry puree, lemon juice, sugar rim."
+      },
+      {
+       "name": "Choco-Mocha Tini",
+       "price": "$12",
+       "description": "Hanson Organic vodka, chocolate liqueur and Kahlua coffee liqueur."
+      },
+      {
+       "name": "Espresso Martini",
+       "price": "$12",
+       "description": "Hanson Espresso vodka, Kahlua, fresh espresso, shaken, up or on rocks."
+      }
+     ]
+    },
+    {
+     "category": "Wine",
+     "items": [
+      {
+       "name": "Kendall Jackson Cabernet",
+       "price": "Glass $11, Bottle $35",
+       "description": "Red."
+      },
+      {
+       "name": "Iron and Sand Cabernet, Paso Robles",
+       "price": "Glass $13, Bottle $45",
+       "description": "Red."
+      },
+      {
+       "name": "Austin Hope Cabernet (1000 ml)",
+       "price": "$125 (Bottle)",
+       "description": "Red."
+      },
+      {
+       "name": "Kendall Jackson Merlot",
+       "price": "Glass $11, Bottle $35",
+       "description": "Red."
+      },
+      {
+       "name": "Carmel Road Pinot Noir",
+       "price": "Glass $10, Bottle $30",
+       "description": "Red."
+      },
+      {
+       "name": "Piattelli Malbec",
+       "price": "Glass $11, Bottle $35",
+       "description": "Red."
+      },
+      {
+       "name": "San Polo Rubio",
+       "price": "Glass $11, Bottle $35",
+       "description": "Red."
+      },
+      {
+       "name": "Kendall Jackson Chardonnay",
+       "price": "Glass $11, Bottle $35",
+       "description": "White."
+      },
+      {
+       "name": "Decoy Chardonnay",
+       "price": "Glass $12, Bottle $40",
+       "description": "White."
+      },
+      {
+       "name": "Kim Crawford Sauvignon Blanc",
+       "price": "Glass $11, Bottle $35",
+       "description": "White."
+      },
+      {
+       "name": "Ceretto Moscato",
+       "price": "Glass $12, Bottle $40",
+       "description": "White."
+      },
+      {
+       "name": "Seaglass Pinot Grigio",
+       "price": "Glass $10, Bottle $35",
+       "description": "White."
+      },
+      {
+       "name": "Benvolio Prosecco Split",
+       "price": "$10"
+      },
+      {
+       "name": "House Wine",
+       "price": "$6"
+      }
+     ],
+     "note": "Glass / bottle."
+    },
+    {
+     "category": "Beer & Shots",
+     "items": [
+      {
+       "name": "Local beer",
+       "price": "$5",
+       "description": "Miller Lite, Shiner Bock, Coors Light, Michelob Ultra."
+      },
+      {
+       "name": "Imported beer",
+       "price": "$6",
+       "description": "Barasinghe Pilsner or IPA, Taj Mahal, Corona."
+      },
+      {
+       "name": "Draft beer",
+       "price": "$7",
+       "description": "Miller Lite, Shiner Bock, Blue Moon, Dos Equis, Half-Life IPA."
+      },
+      {
+       "name": "Karmaholic",
+       "price": "$11"
+      },
+      {
+       "name": "Green Tea Shot",
+       "price": "$8"
+      },
+      {
+       "name": "Karma Fuego",
+       "price": "$9"
+      },
+      {
+       "name": "Cupcake Shot",
+       "price": "$8"
+      },
+      {
+       "name": "Karma Sour",
+       "price": "$8"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
