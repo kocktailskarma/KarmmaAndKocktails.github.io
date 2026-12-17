@@ -36,8 +36,44 @@ jobs:
           set -euo pipefail
           SRC=karmma-tandoor-fire-site/public_html
           for f in index.html 404.html .htaccess sitemap.xml robots.txt menu/dallas/index.html menu/grapevine/index.html; do test -f "$SRC/$f"; done
-          if find "$SRC" \( -name '*.php' -o -name '*.env' -o -name '.git' \) | grep -q .; then echo "forbidden file in site folder"; exit 1; fi
+          # mcp.php (the read-only endpoint for AI agents) is the only PHP file that may be published
+          if find "$SRC" \( \( -name '*.php' ! -path "$SRC/mcp.php" \) -o -name '*.env' -o -name '.git' \) | grep -q .; then echo "forbidden file in site folder"; exit 1; fi
           echo "Site has $(find "$SRC" -type f | wc -l) files, $(du -sh "$SRC" | cut -f1)"
+
+      - name: Test the PHP endpoint before publishing
+        run: |
+          set -euo pipefail
+          SRC=karmma-tandoor-fire-site/public_html
+          if [ ! -f "$SRC/mcp.php" ]; then echo "No mcp.php: nothing to test."; exit 0; fi
+          php -l "$SRC/mcp.php"
+          php -S 127.0.0.1:8099 -t "$SRC" > /tmp/php.log 2>&1 &
+          SERVER=$!
+          trap 'kill $SERVER 2>/dev/null || true; cat /tmp/php.log' EXIT
+          for i in $(seq 1 50); do curl -s -o /dev/null http://127.0.0.1:8099/robots.txt && break; sleep 0.2; done
+          U=http://127.0.0.1:8099/mcp.php
+          rpc() { curl -sS -H 'Content-Type: application/json' --data "$1" "$U"; }
+          code() { curl -sS -o /dev/null -w '%{http_code}' "$@" "$U"; }
+          rpc '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+            | jq -e '.result.protocolVersion == "2025-06-18" and .result.serverInfo.name == "karmma-and-kocktails" and .result.capabilities.tools == {}'
+          rpc '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | jq -e '[.result.tools[].name] == ["get_restaurant_info","search_menu"]'
+          rpc '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_restaurant_info","arguments":{"restaurant":"dallas"}}}' \
+            | jq -e '.result.isError == false and (.result.content[0].text | fromjson | .restaurants | keys == ["dallas"] and (.dallas.phone | length > 0) and (.dallas | has("menu") | not))'
+          rpc '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"search_menu","arguments":{"restaurant":"dallas","query":"momo"}}}' \
+            | jq -e '.result.content[0].text | fromjson | .matches >= 5 and (.items[0].price | startswith("$"))'
+          rpc '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"search_menu","arguments":{"restaurant":"grapevine"}}}' \
+            | jq -e '.result.content[0].text | fromjson | .sections | length > 10'
+          rpc '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"search_menu","arguments":{"restaurant":"nowhere"}}}' | jq -e '.result.isError == true'
+          rpc '{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"nothing"}}' | jq -e '.error.code == -32602'
+          rpc '{"jsonrpc":"2.0","id":8,"method":"resources/list"}' | jq -e '.error.code == -32601'
+          rpc '{"jsonrpc":"2.0","id":"p","method":"ping"}' | jq -e '.result == {} and .id == "p"'
+          test "$(code -X GET)" = 405
+          test "$(code -X OPTIONS)" = 204
+          test "$(code --data '{"jsonrpc":"2.0","method":"notifications/initialized"}')" = 202
+          test "$(code --data 'not json')" = 400
+          test "$(code --data '[{"jsonrpc":"2.0","id":1,"method":"ping"}]')" = 400
+          head -c 20000 /dev/zero | tr '\0' a > /tmp/big
+          test "$(code --data-binary @/tmp/big)" = 413
+          echo "PHP endpoint: all checks passed."
 
       - name: Copy the site folder to the hostinger-live branch
         env:
