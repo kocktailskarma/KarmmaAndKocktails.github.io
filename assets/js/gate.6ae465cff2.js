@@ -46,17 +46,20 @@
     if (first) first.focus();
   }
 
-  function close(focusTarget) {
+  /* stay: give focus back without moving the page (the guest closed the dialog without choosing) */
+  function close(focusTarget, stay) {
     html.classList.remove('kk-gate-open', 'kk-ask');
     setInert(false);
     if (focusTarget && !focusTarget.getClientRects().length) {
-      focusTarget = document.querySelector('main h1') || document.getElementById('main');
+      // the switcher inside the slide-down menu is hidden again: its menu button is where the guest was
+      var menuBtn = focusTarget.closest('.site-nav') && document.querySelector('[data-nav-toggle]');
+      focusTarget = menuBtn && menuBtn.getClientRects().length ? menuBtn : document.querySelector('main h1') || document.getElementById('main');
     }
     if (focusTarget) {
       if (!focusTarget.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(focusTarget.tagName)) {
         focusTarget.setAttribute('tabindex', '-1');
       }
-      focusTarget.focus();
+      focusTarget.focus({ preventScroll: !!stay });
     }
   }
 
@@ -66,6 +69,12 @@
     if (!own || own === key) return '';
     var re = new RegExp('(^|/)' + own + '(?=/|$)');
     return re.test(location.pathname) ? location.pathname.replace(re, '$1' + key) : '';
+  }
+
+  function announce(key) {
+    var ev;
+    try { ev = new CustomEvent('kk:loc', { detail: key }); } catch (e) { ev = document.createEvent('CustomEvent'); ev.initCustomEvent('kk:loc', false, false, key); }
+    document.dispatchEvent(ev);
   }
 
   function choose(key) {
@@ -79,18 +88,31 @@
     }
     html.setAttribute('data-kk-loc', key);
     close(document.querySelector('main h1') || document.getElementById('main'));
-    var ev;
-    try { ev = new CustomEvent('kk:loc', { detail: key }); } catch (e) { ev = document.createEvent('CustomEvent'); ev.initCustomEvent('kk:loc', false, false, key); }
-    document.dispatchEvent(ev);
+    announce(key);
   }
 
+  /* Back can restore a page from the browser's cache as it was left: the switcher still open, or the other
+     restaurant's links. Show what a normal load would show, without reloading (a reload asks again): a
+     restaurant's own page keeps that restaurant, any other page takes the latest choice. */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    var key = document.body.getAttribute('data-page-loc');
+    if (!KEYS[key]) { try { key = window.sessionStorage.getItem('kk-loc'); } catch (err) { return; } }
+    if (!KEYS[key]) return;
+    try { window.sessionStorage.setItem('kk-loc', key); } catch (err) { /* storage blocked: this page only */ }
+    var changed = key !== html.getAttribute('data-kk-loc');
+    html.setAttribute('data-kk-loc', key);
+    if (html.classList.contains('kk-gate-open')) close(opener, true);
+    if (changed) announce(key);
+  });
+
   opts.forEach(function (b) { b.addEventListener('click', function () { choose(b.getAttribute('data-kk-choose')); }); });
-  if (cancelBtn) cancelBtn.addEventListener('click', function () { if (!required) close(opener); });
+  if (cancelBtn) cancelBtn.addEventListener('click', function () { if (!required) close(opener, true); });
 
   gate.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       e.preventDefault();
-      if (!required) close(opener);
+      if (!required) close(opener, true);
       return;
     }
     if (e.key !== 'Tab') return;
