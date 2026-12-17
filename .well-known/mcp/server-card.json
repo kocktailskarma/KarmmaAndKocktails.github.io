@@ -1,0 +1,32 @@
+{
+ "name": "com.karmmankocktails/restaurant-info",
+ "version": "1.0.0",
+ "title": "Karmma & Kocktails",
+ "description": "Hours, addresses, phones and menus of Karmma & Kocktails in Grapevine and Dallas.",
+ "websiteUrl": "https://www.karmmankocktails.com/",
+ "serverInfo": {
+  "name": "karmma-and-kocktails",
+  "title": "Karmma & Kocktails",
+  "version": "1.0.0"
+ },
+ "endpoint": "https://www.karmmankocktails.com/mcp",
+ "transport": {
+  "type": "streamable-http",
+  "endpoint": "https://www.karmmankocktails.com/mcp"
+ },
+ "remotes": [
+  {
+   "type": "streamable-http",
+   "url": "https://www.karmmankocktails.com/mcp",
+   "supportedProtocolVersions": [
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26"
+   ]
+  }
+ ],
+ "protocolVersion": "2025-11-25",
+ "capabilities": {
+  "tools": {}
+ }
+}
