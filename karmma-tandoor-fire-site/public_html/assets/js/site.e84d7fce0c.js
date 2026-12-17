@@ -47,24 +47,46 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) header.setAttribute('data-nav-open', ''); else header.removeAttribute('data-nav-open');
     }
-    var links = function () { return Array.prototype.slice.call(header.querySelectorAll('.site-nav a')); };
+    // only what is really shown: hidden per-restaurant links would break the Tab ring; the switcher button is part of it
+    var links = function () { return Array.prototype.slice.call(header.querySelectorAll('.site-nav a, .site-nav button')).filter(function (el) { return el.getClientRects().length > 0; }); };
     var isOpen = function () { return btn.getAttribute('aria-expanded') === 'true'; };
+    /* Focus inside the slide-down menu must not move the page (the header is sticky, and the browser would
+       scroll the page up to "clear" it): scroll only the menu itself. */
+    function focusStill(el) {
+      el.focus({ preventScroll: true });
+      var nav = el.closest('.site-nav'); if (!nav) return;
+      var item = el.getBoundingClientRect(), box = nav.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
     btn.addEventListener('click', function () {
       var open = !isOpen(); set(open);
-      if (open) { var l = links(); if (l.length) l[0].focus(); }  // focus moves into the open menu
+      if (open) { var l = links(); if (l.length) focusStill(l[0]); }  // focus moves into the open menu
     });
     document.addEventListener('keydown', function (e) {
       if (!isOpen()) return;
-      if (e.key === 'Escape') { set(false); btn.focus(); return; }
+      if (e.key === 'Escape') { set(false); btn.focus({ preventScroll: true }); return; }
       if (e.key !== 'Tab') return;
       // keep Tab / Shift+Tab inside the open menu: nav links + the toggle that closes it
       var ring = links().concat([btn]), i = ring.indexOf(document.activeElement);
       if (i === -1) return;
       e.preventDefault();
-      ring[(i + (e.shiftKey ? -1 : 1) + ring.length) % ring.length].focus();
+      focusStill(ring[(i + (e.shiftKey ? -1 : 1) + ring.length) % ring.length]);
     });
     window.matchMedia && window.matchMedia('(min-width: 72em)').addEventListener && window.matchMedia('(min-width: 72em)').addEventListener('change', function (m) { if (m.matches) set(false); });
     header.querySelectorAll('.site-nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  }
+
+  /* ---------- "On this page" strip: it scrolls sideways on phones, so bring a focused link fully into it.
+     Only the strip moves (scrollIntoView would also shift the page under the sticky header). ---------- */
+  function initRail() {
+    var list = document.querySelector('.lp-rail ol'); if (!list) return;
+    list.addEventListener('focusin', function (e) {
+      var item = e.target.getBoundingClientRect(), box = list.getBoundingClientRect();
+      var spare = Math.max(0, Math.min(8, box.width - item.width));   // a little air, only if it fits
+      if (item.left < box.left) list.scrollLeft -= box.left - item.left + spare;
+      else if (item.right > box.right) list.scrollLeft += item.right - box.right + spare;
+    });
   }
 
   /* ---------- copy address (text written by the build) ---------- */
@@ -172,7 +194,7 @@
     }, true);
   }
   function init() {
-    initChoosers(); initNav(); initCopy(); initSignature(); initTicker(); initPlates(); initBar(); initTracking();
+    initChoosers(); initNav(); initCopy(); initSignature(); initTicker(); initPlates(); initBar(); initTracking(); initRail();
     // a visit to a location page remembers that location
     var page = document.body.getAttribute('data-page-loc'); if (page && LOCS[page]) store.set('kk-loc', page);
   }
