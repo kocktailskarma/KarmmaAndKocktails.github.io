@@ -22,6 +22,8 @@ RewriteRule ^(.*)$ https://www.karmmankocktails.com/$1 [R=301,L]
 # Markdown for AI agents: "/" answers with index.md when the request asks for text/markdown
 RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteRule ^(index\.html)?$ /index.md [L]
+# The MCP endpoint (described by .well-known/mcp/server-card.json)
+RewriteRule ^mcp/?$ /mcp.php [L]
 </IfModule>
 
 # 3 Cache: hashed files for a year, pages always checked
@@ -41,6 +43,9 @@ Header append Vary Accept
 </FilesMatch>
 <FilesMatch "^index\.md$">
 Header set x-markdown-tokens "966"
+</FilesMatch>
+<FilesMatch "^(server-card|agent-data)\.json$">
+Header set Access-Control-Allow-Origin "*"
 </FilesMatch>
 Header always set X-Content-Type-Options nosniff
 Header always set Referrer-Policy strict-origin-when-cross-origin
